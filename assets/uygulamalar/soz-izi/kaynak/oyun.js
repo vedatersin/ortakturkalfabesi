@@ -1,4 +1,5 @@
 const $=s=>document.querySelector(s), dialog=$('dialog');
+const izSes=window.OyunSes;
 const rows=['QWERTYUIOPĞÜ','ASDFGHJKLŞİ','ZXCVBNMÖÇ','ÄÑŪ'];
 const basic=`KİTAP KALEM KILIÇ KANAT DENİZ GÜNEŞ BULUT YAĞIZ YİĞİT MASAL BAHAR ÇİÇEK KAVAK ÇINAR KİRAZ SÖĞÜT AYRAN KAVUN ARMUT EKMEK BALIK ŞAHİN CEVİZ KÖPRÜ ÇADIR ORMAN SEVGİ SAYGI VATAN BARIŞ DÜNYA NEHİR IRMAK GÖNÜL TÜRKÜ DAVUL KOPUZ KEMAN ŞARKI YÜREK GÜMÜŞ ALTIN BAKIR PAMUK KİLİM NAKIŞ DESEN YÜZÜK ÇELİK ÇOBAN KONUK GÖLGE YAMAÇ YAYLA OTLUK KAYIK MERAK BİLGİ NOKTA CÜMLE ÇİZGİ KANUN TAHTA RADYO ÇANTA SABAH AKŞAM GÜZEL BEYAZ SİYAH YEŞİL KIZIL TURNA SERÇE GEYİK ASLAN TİLKİ İNCİR BİBER ŞEKER KAHVE SOFRA TABAK KAŞIK HAVUÇ ADRES VAGON JETON ÖRDEK KİTLE BİLEK KULAK BURUN HUZUR ŞEHİR SARAY İKLİM GÜNEY KUZEY TARİH ZAMAN İNSAN BİTKİ ÇEVRE YOLCU YAZAR RESİM ROMAN SANAT ÇALIŞ SESLİ TAŞIT KÜREK KAZAN KARIN BUĞRA OĞLAK`.split(' ').filter(w=>w.length===5 && words.has(w));
 targets.forEach(word=>words.add(word));
@@ -90,7 +91,15 @@ function draw(reveal=false,g=data.daily){
  if(word){
  t.classList.add('c'+score[i]);colors[letter]=Math.max(colors[letter]||0,score[i]);
  t.setAttribute('aria-label',letter+' '+['','yok','yanlış yerde','doğru yerde'][score[i]]);
- if(reveal&&r===displayed.length-1){t.classList.add('reveal');t.style.animationDelay=i*65+'ms'}
+ if(reveal&&r===displayed.length-1){
+   const delay=i*65;
+   t.classList.add('reveal');t.style.animationDelay=delay+'ms';
+   if(!demo){
+     const acilis=()=>{if(t.isConnected&&!demo&&!document.hidden)izSes?.efekt('tas_koy')};
+     if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(acilis,delay);
+     else t.addEventListener('animationstart',acilis,{once:true});
+   }
+ }
  }else if(current)t.classList.add(letter?'filled':'active');
  board.append(t)
  }}
@@ -105,18 +114,26 @@ function type(k){
  if(demo||locked||dialog.open)return;
  if(g.done)return result();
  $('#notice').hidden=true;
- if(k==='Backspace')g.input=g.input.slice(0,-1);
+ if(k==='Backspace'){
+   if(!g.input)return;
+   g.input=g.input.slice(0,-1);izSes?.efekt('harf_sil')
+ }
  else if(k==='Enter'){
- if(g.input.length!==5)return toast('5 harf girin.');
- if(!words.has(g.input))return toast('Bu kelime sözlükte yok.');
+ if(g.input.length!==5||!words.has(g.input)){
+   izSes?.efekt('yanlis');
+   return toast(g.input.length!==5?'5 harf girin.':'Bu kelime sözlükte yok.')
+ }
  const win=g.input===g.answer;g.tries.push(g.input);g.input='';
  g.done=win||g.tries.length===5;
  if(g.done){
  const s=data.stats;s[0]++;if(win)s[1]++;s[2]=win?s[2]+1:0;s[3]=Math.max(s[2],s[3]);
- locked=true;setTimeout(()=>{locked=false;if(g.done)result()},720)
+ locked=true;setTimeout(()=>{
+   locked=false;
+   if(g.done){izSes?.efekt(win?'bitis':'yanlis');result()}
+ },720)
  }
  return draw(true)
- }else if(g.input.length<5){document.activeElement.blur();g.input+=k;}
+ }else if(g.input.length<5){document.activeElement.blur();g.input+=k;izSes?.harf(g.input.length)}
  draw()
 }
 document.addEventListener('keydown',e=>{
@@ -145,12 +162,12 @@ $('#theme').onclick=()=>{
  }).join(''));
  document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.theme);dialog.close()})
 };
-$('#legend').onclick=()=>$('#help').click();
+$('#legend').onclick=()=>rules();
 function exampleRow(word){
  const scores=grade(word,example[3]);
  return '<div class="example">'+[...word].map((c,i)=>'<b class="c'+scores[i]+'">'+c+'</b>').join('')+'</div>'
 }
-$('#help').onclick=()=>show('Nasıl oynanır?',`Beş harfli gizli kelimeyi bulun.
+const rules=()=>show('Nasıl oynanır?',`Beş harfli gizli kelimeyi bulun.
 <p>Günün sözünde <em>Ä, Ñ, Q, Ū, X</em> harflerinden yalnızca biri yer alır. Tahminlerinizde bu harfleri kullanmak zorunda değilsiniz.</p>
 <h3>1. satır · Hazır ipucu</h3>
 Oyun ilk satıra rastgele bir kelime yazar. Bu satır tahmin hakkınızı kullanmaz.
@@ -229,6 +246,7 @@ function demoAt(t){
 function stopDemo(){
  cancelAnimationFrame(frame);
  demo=false;
+ izSes?.ornek(false);
  keys['Ñ'].classList.remove('guide');
  document.body.classList.remove('demo');
  for(const el of document.querySelectorAll('header,#keys'))el.inert=false;
@@ -245,6 +263,7 @@ function startDemo(){
  document.body.classList.add('demo');
  for(const el of document.querySelectorAll('header,#keys'))el.inert=true;
  demo=true;lastStep=null;
+ izSes?.ornek(true);
  $('#skip').focus({preventScroll:true});
  const start=performance.now();
  function play(now){
@@ -255,6 +274,8 @@ function startDemo(){
  }
  play(start)
 }
+izSes?.yardimBagla({ornek:startDemo,kurallar:rules});
+$('#help').onclick=()=>izSes?izSes.yardimAc():rules();
 $('#watch').onclick=startDemo;
 $('#skip').onclick=stopDemo;
 $('article').addEventListener('click',e=>{if(e.target.id==='replay')startDemo()});

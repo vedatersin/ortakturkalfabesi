@@ -1,0 +1,131 @@
+/* Beş oyunda ses ve kısa yardım için ortak araçlar. */
+@font-face {
+  font-family:"Oyun Ses"; src:url("../fonts/commissioner-latin-flar-normal.woff2") format("woff2");
+  font-style:normal; font-weight:100 900; font-display:swap
+}
+:is(.uygulama-arac,.oyun-34-arac) button.os-ses,
+.oyun-34-arac button.oyun-yardim {
+  flex:none; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+  width:var(--cap,44px); height:var(--cap,44px); min-height:0; min-width:0;
+  margin:0; padding:0; border:0; border-radius:50%; background:#12365f; color:white;
+  box-shadow:0 3px 10px #0a254528; cursor:pointer; touch-action:manipulation
+}
+button.os-ses svg, .os-pencere button svg {
+  display:block; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2;
+  stroke-linecap:round; stroke-linejoin:round
+}
+.oyun-34-arac { display:flex; justify-self:end; align-items:center; gap:.55rem }
+.oyun-34-arac button.oyun-yardim {
+  width:auto; padding-inline:1rem; border-radius:99px; white-space:nowrap;
+  font:680 1rem/1.15 "Oyun Ses",sans-serif
+}
+.oyun-34-arac .oyun-yardim b {
+  display:grid; place-content:center; font-size:1rem; line-height:1;
+  width:21px; height:21px; border-radius:50%; border:2px solid currentColor
+}
+:is(.uygulama-arac,.oyun-34-arac) .os-ses:is(:hover,[aria-expanded="true"]),
+.oyun-34-arac button.oyun-yardim:hover { background:#092444; color:white; filter:none }
+.os-ses:focus-visible, .oyun-34-arac button:focus-visible, .os-pencere button:focus-visible {
+  outline:3px solid #00757f; outline-offset:3px
+}
+html[data-uyg="bozkirda-harf-carki"] body { overflow-anchor:none }
+html[data-uyg="bozkirda-harf-carki"] .oyun-sahnesi > .uygulama-arac {
+  position:relative; inset:auto; margin-block:0; padding-top:max(.55rem,env(safe-area-inset-top))
+}
+.oynatici-ust:has(.oyun-34-arac) { grid-template-columns:minmax(auto,1fr) auto minmax(auto,1fr) }
+
+.oyun-sahnesi dialog.os-pencere, dialog.os-pencere {
+  --os-koyu:#103b45; --os-turkuaz:#007781;
+  position:fixed; inset:0; box-sizing:border-box; width:min(44rem,calc(100vw - 1.5rem)); max-width:none;
+  max-height:92vh; max-height:calc(100dvh - 1.5rem); padding:clamp(1rem,2.2vw,1.85rem); margin:auto;
+  border:0; border-radius:1.55rem; color:var(--os-koyu); background:#fff; text-align:left;
+  box-shadow:0 20px 60px #092c3a40; overflow:auto; overscroll-behavior:contain;
+  font:450 1.08rem/1.4 "Oyun Ses",sans-serif; font-variation-settings:"FLAR" 0
+}
+dialog.os-pencere::backdrop { background:rgb(6 39 46 / 62%) }
+.os-pencere [hidden] { display:none!important }
+.os-pencere .os-bas { display:flex; align-items:center; justify-content:space-between; gap:.5rem }
+.os-pencere .os-bas h2 {
+  color:var(--os-koyu); margin:0; font:780 clamp(1.35rem,3.3vw,1.9rem)/1.15 "Oyun Ses",sans-serif
+}
+.os-pencere button {
+  appearance:none; display:flex; align-items:center; justify-content:center; box-sizing:border-box;
+  gap:.55rem; min-height:44px; padding:0; color:inherit; font:inherit; border:0;
+  background:transparent; cursor:pointer; touch-action:manipulation; box-shadow:none
+}
+.os-pencere button.os-kapat {
+  flex:none; width:40px; height:40px; min-height:40px; border-radius:50%; background:#e8f4f5
+}
+.os-pencere .os-kapat svg { width:19px; height:19px; stroke-width:3 }
+.os-pencere button.os-kapat:hover { background:#d2e8eb }
+.os-pencere ol { padding:0; list-style:none; margin:1rem 0; display:grid; gap:.34rem }
+.os-pencere ol li { margin:0; padding:0 }
+.os-pencere li button {
+  width:100%; justify-content:flex-start; gap:.85rem; padding:.64rem .8rem;
+  text-align:left; border:2px solid transparent; border-radius:.9rem
+}
+.os-pencere li button span {
+  width:2rem; height:2rem; flex:none; display:grid; place-content:center;
+  font-weight:780; font-size:1rem; border-radius:50%; background:#dceef0
+}
+.os-pencere li button:hover { background:#f0f8f9 }
+.os-pencere li button[aria-current] { background:#fff4ce; border-color:#ffbb2e; font-weight:680 }
+.os-pencere li button[aria-current] span { background:#ffbe36 }
+.os-pencere [role=status]:empty { display:none }
+.os-pencere [role=status] { font-size:.94rem; margin:0 0 .9rem }
+.os-eylemler { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap }
+.os-eylemler button {
+  font:700 1rem/1.15 "Oyun Ses",sans-serif; padding:.8rem 1.08rem; white-space:nowrap;
+  min-height:48px; border-radius:99px; color:var(--os-turkuaz); border:2px solid var(--os-turkuaz)
+}
+.os-eylemler .os-dinle { color:white; background:var(--os-turkuaz); min-width:7.9rem }
+.os-eylemler .os-dinle svg { width:18px; height:18px; stroke-width:3; fill:currentColor }
+.os-eylemler .os-basla { margin-left:auto; color:white; background:var(--os-koyu); border-color:var(--os-koyu) }
+.os-eylemler button:hover { background:#075461; color:white; border-color:#075461 }
+dialog.os-pencere.os-panel, .oyun-sahnesi dialog.os-pencere.os-panel {
+  inset:auto; margin:0; width:min(16.5rem,calc(100vw - 1rem)); padding:.8rem 1.1rem;
+  border:1px solid #c5dee0; border-radius:1.15rem; font-size:1rem; font-weight:580
+}
+dialog.os-panel::backdrop { background:rgb(10 40 50 / 12%) }
+.os-panel .os-bas { margin-bottom:.45rem }
+.os-panel .os-bas h2 { font-size:1.18rem }
+.os-panel button.os-kapat { width:32px; height:32px; min-height:32px }
+.os-panel button[role=switch] {
+  width:100%; position:relative; justify-content:space-between; min-height:48px;
+  border-top:1px solid #dfebed; border-radius:0
+}
+.os-panel button[role=switch]::before {
+  content:""; position:absolute; top:calc(50% - 10px); right:23px; border-radius:100%;
+  width:20px; height:20px; background:white; box-shadow:0 1px 4px #162d4340
+}
+.os-panel button[role=switch]::after {
+  content:""; width:46px; height:26px; border-radius:24px; background:#617986
+}
+.os-panel button[aria-checked=true]::after { background:var(--os-turkuaz) }
+.os-panel button[aria-checked=true]::before { right:3px }
+@media(max-width:960px) {
+  .oyun-34-arac #genislet span { display:none }
+  .oyun-34-arac { --cap:40px; gap:.34rem }
+  .oynatici-ust:has(.oyun-34-arac) { grid-template-columns:auto 1fr auto }
+}
+@media(max-width:760px) {
+  .oyun-34-arac button.oyun-yardim { padding:0; width:var(--cap) }
+  .oyun-34-arac button.oyun-yardim span { display:none }
+  .os-pencere ol { margin:.65rem 0 }
+  .os-pencere ol li button { font-size:1rem; padding:.4rem .3rem; gap:.55rem }
+  .os-eylemler { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem }
+  .os-eylemler button { width:100%; font-size:.93rem; padding:.65rem .15rem; min-height:44px }
+  .os-eylemler .os-dinle { min-width:0 }
+  .os-eylemler .os-basla { grid-column:-2 }
+}
+@media(max-width:520px) {
+  html[data-uyg="soz-izi"] header #watch { flex:none; font-size:0; width:36px; padding:0; gap:0 }
+  html[data-uyg="soz-izi"] header #watch svg { display:block }
+  html[data-uyg="soz-izi"] nav .uygulama-arac .oyun-yardim { padding:0; font-size:0; gap:0; width:var(--cap) }
+  .oyun-34-arac { --cap:36px; gap:.22rem }
+}
+@media(max-height:540px) {
+  .os-pencere ol li button { padding-block:.12rem; font-size:.96rem }
+  .os-pencere ol { margin:.5rem 0; gap:.1rem }
+  .oyun-34-arac { --cap:35px }
+}

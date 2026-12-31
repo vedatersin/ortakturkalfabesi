@@ -616,7 +616,7 @@ dialog .harf-cip { font-size:.95rem; margin:0 .05rem }
 </head>
 <body>
 <main id="icerik" tabindex="-1">
-<div class="oyun-sahnesi bozkirda-harf-carki"><header class="sayfa-bas"><div class="kap"><div class="sayfa-bas-ic"><div><h1>Bozkırda Harf Çarkı</h1></div><button type="button" class="oyun-yardim" id="guide-watch" aria-controls="wheel-guide" aria-expanded="false"><span aria-hidden="true">▶</span> Nasıl oynanır?</button></div></div></header>
+<div class="oyun-sahnesi bozkirda-harf-carki"><header class="sayfa-bas"><div class="kap"><div class="sayfa-bas-ic"><div><h1>Bozkırda Harf Çarkı</h1></div><button type="button" class="oyun-yardim" id="guide-watch" aria-haspopup="dialog"><span aria-hidden="true">?</span> Nasıl oynanır?</button></div></div></header>
 <section class="kap wheel-guide" id="wheel-guide" aria-labelledby="guide-title" hidden>
   <header class="guide-bar">
     <h2 id="guide-title">Örnek oyun</h2>
@@ -698,6 +698,7 @@ dialog .harf-cip { font-size:.95rem; margin:0 .05rem }
   </dialog>
 </div></div><section class="bolum-kisa z-su oyun-bilgi"><div class="kap"><div class="izgara iki"><div><h2>Beş harf, dört lehçe</h2><p>Ortak Türk Alfabesindeki Ə, X, Q, Ñ ve Ū harflerini her ülke farklı sayıda kullanır. Oyunlardaki sözcükler bu lehçelerden seçildi; her sözcüğün Türkiye Türkçesindeki karşılığı da verilir.</p><div class="tablo-kap" tabindex="0" role="region" aria-label="Beş harfin lehçelere göre kullanımı"><table class="tablo "><thead><tr><th scope="col">Lehçe</th><th scope="col">Alfabe</th><th scope="col">Beş harften kullandıkları</th><th scope="col">Sayı</th></tr></thead><tbody><tr><td>Azerbaycan Türkçesi</td><td>Kullanılan alfabe</td><td><span class="etiketler"><span class="harf-cip var" style="--h:var(--mercan);--hy:#fff">Ə</span><span class="harf-cip var" style="--h:var(--mor);--hy:#fff">X</span><span class="harf-cip var" style="--h:var(--kobalt);--hy:#fff">Q</span></span></td><td>3</td></tr><tr><td>Kazak Türkçesi</td><td>Önerilen alfabe (2026)</td><td><span class="etiketler"><span class="harf-cip var" style="--h:var(--mercan);--hy:#fff">Ä</span><span class="harf-cip var" style="--h:var(--kobalt);--hy:#fff">Q</span><span class="harf-cip var" style="--h:var(--zumrut);--hy:#fff">Ñ</span><span class="harf-cip var" style="--h:var(--altin);--hy:var(--gece)">Ū</span></span></td><td>4</td></tr><tr><td>Özbek Türkçesi</td><td>Yeni alfabe (2026 yasası)</td><td><span class="etiketler"><span class="harf-cip var" style="--h:var(--mor);--hy:#fff">X</span><span class="harf-cip var" style="--h:var(--kobalt);--hy:#fff">Q</span></span></td><td>2</td></tr><tr><td>Kırgız Türkçesi</td><td>Önerilen alfabe (2026)</td><td><span class="etiketler"><span class="harf-cip var" style="--h:var(--zumrut);--hy:#fff">Ñ</span></span></td><td>1</td></tr></tbody></table></div><p class="kucuk">Kazak Türkçesi önerisinde Ə sesi Ä ile yazılır. Türkmen Türkçesi kendi Latin alfabesini kullanır.</p></div><div class="pano cizgili"><h2 class="alt-baslik">Öğretmen için</h2><ul><li><b>Türkiye’deki 29 harf aynen kalır.</b> Bu beş harf Türkiye Türkçesine eklenmez; Türkiye Türkçesiyle yazılan metinler bu harflerle yazılmaz.</li><li>Amaç, Türk cumhuriyetlerinde yolda, çarşıda, okulda ya da bir şarkıda karşılaşılan yazıları tanıyıp okuyabilmektir.</li><li>Oyunlar önce Türkiye Türkçesine benzeyen tanıdık sözcüklerle başlar. Sonraki bölümlerde sözcük lehçedeki biçimiyle, Türkiye Türkçesindeki karşılığı da yanında verilir.</li><li>Okumak, anlamak demek değildir: Kazak Türkçesindeki <i>qol</i> sözcüğü Türkiye Türkçesinde “el” demektir.</li></ul><p class="kucuk">Lehçe sözcükleri uzman denetiminden geçirilecektir.</p></div></div></div></section>
 </main>
+<script src="../../js/oyun-ses.js?v=1" data-oyun="harf_carki"></script>
 <script>
 (() => {
   'use strict';
@@ -789,8 +790,8 @@ dialog .harf-cip { font-size:.95rem; margin:0 .05rem }
     cancelAnimationFrame(frame);
     guide.hidden = true;
     game.hidden = false;
-    watch.setAttribute('aria-expanded', 'false');
-    watch.focus({preventScroll: true});
+    window.OyunSes?.ornek(false);
+    (document.getElementById('uygulama-yardim') || watch).focus({preventScroll: true});
   }
 
   function play(now) {
@@ -803,24 +804,30 @@ dialog .harf-cip { font-size:.95rem; margin:0 .05rem }
     frame = requestAnimationFrame(play);
   }
 
-  watch.addEventListener('click', () => {
-    if (!guide.hidden) {
-      stop();
-      return;
-    }
+  function startExample() {
+    cancelAnimationFrame(frame);
+    window.OyunSes?.ornek(true);
     game.hidden = true;
     guide.hidden = false;
-    watch.setAttribute('aria-expanded', 'true');
     started = performance.now();
     showStep(0);
     close.focus({preventScroll: true});
     frame = requestAnimationFrame(play);
+  }
+  function showRules() {
+    if (!guide.hidden) stop();
+    dialog.showModal();
+  }
+  window.OyunSes?.yardimBagla({ ornek: startExample, kurallar: showRules });
+  document.addEventListener('click', event => {
+    if (!guide.hidden && event.target.closest('.oyun-yardim')) stop();
+  }, true);
+  watch.addEventListener('click', () => {
+    if (window.OyunSes) window.OyunSes.yardimAc();
+    else startExample();
   });
   close.addEventListener('click', stop);
-  rules.addEventListener('click', () => {
-    stop();
-    dialog.showModal();
-  });
+  rules.addEventListener('click', showRules);
   guide.addEventListener('keydown', event => {
     if (event.key === 'Escape') stop();
   });
@@ -1276,7 +1283,7 @@ const feedback = byId('feedback');
 const reveal = byId('reveal');
 const help = byId('oyun-kilavuz');
 const clues = byId('clues');
-let successAudio;
+const sound = window.OyunSes;
 let activeLevel = 0;
 let tiles = [];
 let chosen = [];
@@ -1286,29 +1293,6 @@ let jokers = 1;
 let bonusFound = new Set();
 const rewardedLevels = new Set();
 const lastWheelOrder = levels.map(() => '');
-
-function playSuccessSound() {
-  try {
-    successAudio ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (successAudio.state === 'suspended') successAudio.resume().catch(() => {});
-    const start = successAudio.currentTime;
-    [659.25, 880, 1108.73].forEach((frequency, index) => {
-      const tone = successAudio.createOscillator();
-      const volume = successAudio.createGain();
-      tone.type = 'sine';
-      tone.frequency.value = frequency;
-      const at = start + index * .065;
-      volume.gain.setValueAtTime(0, at);
-      volume.gain.linearRampToValueAtTime(.07, at + .008);
-      volume.gain.exponentialRampToValueAtTime(.001, at + .19);
-      tone.connect(volume).connect(successAudio.destination);
-      tone.start(at);
-      tone.stop(at + .2);
-    });
-  } catch {
-    // Reading and play remain available without audio support.
-  }
-}
 
 function nextUnfinishedLevel() {
   const unfinished = (level, index) => progress[index].found.size < level.words.length;
@@ -1484,7 +1468,14 @@ function updateSelection() {
 function pick(index) {
   if (transitioning || chosen.includes(index)) return;
   chosen.push(index);
+  sound?.harf(chosen.length);
   updateSelection();
+}
+
+function removeLetter() {
+  if (!chosen.length) return;
+  chosen.pop();
+  sound?.efekt('harf_sil');
 }
 
 function drawWheel(bag) {
@@ -1577,7 +1568,7 @@ function showMeaning(entry) {
   byId('discovered-tr').textContent = (entry.lang || levels[activeLevel].lang) + ' · Türkiye Türkçesinde “' + entry.tr + '”';
   byId('meaning').textContent = entry.clue;
 }
-function tryWord() {
+function tryWord(pendingLetter = false) {
   if (transitioning) return;
   const word = chosen.map(index => tiles[index].letter).join('');
   if (word.length < 2) {
@@ -1588,11 +1579,13 @@ function tryWord() {
   const level = levels[activeLevel];
   const state = progress[activeLevel];
   const answer = level.words.find(entry => entry.answer === word);
-  if (state.found.has(word)) feedback.textContent = word + ' zaten bulundu.';
-  else if (answer) {
+  if (state.found.has(word)) {
+    if (pendingLetter) sound?.harf(chosen.length);
+    feedback.textContent = word + ' zaten bulundu.';
+  } else if (answer) {
     state.found.add(word);
-    playSuccessSound();
     const completed = state.found.size === level.words.length;
+    sound?.efekt(completed ? 'bitis' : 'dogru');
     let earnedJoker = false;
     if (completed && !rewardedLevels.has(activeLevel)) {
       rewardedLevels.add(activeLevel);
@@ -1613,16 +1606,19 @@ function tryWord() {
       else setTimeout(advance, 650);
     }
   } else if (reserveWords.some(entry => entry.answer === word)) {
-    if (bonusFound.has(word)) feedback.textContent = word + ' zaten yedek kelimelerde.';
-    else {
+    if (bonusFound.has(word)) {
+      if (pendingLetter) sound?.harf(chosen.length);
+      feedback.textContent = word + ' zaten yedek kelimelerde.';
+    } else {
       bonusFound.add(word);
-      playSuccessSound();
+      sound?.efekt('dogru');
       feedback.textContent = word + ' doğru! Yedek kelimelere eklendi.';
       showMeaning(reserveWords.find(entry => entry.answer === word));
       updatePuzzle();
       saveProgress();
     }
   } else {
+    sound?.efekt('yanlis');
     feedback.textContent = word + ' bu bölümde yok. Tekrar dene.';
   }
   chosen = [];
@@ -1635,8 +1631,9 @@ wheel.addEventListener('pointerdown', event => {
   const start = Number(button.dataset.tile);
   const previous = [...chosen];
   chosen = [start];
-  gesture = { id: event.pointerId, lastTile: start, previous, dragging: false, x: event.clientX, y: event.clientY };
+  gesture = { id: event.pointerId, lastTile: start, previous, dragging: false, pending: !!previous.length, x: event.clientX, y: event.clientY };
   wheel.setPointerCapture(event.pointerId);
+  if (!previous.length) sound?.harf(1);
   updateSelection();
 });
 
@@ -1652,30 +1649,43 @@ function followPointer(event) {
     if (!wheel.classList.contains('dense-wheel') || distance <= rect.width * .37) index = Number(tile.dataset.tile);
   }
   if (index !== null && index !== gesture.lastTile) {
-    if (index === chosen.at(-2)) chosen.pop();
-    else if (!chosen.includes(index)) chosen.push(index);
-    gesture.dragging = true;
+    if (index === chosen.at(-2)) {
+      removeLetter();
+      gesture.pending = false;
+      gesture.dragging = true;
+    } else if (!chosen.includes(index)) {
+      // Son taşta, harf sesi yerine bırakma veya geri alma sonucu duyulur.
+      if (gesture.pending) sound?.harf(chosen.length);
+      chosen.push(index);
+      gesture.pending = true;
+      gesture.dragging = true;
+    }
   }
   gesture.lastTile = index;
-  updateSelection();
 }
 
 wheel.addEventListener('pointermove', event => {
-  if (gesture?.id === event.pointerId) followPointer(event);
+  if (gesture?.id !== event.pointerId) return;
+  for (const point of event.getCoalescedEvents?.() || []) followPointer(point);
+  followPointer(event);
+  updateSelection();
 });
 
 wheel.addEventListener('pointerup', event => {
   if (gesture?.id !== event.pointerId) return;
   followPointer(event);
-  const { dragging, previous } = gesture;
+  const { dragging, previous, pending } = gesture;
   gesture = null;
   if (dragging) {
-    tryWord();
+    tryWord(pending);
   } else {
     const tile = chosen[0];
     chosen = previous;
-    if (chosen.at(-1) === tile) chosen.pop();
-    else if (!chosen.includes(tile)) chosen.push(tile);
+    if (chosen.at(-1) === tile) removeLetter();
+    else if (!chosen.includes(tile)) {
+      chosen.push(tile);
+      if (pending) sound?.harf(chosen.length);
+    }
     updateSelection();
   }
 });
@@ -1697,12 +1707,13 @@ reveal.onclick = () => {
   if (!tile) return;
   state.hints.add(tile.key);
   jokers--;
+  sound?.efekt('ipucu');
   updatePuzzle();
   saveProgress();
   feedback.textContent = 'Açılan harf ' + tile.letter + '.';
 };
-byId('undo').onclick = () => { chosen.pop(); updateSelection(); };
-byId('try-word').onclick = tryWord;
+byId('undo').onclick = () => { removeLetter(); updateSelection(); };
+byId('try-word').onclick = () => tryWord();
 function renderClues() {
   const level = levels[activeLevel];
   const { found } = progress[activeLevel];
@@ -1730,7 +1741,10 @@ clues.addEventListener('toggle', () => {
 document.addEventListener('pointerdown', event => {
   if (clues.open && !clues.contains(event.target)) clues.open = false;
 });
-byId('shuffle').onclick = () => drawWheel(wheelBags[activeLevel]);
+byId('shuffle').onclick = () => {
+  drawWheel(wheelBags[activeLevel]);
+  sound?.efekt('karistir');
+};
 byId('replay').onclick = () => {
   for (const { found, hints } of progress) {
     found.clear();
@@ -1757,8 +1771,11 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Backspace' || event.key === 'Escape') {
     if (!chosen.length) return;
     event.preventDefault();
-    if (event.key === 'Backspace') chosen.pop();
-    else chosen = [];
+    if (event.key === 'Backspace') removeLetter();
+    else {
+      chosen = [];
+      sound?.efekt('harf_sil');
+    }
     updateSelection();
   } else if (event.key === 'Enter' && (!event.target.closest('button') || event.target.closest('.letter'))) {
     if (chosen.length < 2 || event.target.closest('.letter')) return;

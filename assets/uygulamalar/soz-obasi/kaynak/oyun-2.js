@@ -10,7 +10,7 @@ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',next:'M9 6l6 6-6 6',
 clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
 sound:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3ZM16 9l6 6M22 9l-6 6'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
-document.querySelectorAll('i').forEach(i=>i.outerHTML=icon(i.textContent))
+document.querySelectorAll('main i').forEach(i=>i.outerHTML=icon(i.textContent))
 const DICTIONARY=(()=>{const d=window.sozVerileri[0];for(const [word,canonical,language,meanings,botAllowed,sourceHeadwords] of window.sozVerileri[1]){d.entries.push({word,canonical,language,meanings,meaning:meanings[0],botAllowed,rank:botAllowed?3:1,sourceHeadwords,status:"approved",verified:true,source:"https://tr.wiktionary.org/wiki/"+encodeURIComponent(canonical)+"#"+(language==="tr"?"Türkçe":"Azerice"),sourceName:"Vikisözlük katkıda bulunanlar · Kaikki/Wiktextract",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/",...(language==="az"?{transliteration:"Azerbaycan Türkçesi. Ə→Ä; Q ve X korunur."}:{})})}return d})();
 delete window.sozVerileri;
 const lexicon=new Map(DICTIONARY.entries.map(e=>[e.word,e]));
@@ -37,10 +37,17 @@ $('#legend').innerHTML=['Kelime × 3','Kelime × 2','Harf × 3','Harf × 2','Ba�
 const avatar=bot=>'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="'+(bot?'#6577b4':'#3eab9c')+'"/>'+(bot?'<path d="M32 11v13" stroke="white" stroke-width="3"/><circle cx="32" cy="10" r="4" fill="#ffcd74"/><rect x="6" y="29" width="52" height="13" rx="6" fill="#92c7ed"/><rect x="11" y="18" width="42" height="35" rx="13" fill="#eef6ff"/><rect x="16" y="24" width="32" height="22" rx="9" fill="#192e4f"/><path d="M24 32v5m16-5v5" stroke="#52ebff" stroke-width="5" stroke-linecap="round"/>':'<path fill="#29313a" d="M12 48L15 22Q32-4 49 22L52 48Z"/><path fill="#d46342" d="M9 54Q32 33 55 54Q32 74 9 54"/><rect x="17" y="17" width="30" height="31" rx="14" fill="#ffd098"/><path fill="#472e24" d="M16 32V17H48V32L35 22Z"/><path fill="#ad4837" d="M12 23Q14 12 32 4Q50 12 52 23Z"/><path d="M13 22H51" stroke="#ffcf78" stroke-width="5"/><path d="M32 13L38 21L32 27L26 21Z" fill="#23afaa"/><path d="M25 33v1m14-1v1" stroke="#462a20" stroke-width="4" stroke-linecap="round"/><path d="M28 40q4 4 8 0" fill="none" stroke="#ab4933" stroke-width="2"/>')+'</svg>'
 const placements=new Map()
 function resetDraft(){placements.clear();draft={};selected=-1}
-let g,draft={},selected=-1,muted=false,timer,ctx,drag
+let g,draft={},selected=-1,timer,drag
 const dialog=$('dialog'),rack=()=>g.racks[net?net.me:g.turn],locked=()=>shuffling||g.dictionaryVersion!==DICTIONARY.version||g.over||net&&(g.waiting||g.turn!==net.me)||g.cover||g.bot&&g.turn===1,keys=()=>Object.keys(draft).map(Number)
-function beep(f=480){if(muted)return;try{ctx??=new AudioContext();let o=ctx.createOscillator(),v=ctx.createGain();v.gain.value=.07;v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.15);o.frequency.value=f;o.connect(v).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.16)}catch{}}
-function sound(){muted=!muted;beep()}
+const obaSes=window.OyunSes
+function sound(){obaSes?.tumunuAyarla(!obaSes.acik())}
+function updateSoundButton(){
+ const button=$('#oba-ses')
+ if(!button)return
+ const enabled=obaSes?.acik()
+ button.innerHTML=icon(enabled?'sound':'mute')+'<span>'+(enabled?'Sesi kapat':'Sesi aç')+'</span>'
+}
+obaSes?.degisince(updateSoundButton)
 
 function mix(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function start(bot=true,names=['Siz','Bilgisayar'],first=false){
@@ -228,7 +235,8 @@ function runBot(){
 }
 function commit(p,a){
  for(let [i,c] of Object.entries(p)){rack().splice(rack().indexOf(c),1);g.board[i]=c}
- g.last=Object.keys(p).map(Number);g.scores[g.turn]+=a.score;fill();beep(750);finish(a.word,a.score)
+ g.last=Object.keys(p).map(Number);g.scores[g.turn]+=a.score;fill()
+ finish(a.word,a.score,g.bot&&g.turn===1?'tas_koy':'dogru')
 }
 const panel=$('#drawer'),trigger=$('#burger')
 let sliding=false
@@ -294,15 +302,17 @@ function menu(page='home'){
  ['Bonus kareler','gem','bonus'],['Ortak alfabe','book','alphabet'],
  ['Son hamleler','clock','moves'],['Harf tablosu','grid',inventory],['Onaylı sözlük','book',dictionaryView],
  ['Karşılaştır','bars',compare],[$('#frame').classList.contains('zoom')?'Küçült':'Büyüt','gem',magnify],
- ['Harf rehberi','book',()=>guide()],['Nasıl oynanır?','help',()=>help()],
- [muted?'Sesi aç':'Sesi kapat',muted?'mute':'sound',sound],['Teslim ol','flag',surrender,!!(g.over||g.cover||g.waiting||g.bot&&g.turn)]]
+ ['Harf rehberi','book',()=>guide()],['Nasıl oynanır?','help',()=>obaSes?obaSes.yardimAc():rules()],
+ ['Sesi aç','mute',sound,!obaSes],['Teslim ol','flag',surrender,!!(g.over||g.cover||g.waiting||g.bot&&g.turn)]]
  const grid=document.createElement('div');grid.id='menuGrid';slot.append(grid)
  for(const [label,key,fn,disabled] of controls){
  const btn=document.createElement('button')
  btn.innerHTML=icon(key)+'<span>'+label+'</span>';btn.disabled=!!disabled
+ if(fn===sound)btn.id='oba-ses'
  btn.onclick=()=>typeof fn==='string'?menu(fn):closePanel(fn)
  grid.append(btn)
  }
+ updateSoundButton()
  }
  if(!panel.open){
  panel.showModal();trigger.setAttribute('aria-expanded','true')
@@ -351,6 +361,7 @@ function surrender(){
  dialog.close()
  if(net)return syncRoom('resign')
  g.resigned=i;g.over=true;g.log.unshift({word:'Teslim oldu',score:0,id:i})
+ obaSes?.efekt('bitis')
  resetDraft();render();resume()
  }
 }
@@ -367,10 +378,11 @@ function magnify(index=null){
  frame.scrollTop=(frame.scrollHeight-frame.clientHeight)/2
  }
 }
-function finish(word,score=0){
+function finish(word,score=0,effect){
  g.log.unshift({word,score,id:g.turn});g.idle=score?0:g.idle+1
  if(!rack().length||g.idle>=4)g.over=true
  else {g.turn=1-g.turn;g.cover=!g.bot}
+ if(g.over||effect)obaSes?.efekt(g.over?'bitis':effect)
  resetDraft();render();resume()
 }
 function resume(){
@@ -379,7 +391,7 @@ function resume(){
  if(g.cover){modal('Sıradaki oyuncu • '+g.names[g.turn],'<p>Cihazı sıradaki oyuncuya verin.</p><button class="play" onclick="g.cover=false;dialog.close();render()">Taşlarımı göster</button>',false);return}
  if(g.bot&&g.turn===1){clearTimeout(timer);timer=setTimeout(runBot,180)}
 }
-function play(){if(locked())return;let a=assess(draft);if(a.error){const text=a.error.startsWith('Geçersiz Hamle:')?a.error:'Geçersiz Hamle: '+a.error;$('#status').textContent=text;return toast(text)}if(net)return syncRoom("play");commit(draft,a)}
+function play(){if(locked())return;let a=assess(draft);if(a.error){obaSes?.efekt('yanlis');const text=a.error.startsWith('Geçersiz Hamle:')?a.error:'Geçersiz Hamle: '+a.error;$('#status').textContent=text;return toast(text)}if(net)return syncRoom("play");commit(draft,a)}
 function copyTileFace(el,ghost){
  const source=getComputedStyle(el),number=getComputedStyle(el.querySelector('sub'))
  for(const prop of ['font-family','font-size','font-weight','font-style','font-variant','line-height','letter-spacing','text-shadow','color','display','align-items','justify-content','padding','box-sizing','border','border-radius','background','box-shadow']){
@@ -402,13 +414,14 @@ async function shuffle(){
  if(locked()||drag)return
  const slots=free().map((c,i)=>c?i:-1).filter(i=>i>=0)
  if(slots.length<2)return
+ obaSes?.efekt('karistir')
  let order=mix(slots.slice())
  if(order.every((v,i)=>v===slots[i]))order.push(order.shift())
  const hand=rack(),old=hand.slice(),state=g
  const rects=new Map(slots.map(i=>[i,gameRect(document.querySelector('#rack [data-r="'+i+'"]'))]))
  selected=-1
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
- slots.forEach((from,k)=>hand[order[k]]=old[from]);beep();render();return
+ slots.forEach((from,k)=>hand[order[k]]=old[from]);render();return
  }
  shuffling=true
  const moves=slots.map((from,k)=>{
@@ -424,7 +437,6 @@ async function shuffle(){
  const anim=ghost.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d('+(dx*.45)+'px,'+(dy-lift)+'px,0) rotate('+(dx>0?6:-6)+'deg)',offset:.5},{transform:'translate3d('+dx+'px,'+dy+'px,0)'}],{duration:430+k*17,easing:'cubic-bezier(.35,0,.25,1)',fill:'forwards'})
  shuffleRuns.push(anim);return anim.finished.catch(()=>{})
  })
- beep()
  await Promise.all(moves)
  if(!shuffling||g!==state)return
  slots.forEach((from,k)=>hand[order[k]]=old[from])
@@ -433,7 +445,8 @@ async function shuffle(){
 
 function recall(){
  if(locked())return
- resetDraft();beep(360);render()
+ if(placements.size||selected>=0)obaSes?.efekt('harf_sil')
+ resetDraft();render()
 }
 function swap(indices,computer=false){
  if(locked()&&!computer)return
@@ -467,7 +480,7 @@ function free(){
 }
 function takeBack(i){
  if(locked()||!placements.has(i))return
- placements.delete(i);delete draft[i];selected=-1;beep(360);render()
+ placements.delete(i);delete draft[i];selected=-1;obaSes?.efekt('harf_sil');render()
 }
 function putTile(i,slot,from=null){
  if(locked()||g.board[i]||draft[i]||!rack()[slot])return
@@ -475,7 +488,7 @@ function putTile(i,slot,from=null){
  if(placements.get(from)!==slot)return
  placements.delete(from);delete draft[from]
  }else if(!free()[slot])return
- draft[i]=rack()[slot];placements.set(i,slot);selected=-1;beep();render()
+ draft[i]=rack()[slot];placements.set(i,slot);selected=-1;obaSes?.efekt('tas_koy');render()
 }
 function place(i){
  if(locked())return
@@ -607,7 +620,12 @@ $('#board').onclick=e=>{
  }
  lastBlankTap=null;place(i)
 }
-const choose=i=>{if(locked())return;selected=selected==i?-1:i;render()}
+const choose=i=>{
+ if(locked()||!free()[i])return
+ selected=selected===i?-1:i
+ if(selected>=0)obaSes?.harf(1)
+ render()
+}
 $('#rack').onclick=e=>{let el=e.target.closest('button');if(el)choose(+el.dataset.r)}
 const boardEl=$('#board'),rackEl=$('#rack')
 let suppressClick=false
@@ -660,6 +678,7 @@ function moveDrag(e){
  if(!d||d.id!==e.pointerId)return
  if(!d.ghost){
  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<(d.touch?7:4))return
+ if(d.from===null&&d.slot!==selected)obaSes?.harf(1)
  const ghost=d.ghost=document.createElement('div')
  const c=rack()[d.slot]
  ghost.className='dragPiece'+(extra.includes(c)?' sea':'')
@@ -711,6 +730,7 @@ window.onkeydown=e=>{if(drag){if(e.key==="Escape")clearDrag();return}if(panel.op
 let notice
 function toast(s){clearTimeout(notice);$('#toast').textContent=s;notice=setTimeout(()=>$('#toast').textContent='',2200)}
 function modal(title,html,close='Kapat'){
+ stopDemo()
  if(panel.open&&!sliding)closePanel()
  dialog.innerHTML='<h2>'+title+'</h2>'+html+(close?'<button onclick="dialog.close()">'+close+'</button>':'')
  dialog.oncancel=e=>{if(!close)e.preventDefault()};dialog.showModal()
@@ -724,6 +744,13 @@ function guide(c='Q'){
  modal('Ortak alfabe · '+c,'<p>'+c+' · '+points[c]+' puan. Bu oyunda yalnızca sözlükte kayıtlı yazılışlar kabul edilir.</p>'+(entries.length?entries.slice(0,30).map(entryHTML).join(''):'<p>Bu harf Türkiye Türkçesinde de kullanılır. Tüm kelimeleri onaylı sözlükten arayabilirsin.</p>')+'<button onclick="dictionaryView()">Onaylı sözlüğü aç</button>')
 }
 let demoFrame
+function stopDemo(){
+ if(demoFrame==null)return
+ cancelAnimationFrame(demoFrame)
+ demoFrame=null
+ obaSes?.ornek(false)
+}
+dialog.addEventListener('close',()=>{if(!dialog.open)stopDemo()})
 function help(){
  cancelAnimationFrame(demoFrame)
  dialog.innerHTML=`<div class="showcase" role="group" aria-label="Nasıl oynanır?">
@@ -732,7 +759,7 @@ function help(){
  <div class="miniZoom"><div class="mini" aria-hidden="true"></div></div>
  <div class="desc" aria-live="polite"></div>
  <div class="hand" aria-hidden="true"></div><span class="demoShuffle">↝ Karıştır</span>
- <div class="checkrow"><span class="confirm" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3v18l14-9Z"/></svg></span><span id="verdict"></span><span class="demoMenu">☰</span></div>
+ <div class="checkrow"><span class="confirm" aria-label="Oyna"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3v18l14-9Z"/></svg></span><span id="verdict"></span><span class="demoMenu">☰</span></div>
  <div class="foot"><button id="pause">Duraklat</button><button id="again">Tekrar izle</button><button id="allrules">Kurallar</button></div>
  <div class="flying"></div><svg class="pointer" viewBox="0 0 34 42" fill="#112335" stroke="white" stroke-width="2.3" stroke-linejoin="round"><path d="M2 2L30 23L18 24L25 37L18 40L11 27L3 35Z"/></svg></div>`
  const root=$('.showcase'),grid=$('.mini'),hand=$('.hand'),mouse=$('.pointer'),fly=$('.flying'),caption=$('.desc'),check=$('.confirm'),verdict=$('#verdict')
@@ -747,7 +774,7 @@ function help(){
  const a=assess(opening,empty),b=assess(wrong,board),c=assess(right,board)
  const steps=[
  [0,'İlk kelimeyi ortadaki yıldızdan geçir.','İlk hamle'],
- [3.55,'Kelimeyi kontrol etmek için ▶ Play düğmesine bas.','OBA'],
+ [3.55,'Kelimeyi kontrol etmek için ▶ Oyna düğmesine bas.','OBA'],
  [4.35,'OBA doğru! Yıldız puanı ikiye katladı.','✓ OBA  +'+a.score+' puan','yes'],
  [6.3,'Şimdi sıra rakipte. B harfinden aşağı doğru yaz.','İkinci hamle'],
  [8.7,'Yeni kelimeyi de ▶ ile kontrol et.','BEX'],
@@ -867,11 +894,14 @@ function help(){
  $('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'Devam et':'Duraklat'}
  $('#again').onclick=()=>{elapsed=0;paused=false;$('#pause').textContent='Duraklat'}
  $('#allrules').onclick=rules
- dialog.oncancel=null;dialog.showModal();dialog.scrollTop=0;tick(prev)
+ dialog.oncancel=null;dialog.showModal();dialog.scrollTop=0
+ obaSes?.ornek(true)
+ tick(prev)
 }
 function rules(){
  modal('Nasıl oynanır?','<p>Bir taşa, ardından kareye dokun veya taşı sürükle. Yeni taşı başka bir kareye sürükleyebilirsin. Geri almak için taşa dokun veya alt sıraya sürükle. <b>Geri al</b> bu hamlede yerleştirdiğin bütün taşları geri çeker. <b>Oyna</b> ile hamleni tamamla.</p><p>En az iki harfle yatay veya dikey bir kelime yaz. İlk kelime ortadaki yıldızdan geçer ve iki kat puan alır. Sonraki hamleler tahtaya bağlanmalı. Çapraz kesişmelerde oluşan her kelime de sözlükte olmalı.</p><p>H harfin, K kelimenin puanını katlar. Bonus yalnızca yeni taşlarda geçerlidir. Yedi taşı birden kullanmak 30 puan kazandırır.</p><p>Torba boşken bir el bitince veya art arda dört pas ya da değişim yapılınca en yüksek puan kazanır.</p><p>Yalnızca onaylı oyun sözlüğündeki kelimeler kabul edilir. Her kelimeye dil, kısa anlam ve kaynak bağlıdır. Kesişen bütün kelimeler de doğrulanır. Oyuncular kapsamlı kabul sözlüğünü kullanır. Bilgisayar ayrı bir yaygın kelime listesiyle oynar. Eski taşlar açık sarı, son hamlenin yeni taşları turuncu, henüz oynanmayan taşlar canlı sarıdır.</p><button onclick="dictionaryView()">Onaylı sözlük</button><button onclick="help()">Örnek oyunu izle</button><button onclick="guide()">Harf rehberi</button>')
 }
+obaSes?.yardimBagla({ornek:help,kurallar:rules})
 let net=null,busy=false,pollTimer,offline=false
 function lobby(code=''){
  modal('Çevrim içi oyun','<p>Farklı cihazlarda oynamak için bir oda kur veya arkadaşının koduyla katıl.</p><label>Takma ad<input id="nick" maxlength="14" placeholder="Oyuncu"></label><button class="play" onclick="connectRoom(true)">Oda kur</button><br><label>Oda kodu<input id="room" placeholder="10 karakter" maxlength="10"></label><button onclick="connectRoom(false)">Odaya katıl</button><small id="err"></small><p>7 gün hamle yapılmayan odalar kapanır. Aynı tarayıcıdan geri dönebilirsin.</p>','Vazgeç')
@@ -898,12 +928,13 @@ function resetNet(){
 }
 function accept(a){
  if(a.same)return
- const waiting=g?.waiting
+ const waiting=g?.waiting,played=net.rev>=0&&!g?.over&&a.rev!==net.rev
  net.rev=a.rev;g=a.game;resetDraft()
  if(waiting&&!g.waiting&&$('#url'))dialog.close()
  render()
+ if(played&&g.over)obaSes?.efekt('bitis')
+ else if(played&&g.log[0]?.score)obaSes?.efekt(g.log[0].id===net.me?'dogru':'tas_koy')
  if(g.over||g.dictionaryVersion!==DICTIONARY.version)resume();
- else if(!locked())beep(650)
 }
 async function connectRoom(create,auto=''){
  const code=auto||$('#room').value.trim().toUpperCase()

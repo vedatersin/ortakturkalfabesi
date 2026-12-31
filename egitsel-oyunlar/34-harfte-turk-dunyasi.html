@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/css/ic-sayfa.css?v=87">
 <link rel="stylesheet" href="../assets/css/kitaplik.css?v=66">
 <link rel="stylesheet" href="../assets/css/oyun-giris.css?v=94">
+<link rel="stylesheet" href="../assets/css/oyun-ses.css?v=1" data-oyun-ses>
 <link rel="preload" as="image" href="../assets/img/uygulama/kartlar/34-harfte-turk-dunyasi.webp?v=110">
 <meta property="og:image" content="https://vedatersin.github.io/ortakturkalfabesi/assets/img/uygulama/kartlar/34-harfte-turk-dunyasi.webp?v=110">
 </head>
@@ -98,9 +99,12 @@
   <div class="oynatici-ust">
     <a href="../uygulamalar/index.html" aria-label="Keşfet ve Oyna sayfasına dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Keşfet ve Oyna</span></a>
     <h1>34 Harfte Türk Dünyası</h1>
-    <button type="button" id="genislet" aria-label="Tam ekran" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg><span>Tam ekran</span></button>
+    <div class="oyun-34-arac" role="group" aria-label="Oyun araçları">
+      <button type="button" class="oyun-yardim" aria-label="Nasıl oynanır?" aria-haspopup="dialog" disabled><b aria-hidden="true">?</b><span>Nasıl oynanır?</span></button>
+      <button type="button" id="genislet" aria-label="Tam ekran" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg><span>Tam ekran</span></button>
+    </div>
   </div>
-  <iframe data-src="../assets/egitsel-oyunlar/34-harfte-turk-dunyasi/" title="34 Harfte Türk Dünyası" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+  <iframe data-src="../assets/egitsel-oyunlar/34-harfte-turk-dunyasi/?v=ses1" title="34 Harfte Türk Dünyası" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
 </div>
 <script src="../assets/js/katalog-oynatici.js?v=90"></script>
 <script src="../assets/js/oyun-giris.js?v=105"></script>

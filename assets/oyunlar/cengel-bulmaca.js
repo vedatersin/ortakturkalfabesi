@@ -173,13 +173,24 @@ tahta.addEventListener('click',e=>{
 
 });
 
-function yaz(ch){
+function yaz(ch,ipucu=false){
  if(secK<0||!secH)return;
  const h=hucre[secH];
  if(h.ks.some(i=>kel[i].ok)&&h.v===h.ch){ileri();return}
  h.v=ch;h.yanlis=false;
  kayitla();
- if(!denetle())ileri();else ciz();
+ const k=kel[secK];
+ const sira=k.hs.findIndex(x=>x.join(',')===secH)+1;
+ const yeni=denetle();
+ if(yeni){
+   if(!kel.every(x=>x.ok))window.OyunSes?.efekt('dogru');
+   ciz();
+ }else{
+   if(k.hs.every(x=>hucre[x.join(',')].v))window.OyunSes?.efekt('yanlis');
+   else if(ipucu)window.OyunSes?.efekt('ipucu');
+   else window.OyunSes?.harf(sira);
+   ileri();
+ }
 }
 function ileriSar(){ciz();if(zoom){olc();kelimeyiGor()}else gor();if(klavyeAcik())ortala()}
 function ileri(){
@@ -191,8 +202,8 @@ function geri(){
  if(secK<0)return;
  const k=kel[secK],j=k.hs.findIndex(x=>x.join(',')===secH),h=hucre[secH];
  const coz=x=>x.ks.some(i=>kel[i].ok);
- if(h.v&&!coz(h)){h.v='';h.yanlis=false}
- else if(j>0){secH=k.hs[j-1].join(',');const p=hucre[secH];if(!coz(p)){p.v='';p.yanlis=false}}
+ if(h.v&&!coz(h)){h.v='';h.yanlis=false;window.OyunSes?.efekt('harf_sil')}
+ else if(j>0){secH=k.hs[j-1].join(',');const p=hucre[secH];if(!coz(p)){if(p.v)window.OyunSes?.efekt('harf_sil');p.v='';p.yanlis=false}}
  kayitla();ciz();
 }
 function kayitla(){const o={};for(const k in hucre)if(hucre[k].v)o[k]=hucre[k].v;kayit.v[lv]=o;sakla()}
@@ -267,7 +278,7 @@ $('bHarf').onclick=()=>{
  const hedef=[secH,...k.hs.map(x=>x.join(','))].find(key=>key&&k.hs.some(x=>x.join(',')===key)&&hucre[key].v!==hucre[key].ch);
  if(!hedef)return;
  (kayit.h??={})[lv]=((kayit.h[lv])||0)+1;sakla();
- secH=hedef;yaz(hucre[hedef].ch);
+ secH=hedef;yaz(hucre[hedef].ch,true);
 };
 
 $('bSil').onclick=e=>{
@@ -283,6 +294,7 @@ function konfeti(){
  for(let i=0;i<70;i++){const d=document.createElement('div');d.className='konfeti';d.style.left=Math.random()*100+'vw';d.style.background=r[i%r.length];d.style.animationDuration=(2+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}
 }
 function bitti(){
+ window.OyunSes?.efekt('bitis');
  $('pTx').textContent=lv<3?`${lv}. seviyedeki ${kel.length} kelimenin hepsini buldun${hak()?`, üstelik ${hak()} harf hakkın hâlâ duruyor`:''}. Sırada daha uzun kelimeler var!`:'Son seviyenin bütün kelimelerini buldun!';
  $('pSonraki').style.display=lv<3?'':'none';
  $('perde').showModal();konfeti();$(lv<3?'pSonraki':'pKapat').focus();

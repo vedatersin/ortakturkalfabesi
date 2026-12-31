@@ -13,6 +13,7 @@
 <section class="history"><h3><i>clock</i>Son hamleler</h3><div id="moves"></div></section></aside>
 </main>
 <dialog></dialog><dialog id="drawer" aria-labelledby="panelTitle"></dialog><div id="toast" role="alert"></div>
+<script src="../../js/oyun-ses.js?v=1" data-oyun="soz_obasi"></script>
 <script src="kaynak/oyun-1.js"></script>
 <script type="module">
 try {
@@ -21,7 +22,7 @@ try {
   const akis = yanit.body.pipeThrough(new DecompressionStream('gzip'));
   window.sozVerileri = await new Response(akis).json();
   const oyun = document.createElement('script');
-  oyun.src = 'kaynak/oyun-2.js';
+  oyun.src = 'kaynak/oyun-2.js?v=2';
   document.body.appendChild(oyun);
 } catch (hata) {
   console.error(hata);
