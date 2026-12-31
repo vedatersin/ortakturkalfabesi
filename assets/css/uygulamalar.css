@@ -230,7 +230,7 @@ body:has(.oa-dialog[open]){overflow:hidden}
   .oa-gecis{gap:2px}
 }
 .oa-ac[aria-label="Oyna — ISTAR"]{
-  background:#8d2438;color:#fff8ec;box-shadow:inset 0 0 0 2px #f2ddc5,0 3px 0 #501626,0 7px 14px #07304d4d
+  background:var(--turkuaz-koyu);color:#fff;box-shadow:inset 0 0 0 1px #ffffff70,0 6px 22px #0014194d
 }
-.oa-ac[aria-label="Oyna — ISTAR"]:hover{background:#a63244}
+.oa-ac[aria-label="Oyna — ISTAR"]:hover{background:#00636c}
 /* /ISTAR */
