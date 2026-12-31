@@ -69,6 +69,11 @@
 
   document.querySelectorAll(".takvim-serit").forEach(alan => {
     const liste = alan.querySelector(".takvim-kayar");
+    // Eski HTML önbellekten geldiğinde fotoğraf bölümünü yeniden başlatma.
+    if (liste.querySelector(":scope > article.gun")) {
+      alan.closest('section[aria-labelledby="b-gun"]')?.remove();
+      return;
+    }
     const gecis = alan.querySelector(".vitrin-gecis");
     if (liste.children.length < 2) return;
     liste.classList.add("takvim-hazir");

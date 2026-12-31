@@ -229,6 +229,7 @@
 
   const strip = document.getElementById("gunSerit");
   if (strip) {
+    strip.replaceChildren();
     // Sekme tuşu yalnızca görünen yapraklara uğrar. Yön tuşları tüm şeridi gezebilir.
     const visibleCards = new IntersectionObserver(entries => {
       for (const entry of entries) entry.target.tabIndex = entry.intersectionRatio >= .9 ? 0 : -1;

@@ -90,6 +90,9 @@
 .vitrin-bilgi a:hover{text-decoration:underline}
 .vitrin-bilgi p{font-size:1rem;color:var(--soluk);margin:.25rem 0 0}
 
+/* Eski ana sayfa önbellekten geldiyse fotoğraf şeridini ilk çizimde de gizle. */
+section[aria-labelledby="b-gun"]:has(#gunSerit > article.gun){display:none}
+
 /* Ana sayfada yatay kaydırılan takvim yaprakları. */
 .takvim{
   --ara:clamp(1rem,1.7vw,1.65rem);--sutun:4;
