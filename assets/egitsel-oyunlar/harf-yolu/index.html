@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Harf Yolu Versiyon 2</title>
 <link rel="preload" as="fetch" href="../alageyikin-pesinde/app/paket-ortak.bin?v=91" crossorigin>
-<link rel="preload" as="fetch" href="oyun.bin?v=113" crossorigin>
+<link rel="preload" as="fetch" href="oyun.bin?v=2027ses1" crossorigin>
 
 <meta name="description" content="Ortak Türk Alfabesi’nin harflerini tanıtan 3B macera oyunu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -212,7 +212,7 @@ button svg.s+b{font-weight:inherit}
 <div id="pano" role="dialog" aria-modal="true" hidden><div></div></div>
 <script src="three.min.js"></script>
 <script>(async () => {
-  const yanit = await fetch('oyun.bin?v=113');
+  const yanit = await fetch('oyun.bin?v=2027ses1');
   if (!yanit.ok) throw Error('Oyun paketi yüklenemedi.');
   const akis = yanit.body.pipeThrough(new DecompressionStream('gzip'));
   const kod = document.createElement('script');
