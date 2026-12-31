@@ -7,14 +7,14 @@
 <meta name="description" content="Türk dünyasını küre üzerinde keşfet. Yedi ülkenin başkentlerini gör, alfabelerini incele ve ortak harflerini tanı.">
 <link rel="icon" href="../assets/img/brand/sekme.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/commissioner-latin-flar-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/img/atlas-kure.webp" as="image" type="image/webp">
+<link rel="preload" href="../assets/img/atlas-kure.webp?v=rolyef-2" as="image" type="image/webp">
 <link rel="stylesheet" href="../vendor/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/platform.css?v=124">
 <link rel="stylesheet" href="../assets/css/ust-menu.css?v=97">
 <link rel="stylesheet" href="../assets/css/ic-sayfa.css?v=87">
 <link rel="stylesheet" href="../assets/css/ulke-alfabeleri.css?v=112">
-<link rel="stylesheet" href="../assets/css/atlas-tam.css?v=kure-1">
+<link rel="stylesheet" href="../assets/css/atlas-tam.css?v=rolyef-2">
 </head>
 <body class="atlas-sayfasi" data-kok="../">
 <a class="atla" href="#icerik">Haritaya geç</a>
@@ -92,20 +92,18 @@
     <clipPath id="atlas-hat-alani"><path clip-rule="evenodd" d="M0 0H1000V480H0Z M143.87 307.4a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0Z M440.11 292.75a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0Z M755.96 123.99a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0Z M865.41 252.09a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0Z M797.93 277.97a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0Z M611.28 345.89a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0Z M115.18 406.66a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0Z"/></clipPath>
     <clipPath id="atlas-ufuk"><circle cx="526" cy="710" r="710"/></clipPath>
     <radialGradient id="atlas-hale">
-      <stop offset=".79" stop-color="#248fc6" stop-opacity="0"/>
-      <stop offset=".85" stop-color="#358dbc" stop-opacity=".26"/>
-      <stop offset=".876" stop-color="#53bafa" stop-opacity=".63"/>
-      <stop offset=".886" stop-color="#adebff"/><stop offset=".89" stop-color="#58befb" stop-opacity=".76"/>
-      <stop offset=".905" stop-color="#2891d6" stop-opacity=".32"/>
-      <stop offset="1" stop-color="#176990" stop-opacity="0"/>
+      <stop offset=".88" stop-color="#fff"/>
+      <stop offset=".891" stop-color="#edffff"/>
+      <stop offset=".914" stop-color="#e4fdff" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#daf6f8" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="atlas-atmosfer">
-      <stop offset=".79" stop-color="#64bdf2" stop-opacity="0"/>
-      <stop offset=".96" stop-color="#7acdf7" stop-opacity=".22"/>
-      <stop offset=".99" stop-color="#a9ebff" stop-opacity=".69"/>
-      <stop offset="1" stop-color="#e2fdff"/>
+      <stop offset=".84" stop-color="#6fc3c9" stop-opacity="0"/>
+      <stop offset=".974" stop-color="#6fc3c9" stop-opacity=".22"/>
+      <stop offset=".993" stop-color="#75c4ca" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#daf6f8"/>
     </radialGradient>
-    <pattern id="atlas-gok" width="430" height="271" patternUnits="userSpaceOnUse" fill="#ebfaff">
+    <pattern id="atlas-gok" width="430" height="271" patternUnits="userSpaceOnUse" fill="#fff">
       <circle cx="308.73" cy="39.33" r="0.38" opacity="0.32"/>
       <circle cx="229.44" cy="26.23" r="0.66" opacity="0.5"/>
       <circle cx="418.38" cy="214.52" r="0.25" opacity="0.75"/>
@@ -202,15 +200,16 @@
       C885.42 243.25 917.2 260.68 916.7 240.88 S892 200.54 876.27 189.55
       C839.28 165.17 822.05 168.18 797.52 147.26 S779.54 131.55 761.16 123.99"/>
   </defs>
-  <!-- Natural Earth I, 1:50m (naturalearthdata.com). Düşey perspektif 54°D, 24°K, merkezden 1.49 R.
+  <!-- Natural Earth Shaded Relief ve göller 1:50m, ülke sınırları 1:10m (naturalearthdata.com).
+       Düşey perspektif 54°D, 24°K, merkezden 1.49 R.
        Ülke sınırları, başkentler ve zemin aynı izdüşümde. Küre merkezi (526, 710), yarıçapı 710. -->
   <g aria-hidden="true" pointer-events="none">
     <rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#atlas-gok)"/>
     <circle cx="526" cy="710" r="800" fill="url(#atlas-hale)"/>
     <g clip-path="url(#atlas-ufuk)">
-      <circle cx="526" cy="710" r="710" fill="#316b8c"/>
-      <image x="-184" y="0" width="1420" height="1420" href="../assets/img/atlas-kure.webp"/>
-      <circle cx="526" cy="710" r="710" fill="url(#atlas-atmosfer)" stroke="#d9fbff" stroke-width="1.6"/>
+      <circle cx="526" cy="710" r="710" fill="#6fc3c9"/>
+      <image x="-184" y="0" width="1420" height="1420" href="../assets/img/atlas-kure.webp?v=rolyef-2"/>
+      <circle cx="526" cy="710" r="710" fill="url(#atlas-atmosfer)" stroke="#f3ffff" stroke-width="1.6"/>
     </g>
   </g>
   <g class="atlas-pusula" aria-hidden="true" pointer-events="none" transform="translate(128 68) scale(.72)" opacity=".92">

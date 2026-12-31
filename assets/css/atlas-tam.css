@@ -2,7 +2,7 @@
 .atlas-sayfasi {
   display:grid; grid-template-rows:auto auto minmax(0,1fr);
   grid-template-columns:minmax(0,1fr); height:100vh; height:100dvh;
-  background:#051928; overflow:hidden;
+  background:#daf6f8; overflow:hidden;
 }
 .atlas-iz {
   display:flex; align-items:center; gap:clamp(.65rem,1vw,1.25rem);
@@ -68,7 +68,7 @@
 /* Küre ve yedi başkenti birbirine bağlayan hat. */
 .atlas-genis {
   --turuncu:#f26d22;
-  background:radial-gradient(ellipse 72% 85% at 50% 41%,#144d69 0%,#081f36 64%,#041526 100%);
+  background:radial-gradient(ellipse 76% 86% at 50% 43%,#daf6f8 16%,#a6dce0 64%,#6fc3c9 100%);
 }
 .atlas-genis .devlet-haritasi a .ulke { fill-opacity:.84 }
 .atlas-genis .devlet-haritasi a.secili .ulke { fill-opacity:.93 }
@@ -82,7 +82,7 @@
 .atlas-genis .devlet-haritasi a .atlas-kilavuz {
   stroke:#173d4b; stroke-width:1.35; filter:drop-shadow(0 0 1px #fff);
 }
-.atlas-genis .atlas-pusula text { fill:#daf6f8; stroke:#05273a }
+.atlas-genis .atlas-pusula text { fill:#115361; stroke:#e9ffff }
 .atlas-hat,.atlas-damar {
   fill:none; stroke-linejoin:round; stroke-linecap:round;
 }
