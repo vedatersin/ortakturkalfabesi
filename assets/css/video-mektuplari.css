@@ -233,7 +233,6 @@
     border:1px solid #cbdfe0; background:white; gap:.42em;
   }
   .vm-filters button[aria-pressed=true] {border-color:var(--teal); background:var(--teal)}
-  .vm-filters button[data-filter=harfler] {grid-area:2/2}
   .vm-cards { gap:1rem .8rem }
   .vm-cards li {width:calc(50% - .4rem); flex:auto; max-width:calc(50% - .4rem)}
   .vm-card .vm-caption { padding:.8em .72em; gap:.27em; font-size:clamp(.9rem,3.7vw,1rem) }
@@ -251,6 +250,93 @@
   .vm-card .vm-play {display:none}
   .vm-card .vm-caption {padding-inline:.76em}
   .vm-filters svg {display:none}
+}
+/* Hakan ve Bilge */
+.vm-deniz {--tone:#006976; --tint:#d6f5f6}
+.vm-hero .vm-hb-title {font-size:clamp(2.1rem,3.9vw,3.5rem)}
+.vm-hero .vm-hb-title span {
+  font:italic 700 .67em/1.08 var(--okuma); margin-top:.2em;
+  letter-spacing:-.014em; color:var(--honey); text-wrap:balance
+}
+.vm-hb-link {
+  display:inline-flex; gap:.5em; align-items:center; justify-content:center;
+  font-size:1rem; font-weight:650; line-height:1.4; text-decoration:none; color:var(--teal)
+}
+.vm-hb-link:hover {text-decoration:underline; text-underline-offset:.25em}
+.vm-hb-link svg {width:1.22em; flex:none}
+.vm-hero .vm-hb-link {color:#fff}
+.vm-series .vm-hb-link {margin-top:.76em}
+.vm-hb-heading {display:flex; justify-content:space-between; align-items:center; gap:.8rem; margin-bottom:1.25rem}
+.vm-hb-heading h3 {margin:0}
+.vm-hb-heading a {flex:none}
+.vm-library.is-filtered .vm-hb-heading {display:none}
+.vm-hb-cards {grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(.9rem,1.2vw,1.25rem)}
+.vm:not(.vm-detail) .vm-hb-cards .vm-caption {padding-inline:.8em}
+.vm:not(.vm-detail) .vm-hb-cards strong {font-size:clamp(1rem,1.2vw,1.1rem)}
+.vm:not(.vm-detail) .vm-hb-cards .vm-play {width:1.95em}
+.vm-detail .vm-hb-cards {grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.3rem,2vw,2rem)}
+.vm-detail .vm-actions {justify-content:flex-start; gap:2rem}
+.vm-detail .vm-actions .vm-hb-link svg {transform:rotate(180deg)}
+.vm-detail .vm-hb-title {font-size:clamp(2.4rem,4.5vw,4.1rem)}
+.vm-detail .vm-hb-title span {font-size:.64em}
+.vm-detail .vm-copy {justify-content:center; gap:clamp(1.1rem,1.6vw,1.7rem)}
+.vm-hb-letters {display:flex; gap:.38em; font-size:clamp(1.15rem,1.6vw,1.5rem)}
+.vm-hb-letters b {
+  display:grid; place-items:center; width:1.62em; aspect-ratio:1; border-radius:.42em;
+  font:700 1em/1 var(--okuma); border:2px solid #fff; box-shadow:0 2px 5px #1239441f;
+  color:var(--tone); background:var(--tint)
+}
+@media(min-width:1050px) and (max-width:1290px) {
+  .vm:not(.vm-detail) .vm-hb-cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1100px) {
+  .vm-filters {gap:3px}
+  .vm-filters button,.vm-filters button:first-child {padding-inline:.74em}
+  .vm-actions {gap:.6rem}
+  .vm-nav {gap:1px}
+  .vm-dots button {width:19px}
+  .vm-detail .vm-actions {gap:1rem}
+}
+@media(max-width:990px) {
+  .vm-head:not(.vm-detail .vm-head) {align-items:flex-start; flex-direction:column}
+  .vm-detail .vm-actions .vm-hb-link {font-size:.94rem}
+  .vm-detail .vm-hb-cards {gap:1.15rem}
+}
+@media(max-width:850px) {
+  .vm-hero .vm-hb-title {font-size:clamp(1.98rem,6.55vw,2.52rem)}
+  .vm-hero .vm-hb-title span {font-size:.72em}
+  .vm-detail .vm-head {flex-direction:row; align-items:center}
+  .vm-detail .vm-actions {justify-content:center;gap:1.6rem}
+  .vm-detail .vm-hb-cards .vm-play {width:1.9rem}
+  .vm-hb-link {font-size:.925rem}
+  .vm-actions {gap:.8rem}
+}
+@media(max-width:755px) {
+  .vm-filters svg {display:none}
+}
+@media(max-width:700px) {
+  .vm-hb-heading {align-items:flex-start; flex-direction:column; gap:.42rem; margin-bottom:.92rem}
+  .vm-hb-heading h3 {text-wrap:pretty}
+  .vm-filters {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .vm-filters button {grid-column:span 2}
+  .vm-filters button[data-filter=harfler], .vm-filters button[data-filter=filmler] {grid-area:auto / span 3}
+  .vm:not(.vm-detail) .vm-hb-cards,.vm-detail .vm-hb-cards {gap:1rem .8rem}
+  .vm-hb-cards .vm-play {display:none}
+  .vm-hb-cards .vm-card .vm-caption strong {font-size:clamp(.9rem,3.88vw,1.13rem)}
+  .vm-detail .vm-actions {gap:1.05rem}
+  .vm-detail .vm-actions .vm-hb-link {font-size:.89rem}
+  .vm-detail .vm-head {gap:.48rem}
+  .vm-hb-letters {font-size:clamp(.94rem,4.4vw,1.15rem); gap:.18em}
+  .vm-hb-letters b {width:1.47em}
+}
+@media(max-width:415px) {
+  .vm-filters button,.vm-filters button:first-child {font-size:clamp(.76rem,3.38vw,.86rem); padding-inline:1px}
+  .vm-actions {gap:5px}
+  .vm-nav>button {width:34px; height:34px}
+  .vm-dots button[aria-pressed=true] {width:24px}
+  .vm-dots button[aria-pressed=true]::before {width:20px}
+  .vm-detail .vm-head h2 {font-size:1.45rem}
+  .vm-detail .vm-actions {flex-direction:row; gap:.74rem}
 }
 body:has(.vm-cinema[open]) {overflow:hidden}
 .vm [hidden] {display:none!important}
