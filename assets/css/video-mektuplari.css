@@ -193,6 +193,13 @@
   content:"✓  İzlendi"; background:#075961; color:white; position:absolute; top:.7em; left:.7em;
   border:1px solid #fffb; padding:.18em .64em .25em; border-radius:20px; z-index:2; font-size:.8rem; font-weight:680;
 }
+#cizgi .vm-seen .vm-photo::after {
+  content:"✓";
+  content:"✓" / "İzlendi";
+  display:grid; place-items:center; padding:0; line-height:1;
+  top:5%; left:2.5%; width:clamp(.9rem,9.5%,1.5rem); aspect-ratio:1;
+}
+#cizgi .vm-duration { right:2.5%; bottom:4%; font-size:clamp(.7rem,.85vw,.84rem) }
 .vm :is(a,button,input):focus-visible { outline:3px solid var(--teal); outline-offset:4px }
 .vm-hero :is(a,button):focus-visible {outline-color:#ffe690}
 @media (hover:hover) {
