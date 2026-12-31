@@ -2,7 +2,7 @@
 .atlas-sayfasi {
   display:grid; grid-template-rows:auto auto minmax(0,1fr);
   grid-template-columns:minmax(0,1fr); height:100vh; height:100dvh;
-  background:#cee6ed; overflow:hidden;
+  background:#051928; overflow:hidden;
 }
 .atlas-iz {
   display:flex; align-items:center; gap:clamp(.65rem,1vw,1.25rem);
@@ -35,7 +35,7 @@
 }
 .atlas-genis .harita-duzen.alfabe-sahne { display:block; position:relative; container-type:size }
 .atlas-genis .alfabe-sahne .devlet-haritasi > svg {
-  width:100%; height:100%; border:0; border-radius:0;
+  width:100%; height:100%; border:0; border-radius:0; background:transparent;
 }
 .atlas-genis .ulke-karti {
   position:absolute; top:50%; transform:translateY(-50%); margin:0;
@@ -43,19 +43,7 @@
   max-height:calc(100% - 2rem); overflow-y:auto; overscroll-behavior:contain;
 }
 .atlas-genis .ulke-karti[data-yon="sag"] { left:auto; right:clamp(1rem,2vw,2.25rem) }
-@media (max-width:60rem) and (orientation:landscape) {
-  .atlas-genis .ulke-karti {
-    width:min(24rem,45%); max-height:calc(100% - 1.6rem); --bos:.8rem;
-  }
-}
 @media (max-width:60rem) and (orientation:portrait) {
-  .atlas-genis .ulke-karti,.atlas-genis .ulke-karti[data-yon="sag"] {
-    width:min(25rem,calc(100% - 1.5rem)); max-height:calc(100% - 1.5rem);
-    left:50%; right:auto; top:auto; bottom:max(.75rem, env(safe-area-inset-bottom));
-    transform:translateX(-50%);
-  }
-}
-@media (max-width:60rem) and (orientation:portrait) and (hover:none) {
   .atlas-genis .harita-duzen.alfabe-sahne {
     display:grid; grid-template-rows:minmax(0,1fr) auto; gap:0;
   }
@@ -72,29 +60,182 @@
   .atlas-genis .ulke-alfabe-bas { margin-bottom:.45rem }
   .atlas-genis .ulke-aciklama { margin-top:.58rem }
   .atlas-genis .ulke-alt { padding-block:.1rem }
-  .atlas-genis .ulke-karti { --harf-boy:1.8rem }
   .atlas-genis .ulke-ust { padding-block:.5rem }
   .atlas-genis .ulke-yazi-sec { margin-bottom:.5rem }
   .atlas-genis #ulke-tutum { margin-block:.5rem }
 }
 
-/* Başkentleri birleştiren tek hat ve ülke sınırlarının içindeki hafif doku. */
+/* Küre ve yedi başkenti birbirine bağlayan hat. */
+.atlas-genis {
+  --turuncu:#f26d22;
+  background:radial-gradient(ellipse 72% 85% at 50% 41%,#144d69 0%,#081f36 64%,#041526 100%);
+}
+.atlas-genis .devlet-haritasi a .ulke { fill-opacity:.84 }
+.atlas-genis .devlet-haritasi a.secili .ulke { fill-opacity:.93 }
+.atlas-genis .alfabe-sahne .atlas-vurgu { stroke:var(--turuncu); stroke-width:2.3 }
+.atlas-genis .devlet-haritasi a :is(.ic-ad,.dis-ad) {
+  transform:none; fill:white; stroke:#09374c; stroke-width:3.4;
+  font-size:18px; font-weight:680;
+}
+.atlas-genis .devlet-haritasi a .dis-ad { fill:#092f3d; stroke:#fffcf5 }
+.atlas-genis .devlet-haritasi a.secili text { fill:#fdebbd; stroke:#052737 }
+.atlas-genis .devlet-haritasi a .atlas-kilavuz {
+  stroke:#173d4b; stroke-width:1.35; filter:drop-shadow(0 0 1px #fff);
+}
+.atlas-genis .atlas-pusula text { fill:#daf6f8; stroke:#05273a }
 .atlas-hat,.atlas-damar {
   fill:none; stroke-linejoin:round; stroke-linecap:round;
 }
 .atlas-hat { stroke-width:1.5 }
-.atlas-hat-dis { stroke:#9b691d; stroke-width:.96; opacity:.83 }
-.atlas-hat-ic { stroke:#ffe097; opacity:.92 }
-.atlas-damar { stroke:#ffe8b1; stroke-width:.98; opacity:.39 }
+.atlas-hat-dis { stroke:#b4500f; stroke-width:1.2; opacity:.9 }
+.atlas-hat-ic { stroke:#ffdbb5; opacity:.95 }
+.atlas-damar { stroke:#fdebbd; stroke-width:.98; opacity:.39 }
 .atlas-kilcal { stroke-width:.74; opacity:.76 }
 .atlas-genis .baskent {
-  fill:#ffdd92; stroke:#165564; stroke-width:1.3;
+  fill:var(--turuncu); stroke:#fff; stroke-width:1.45; filter:drop-shadow(0 .6px 1.1px #07293e);
 }
-.atlas-genis .secili .baskent { fill:#ffc556; stroke:#fff7e1 }
+.atlas-genis .secili .baskent { r:5.5px; stroke-width:2 }
+@media (max-width:60rem), (max-height:36rem) {
+  .atlas-genis .devlet-haritasi a :is(.ic-ad,.dis-ad) { font-size:22px; stroke-width:4.4 }
+}
 @media (max-width:42rem) {
-  .atlas-genis [data-ulke="tr"] text { transform:translate(14px,3px) }
-  .atlas-genis .baskent { r:5.1px; stroke-width:1.8 }
+  .atlas-genis .devlet-haritasi a :is(.ic-ad,.dis-ad) { font-size:29px; stroke-width:5.75 }
+  .atlas-genis .baskent { r:6.6px; stroke-width:2.1 }
+  .atlas-genis .secili .baskent { r:7.4px }
   .atlas-hat-ic { stroke-width:2.25 }
   .atlas-hat-dis { stroke-width:1.62 }
   .atlas-damar { stroke-width:1.4 }
+}
+
+/* Küçük masaüstünde Kazakistan’ın batı ucunu kartın dışında tut. */
+@media (min-width:60.01rem) {
+  .atlas-genis .alfabe-sahne .devlet-haritasi > svg { overflow:visible; translate:clamp(0px,33.5rem - 38.4vw,2.6vw) }
+}
+@media (max-width:60rem) and (orientation:portrait) and (hover:hover) {
+  .atlas-genis .alfabe-sahne .devlet-haritasi > svg { height:max(52cqw,100cqh - 32rem) }
+}
+/* Dikey telefonda dengeli bir ufuk, yatay telefonda karta yer bırak. */
+@media (max-width:60rem) and (orientation:portrait) and (hover:none) {
+  .atlas-genis .alfabe-sahne:has(.ulke-karti[hidden]) .devlet-haritasi > svg {
+    height:clamp(min(100%,98cqw),100cqh - 61cqw,100%);
+  }
+}
+@media (max-width:60rem) and (orientation:landscape) {
+  .atlas-genis .devlet-haritasi a[data-ulke="tk"] .dis-ad { transform:translateX(27px); font-size:23px }
+  .atlas-genis .alfabe-sahne:has(.ulke-karti[data-yon="sol"]:not([hidden])) .atlas-pusula,
+  .atlas-genis .alfabe-sahne:has(.ulke-karti[data-yon="sol"]:not([hidden])) :is([data-ulke="tr"],[data-ulke="az"],[data-ulke="kktc"]) :is(text,.atlas-kilavuz),
+  .atlas-genis .alfabe-sahne:has(.ulke-karti[data-yon="sag"]:not([hidden])) :is([data-ulke="kk"],[data-ulke="ky"],[data-ulke="uz"],[data-ulke="tk"]) :is(text,.atlas-kilavuz) {
+    visibility:hidden;
+  }
+}
+@media (max-width:60rem) and (orientation:landscape) and (hover:none) {
+  .atlas-genis .alfabe-sahne .devlet-haritasi > svg { overflow:visible }
+  .atlas-genis .alfabe-sahne:has(.ulke-karti[data-yon="sol"]:not([hidden])) .devlet-haritasi { translate:clamp(2.4cqw,50cqw - 93cqh,8cqw) }
+  .atlas-genis .alfabe-sahne:has(.ulke-karti[data-yon="sag"]:not([hidden])) .devlet-haritasi { translate:clamp(-8cqw,93cqh - 50cqw,-2.4cqw) }
+}
+
+/* Harf kartı, atlas ekranı */
+.atlas-genis .ulke-karti {
+  --bos:clamp(1.1rem,1.62vw,1.5rem);
+  --harf-boy:clamp(2.18rem,2.78vw,2.54rem);
+  --ayrac:rgb(218 246 248 / .23);
+  --on-plan:white;
+  --ikincil:#edf9fa;
+  --vurgu:#c1f8f8;
+  width:min(33.5rem,41%);
+  background:rgb(3 43 55 / .88);
+  border:1px solid rgb(218 246 248 / .41);
+  border-radius:1.3rem;
+  box-shadow:0 12px 38px -12px #062b4159,inset 0 1px 0 #ffffff17;
+  scrollbar-width:thin;
+  scrollbar-color:#daf6f877 transparent;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .atlas-genis .ulke-karti {
+    background:rgb(1 39 52 / .51);
+    -webkit-backdrop-filter:blur(15px) saturate(92%) brightness(.66);
+    backdrop-filter:blur(15px) saturate(92%) brightness(.66);
+  }
+}
+/* iOS’ta SVG altındaki bulanıklık devre dışı kalırsa metin okunabilir kalsın. */
+@supports (-webkit-touch-callout:none) {
+  .atlas-genis .ulke-karti { background:rgb(1 39 52 / .64) }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .atlas-genis .ulke-karti { background:#123d49; -webkit-backdrop-filter:none; backdrop-filter:none }
+}
+.atlas-genis .ulke-ust h3 { font-weight:650; letter-spacing:-.01em }
+.atlas-genis #ulke-tutum { color:var(--ikincil) }
+.atlas-genis .ulke-yazi-sec { background:#01222f40 }
+.atlas-genis .ulke-yazi-sec button[aria-pressed="true"] {
+  background:#daf6f82b; box-shadow:inset 0 0 0 1px #daf6f833;
+}
+.atlas-genis .ulke-harfler { gap:clamp(.27rem,.43vw,.4rem) }
+.atlas-genis .ulke-harfler li {
+  background:#efffff0d; color:white; border:1px solid #daf6f833;
+  font-size:1.12rem; font-weight:550; border-radius:.55rem; box-shadow:none;
+}
+.atlas-genis .ulke-harfler .ozel-harf,
+.atlas-genis .ulke-ek,
+.atlas-genis .ulke-ipucu::before {
+  background:var(--turuncu);
+  color:#221205; border:1px solid #fa9a6c; box-shadow:none; font-weight:650;
+}
+@media (max-width:60rem) {
+  .atlas-genis .ulke-karti { --bos:clamp(.8rem,3.5vw,1.2rem); --harf-boy:clamp(1.85rem,4vw,2.4rem) }
+  .atlas-genis .ulke-harfler li { font-size:1.02rem }
+}
+@media (max-width:60rem) and (orientation:landscape) {
+  .atlas-genis .ulke-karti { width:min(27rem,46%); max-height:calc(100% - 1.6rem); --bos:.75rem; --harf-boy:1.8rem }
+}
+@media (max-width:60rem) and (orientation:portrait) {
+  .atlas-genis .ulke-karti,.atlas-genis .ulke-karti[data-yon="sag"] { width:min(33.5rem,calc(100% - 1.25rem)) }
+}
+@media (max-width:24rem), (max-height:33rem) {
+  .atlas-genis .ulke-harfler { gap:.2rem }
+  .atlas-genis .ulke-harfler li { font-size:.96rem; border-radius:.43rem }
+}
+
+/* Ekran kısaldığında tuşlar için önce düşey boşlukları azalt. */
+@media (max-height:40rem), (max-width:60rem) and (max-height:48rem), (min-width:28rem) and (max-width:60rem) and (orientation:portrait) and (max-height:65rem) {
+  .atlas-genis .ulke-karti { --harf-boy:1.7rem; --bos:.8rem; font-size:.91rem }
+  .atlas-genis .ulke-ust { padding-block:.37rem }
+  .atlas-genis .ulke-ust h3 { font-size:1.22rem }
+  .atlas-genis .ulke-bayrak { width:2.55rem }
+  .atlas-genis .ulke-ust .ulke-baskent { font-size:.84rem }
+  .atlas-genis #ulke-tutum { font-size:.9rem; margin-block:.4rem; line-height:1.32 }
+  .atlas-genis .ulke-yazi-sec { margin-bottom:.45rem }
+  .atlas-genis .ulke-yazi-sec button { font-size:.82rem; min-height:2.1rem; padding:.28rem .2rem }
+  .atlas-genis .ulke-alfabe { padding-bottom:.5rem }
+  .atlas-genis .ulke-alfabe-bas { margin-bottom:.38rem }
+  .atlas-genis .ulke-alfabe-bas h4 { font-size:.92rem }
+  .atlas-genis .ulke-harfler { gap:.2rem }
+  .atlas-genis .ulke-harfler li { font-size:.965rem }
+  .atlas-genis .ulke-aciklama,.atlas-genis #ulke-adet { font-size:.83rem }
+  .atlas-genis .ulke-aciklama { margin-top:.46rem }
+  .atlas-genis .ulke-alt { padding:0 }
+  .atlas-genis .ulke-alt a { min-height:2.36rem }
+}
+@media (max-width:39rem) and (orientation:landscape) {
+  .atlas-genis .ulke-karti { --bos:.64rem; width:48% }
+  .atlas-genis .ulke-ust,.atlas-genis .ulke-alt { gap:.4rem }
+  .atlas-genis .ulke-ust h3 { font-size:1.07rem }
+  .atlas-genis .ulke-ekler { gap:.15rem }
+  .atlas-genis .ulke-harfler li { font-size:.89rem }
+}
+
+/* Çok kısa ekranlarda açıklama kartın içinde harflerin altına iner. */
+@media (max-height:30rem), (max-width:28rem) and (max-height:43rem) {
+  .atlas-genis .ulke-karti:not([hidden]) {
+    display:flex; flex-direction:column; --harf-boy:1.4rem;
+  }
+  .atlas-genis .ulke-karti > * { flex:none }
+  .atlas-genis #ulke-tutum { order:1; margin-top:0 }
+  .atlas-genis .ulke-alt { order:2 }
+  .atlas-genis .ulke-ust { padding-block:.18rem; margin-bottom:.27rem }
+  .atlas-genis .ulke-kapat { width:2.18rem; height:2.18rem }
+  .atlas-genis .ulke-yazi-sec { margin-bottom:.26rem }
+  .atlas-genis .ulke-yazi-sec button { min-height:1.82rem; padding-block:.22rem }
+  .atlas-genis .ulke-harfler { gap:.15rem }
+  .atlas-genis .ulke-harfler li { font-size:.9rem }
 }
