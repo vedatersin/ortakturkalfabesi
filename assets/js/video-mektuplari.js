@@ -9,27 +9,105 @@
   const cards = [...library.querySelectorAll('[data-video]')];
   const first = find('.vm-first');
 
-  function filter(id) {
-    library.classList.toggle('is-filtered',id !== 'all');
-    for (const shelf of groups) shelf.hidden = id !== 'all' && shelf.id !== id;
-    for (const tab of filters.querySelectorAll('button')) {
-      tab.setAttribute('aria-pressed', String(tab.dataset.filter === id));
+  const hero = find('.vm-hero');
+  const preview = find('.vm-preview');
+  const slides = [...hero.querySelectorAll('[data-series]')];
+  const dots = find('.vm-dots');
+  const series = slides.map((slide, index) => {
+    const id = slide.dataset.series;
+    const shelf = groups.find(group => group.id === id);
+    const title = slide.querySelector('h1').textContent;
+    const cover = hero.querySelector('[data-cover="' + id + '"]');
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.title = title;
+    dot.setAttribute('aria-label',(index + 1) + '. seri, ' + title);
+    dot.addEventListener('click', () => select(index));
+    dots.append(dot);
+    return {id, slide, shelf, title, cover, dot};
+  });
+  let active = 0;
+
+  function select(index, all = false, announce = true) {
+    const direction = index < active ? -1 : 1;
+    active = (index + series.length) % series.length;
+    const current = series[active];
+    const startCard = current.shelf.querySelector('[data-video]');
+    hero.style.setProperty('--vm-shift', direction * 18 + 'px');
+    hero.classList.toggle('is-moving', announce);
+    library.classList.toggle('is-filtered', !all);
+    series.forEach(({slide, shelf, cover, dot},i) => {
+      const selected = i === active;
+      slide.setAttribute('aria-hidden', String(!selected));
+      cover.hidden = !selected;
+      dot.setAttribute('aria-pressed', String(selected));
+      shelf.hidden = !all && !selected;
+    });
+    first.href = preview.href = startCard.href;
+    first.querySelector('span').textContent = current.slide.dataset.action;
+    preview.setAttribute('aria-label',current.title + ', ' + current.slide.dataset.action.toLocaleLowerCase('tr'));
+    for (const button of filters.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === (all ? 'all' : current.id)));
     }
-    const total = cards.filter(card => !card.closest('[hidden]')).length;
-    find('#vm-results').textContent = total + ' video gösteriliyor.';
+    if (announce) {
+      const total = all ? cards.length : current.shelf.querySelectorAll('[data-video]').length;
+      find('#vm-results').textContent = (all ? 'Tümü' : current.title) + ', ' + total + ' video gösteriliyor.';
+    }
   }
+
   filters.addEventListener('click', event => {
     const button = event.target.closest('[data-filter]');
-    if (button) filter(button.dataset.filter);
+    if (!button) return;
+    const id = button.dataset.filter;
+    if (id === 'all') select(0, true);
+    else select(series.findIndex(entry => entry.id === id));
   });
-  filters.hidden = false;
-  window.addEventListener('hashchange', () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target?.closest('.vm-shelf[hidden]')) {
-      filter('all');
-      target.scrollIntoView();
+  find('.vm-prev').addEventListener('click', () => select(active-1));
+  find('.vm-next').addEventListener('click', () => select(active+1));
+  hero.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    select(active + (event.key === 'ArrowRight' ? 1 : -1));
+    if (dots.contains(event.target)) series[active].dot.focus({preventScroll:true});
+  });
+
+  // Keep vertical page scrolling native and suppress a click at the end of a swipe.
+  let drag, swiped = false;
+  hero.addEventListener('pointerdown', event => {
+    swiped = false;
+    drag = event.isPrimary && event.button === 0 && !event.target.closest('.vm-nav,.vm-first')
+      ? {id:event.pointerId, x:event.clientX, y:event.clientY} : null;
+  });
+  hero.addEventListener('pointercancel', () => { drag = null; });
+  hero.addEventListener('pointerup', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    drag = null;
+    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)*1.4) return;
+    swiped = true;
+    select(active + (dx < 0 ? 1 : -1));
+  });
+  hero.addEventListener('click', event => {
+    if (swiped && event.detail) {
+      event.preventDefault();
+      event.stopPropagation();
+      swiped = false;
     }
-  });
+  },true);
+
+  function followLink() {
+    const target = document.getElementById(location.hash.slice(1));
+    const index = series.findIndex(entry => entry.shelf.contains(target));
+    if (index < 0) return;
+    select(index, false, false);
+    target.scrollIntoView();
+  }
+  select(0, true, false);
+  filters.hidden = false;
+  find('.vm-nav').hidden = false;
+  followLink();
+  window.addEventListener('hashchange', followLink);
   if (!box?.showModal) return;
 
   const media = find('.vm-media');
@@ -63,24 +141,27 @@
     card.addEventListener('click', event => {
       if (event.metaKey || event.shiftKey || event.altKey || event.ctrlKey || event.button) return;
       event.preventDefault();
-      start(entry,items.filter(item=>!item.card.closest('[hidden]')));
+      start(entry,entry.card.closest('.vm-shelf'));
     });
     return entry;
   });
 
   let queue = items;
   let current = -1;
-  function start(entry,list) {
-    queue = list;
+  function start(entry,shelf) {
+    queue = items.filter(item => shelf.contains(item.card));
     items.forEach(item => { item.button.hidden = !queue.includes(item); });
     show(queue.indexOf(entry));
   }
-  first.setAttribute('aria-haspopup','dialog');
-  first.addEventListener('click', event => {
-    if (event.metaKey || event.shiftKey || event.altKey || event.ctrlKey || event.button) return;
-    event.preventDefault();
-    start(items[0], items.filter(item => item.card.closest('#cizgi')));
-  });
+  for (const link of [first, preview]) {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.shiftKey || event.altKey || event.ctrlKey || event.button) return;
+      event.preventDefault();
+      const shelf = series[active].shelf;
+      start(items.find(item => shelf.contains(item.card)), shelf);
+    });
+  }
   let pendingNext = 0;
   let flight;
   let trackChanges;
@@ -264,7 +345,7 @@
   function show(index) {
     const entry=queue[index];
     if (!entry) return;
-    const origin = box.open ? queue[current].button : document.activeElement === first ? first : entry.card;
+    const origin = box.open ? queue[current].button : hero.contains(document.activeElement) ? first : entry.card;
     const from=origin.getBoundingClientRect();
     empty();
     current=index;
