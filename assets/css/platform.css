@@ -192,7 +192,6 @@ a.satir:hover :is(h2,h3){text-decoration:underline;text-decoration-thickness:2px
 .matris-harf{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none}
 .satir>.cini.r-turkuaz{--r:var(--turkuaz-koyu)}
 .alan{min-width:0}
-.kod{font-weight:700;color:var(--k,var(--turkuaz-koyu));white-space:nowrap}
 .adimlar{list-style:none;padding:0;margin:0;counter-reset:adim;display:grid;gap:1rem}
 .adimlar li{counter-increment:adim;display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start}
 .adimlar li::before{content:counter(adim);display:grid;place-items:center;width:3rem;height:3rem;border-radius:10px;background:var(--turkuaz);color:#fff;font-weight:800;font-size:1.3rem;font-variation-settings:'FLAR' 100;box-shadow:inset 0 -4px 0 rgba(0,0,0,.17)}

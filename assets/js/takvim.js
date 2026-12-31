@@ -1,4 +1,4 @@
-/* Türk Dünyası Takvimi — 2027 Maarif Takvimi seçkisi */
+/* Türk Dünyası Takvimi · 2027 */
 (() => {
   "use strict";
 
