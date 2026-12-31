@@ -1,0 +1,29 @@
+/* Menü için solda çizilen sahneyi tek başına aynala. */
+.oyun-sahnesi .uygulama-baslik {
+  isolation:isolate; position:relative; flex:none; background:var(--su);
+  --odak:39%;
+}
+.uygulama-baslik::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:var(--manzara) left var(--odak) / 76% auto no-repeat;
+  transform:scaleX(-1);
+  mask-image:linear-gradient(90deg,#000 10%,#000e 38%,transparent 72%);
+}
+.oyun-sahnesi .manzara-atlas { --odak:55.5% }
+.oyun-sahnesi .manzara-uygulamalar { --odak:61% }
+.uygulama-baslik .sayfa-bas-ic { display:block }
+@media (max-width:760px) {
+  .uygulama-baslik::before {
+    background-size:cover; background-position-y:54%;
+    mask-image:linear-gradient(90deg,#000 0%,#000b 25%,transparent 60%);
+  }
+  .uygulama-baslik .iz { text-shadow:0 0 4px var(--su),0 0 7px var(--su) }
+}
+.oynatici:is(:fullscreen,.buyut) .uygulama-baslik { display:none }
+@media (orientation:landscape) and (max-height:540px) {
+  .oynatici .uygulama-baslik { padding-block:.48rem }
+  .oynatici .uygulama-baslik .kap { display:flex; align-items:center; gap:1em }
+  .oynatici .uygulama-baslik .iz { margin:0 }
+  .oynatici .iz li:not(:nth-child(2)),.oynatici .iz li::before { display:none }
+  .oynatici .uygulama-baslik h1 { font-size:1rem }
+}

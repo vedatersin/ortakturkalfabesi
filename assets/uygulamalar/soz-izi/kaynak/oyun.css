@@ -1,0 +1,172 @@
+*{box-sizing:border-box}
+:root{--ink:#153b3b;--paper:#fffbf2;--gap:clamp(4px,.72dvh,7px);--key:clamp(39px,6.35dvh,60px)}
+body{margin:0;color:var(--ink);font:16px Arial,sans-serif;background:#f9e5c3;display:flex;flex-direction:column;min-height:540px;height:100dvh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;opacity:.35;background:url(bozkir-gunbatimi.jpg) center/100% 100% no-repeat}
+button{cursor:pointer;font:inherit;font-weight:700;color:inherit;border:none;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #c15424;outline-offset:1px}
+svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+header{background:#fffbf1ed;border-bottom:1px solid #183b3933}
+nav{display:flex;align-items:center;justify-content:space-between;max-width:600px;margin:auto;padding:0 10px;height:clamp(58px,8.8dvh,82px)}
+nav button,#close{width:44px;height:44px;border-radius:50%}
+nav button:hover,#close:hover{background:#153b3b12}
+h1{text-align:center;margin:0;font:bold clamp(29px,4.3dvh,42px)/1 Georgia,serif;letter-spacing:-1.4px}
+small{display:block;font:700 10px Arial;letter-spacing:2px;margin-top:5px;color:#8d4524}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:0 6px max(9px,env(safe-area-inset-bottom));gap:5px}
+#today{display:flex;align-items:center;justify-content:center;height:34px;padding:0 10px;font-size:14px;font-weight:bold;border-bottom:1px solid #153b3b40}
+#board{--tile:clamp(30px,min(16vw,(100dvh - clamp(58px,8.8dvh,82px) - 4 * var(--key) - 8 * var(--gap) - 132px)/6),72px);display:grid;grid-template-columns:repeat(5,var(--tile));gap:var(--gap)}
+.tile{height:var(--tile);display:grid;place-items:center;background:#fffdf7;border:2px solid #b8b7a9;border-radius:4px;font:bold calc(var(--tile)*.55)/1 Arial}
+.active{border-color:#64817b}
+.filled{border-color:var(--ink)}
+#keys{width:min(100%,566px);display:grid;gap:var(--gap);user-select:none}
+.row{display:flex;gap:clamp(3px,.95vw,6px);justify-content:center}
+.row button{flex:1;height:var(--key);border-radius:6px;background:#fdfaf2;box-shadow:0 2px 0 #64503966,0 0 0 1px #33271420;font-size:clamp(16px,4.6vw,21px)}
+.row button.action{flex:1.55;font-size:clamp(12px,3.4vw,15px);background:var(--ink);color:white}
+.row button:active{transform:translateY(2px)}
+.c1,.row .c1{background:#606965;color:white;border-color:transparent}
+.c2,.row .c2{background:#e6b849;color:#28200c;border-color:transparent}
+.c3,.row .c3{background:#247754;color:white;border-color:transparent}
+#showResult{font-size:14px;height:32px;text-decoration:underline;text-underline-offset:4px}
+#notice{position:fixed;top:20%;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:14px;border-radius:6px;width:max-content;max-width:95%;font-weight:bold}
+dialog{width:min(92%,410px);background:var(--paper);color:inherit;border:0;border-radius:14px;padding:28px;line-height:1.45}
+dialog::backdrop{background:#11292380}
+#close{position:absolute;right:6px;top:6px;font-size:26px}
+h2{margin:0 0 16px;font:700 29px Georgia}
+article b{display:inline-grid;place-items:center;width:36px;height:36px;margin-right:8px;border-radius:3px}
+article button{background:var(--ink);color:white;border-radius:7px;padding:12px;width:100%;margin-top:10px}
+article button+button{background:#dfebe3;color:var(--ink)}
+article strong{letter-spacing:2px}
+.reveal{animation:turn .34s both}
+@keyframes turn{0%{transform:rotateX(90deg)}100%{transform:none}}
+@media(max-aspect-ratio:1/1){
+body:before{background:linear-gradient(#ffecd180,#ffecd130),url(bozkir-gunbatimi.jpg) left 54%/104% auto no-repeat;mask-image:linear-gradient(transparent 29%,black 44%,black 59%,transparent 69%)}
+#showResult{background:#fffaeee8;border-radius:16px;padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none}}
+nav{position:relative}
+h1{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+nav{justify-content:flex-start}
+#watch{margin-left:auto;display:flex;align-items:center;justify-content:center;width:auto;height:38px;padding:0 12px 0 8px;gap:4px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:14px}
+#watch svg{width:16px;height:16px}
+#watch:hover{filter:brightness(1.15)}
+.demo #watch{visibility:hidden}
+@media(max-width:480px){
+ nav{padding:0 4px}
+ nav button{width:34px}
+ #watch{width:94px;line-height:1.1;font-size:14px;padding:0 6px}
+ #watch svg{display:none}
+ small{font-size:8px;letter-spacing:1px}
+}
+@media(max-width:370px){
+ nav button:is(#help,#theme,#stats){width:30px}
+ #watch{width:80px}
+ h1 small{letter-spacing:0}
+}
+#info,#legend,#legend span{display:flex;align-items:center;justify-content:center}
+#info{gap:14px;font-size:13px;background:#fffaf1ed;border-radius:6px;padding:0 10px}
+#legend{gap:12px;font-weight:600;height:32px}
+#legend span{gap:5px}
+#legend i{width:13px;height:13px;border-radius:3px}
+#showResult{padding:0;background:none;font-size:inherit}
+article em{font-style:normal;font-weight:bold}
+article h3{font-size:17px;margin-bottom:6px}
+article [data-theme]{background:#dfebe3;color:#153b3b}
+article [aria-pressed=true]{background:#1c6454;color:white}
+.dark{--ink:#f7f2df;--paper:#1b282c;color-scheme:dark}
+.dark body{background:#101b20}
+.dark body:before{filter:brightness(.35) saturate(.7)}
+.dark header,.dark #info,.dark #today{background:#152328;color:#faf4e7}
+.dark small{color:#ffd195;border-color:#efac67}
+.dark .tile:not(.c1,.c2,.c3){background:#19282e;border-color:#546268}
+.dark .tile.active{border-color:#abbdbb}
+.dark .tile.filled{border-color:#faf4e7}
+.dark .row button:not(.action,.c1,.c2,.c3){background:#45565c}
+.dark .row button.action,.dark #notice,.dark article button:not([data-theme]){background:#dceae5;color:#152328}
+.dark .c1,.dark .row .c1{background:#303739;color:#d4d5d5}
+.dark .c3,.dark .row .c3{background:#22845a}
+@media(max-width:480px),(max-height:540px){
+#info{font-size:12px;gap:9px;padding:0 5px}
+#legend{gap:7px}
+#legend span{gap:3px}
+#legend i{width:10px;height:10px}
+}
+@media(max-width:400px){
+nav{padding:0 3px}nav button{width:36px}small{font-size:8px;letter-spacing:1px}nav svg{width:22px}
+}
+@media(max-width:350px){#info{font-size:11px}#legend{gap:4px}}
+.dark .tile.c1,.dark #legend .c1,.dark article .c1{background:#626d73;color:white}.dark .row .c1{background:#242a2d;color:#c1c6c8}
+
+/* Türkçe Q klavye */
+#keys{width:min(100%,648px);--space:clamp(2px,.7vw,6px)}
+.row{gap:var(--space)}
+.row:nth-child(2){margin-inline:4.16%}
+.row:nth-child(3){margin-inline:10%}
+.row:nth-child(4){margin-inline:10%}
+.row button{min-width:0;font-size:clamp(15px,4.25vw,21px)}
+@media(max-width:360px){#keys{--space:2px}}
+#tour,#caption,.demo #info,.demo #today{display:none}
+.demo #tour,.demo #caption{display:flex;align-items:center;justify-content:center}
+#tour{position:relative;width:min(95%,340px);height:34px;background:var(--paper);border-radius:6px 6px 0 0;font:bold 12px Arial;letter-spacing:2px}
+#skip{position:absolute;right:0;height:100%;padding:0 13px;font-size:14px;text-decoration:underline}
+#track{position:absolute;bottom:0;left:0;transform-origin:left;width:100%;height:3px;background:#d56c31}
+#caption{background:var(--ink);color:var(--paper);padding:0 10px;height:34px;font:bold clamp(13px,3.7vw,17px) Arial;border-radius:6px;text-align:center}
+.demo .row button.pressed{background:#f7c255;color:#162d2c;transform:translateY(2px);box-shadow:0 0 0 2px #994b21}
+.demo .tile.active:empty{border-color:#b8b7a9}
+
+/* Büyük pencerelerde alanı dengeli büyüt. */
+@media(min-width:900px) and (min-height:960px){
+ :root{--gap:clamp(7px,.7dvh,10px);--key:clamp(60px,6.25dvh,82px)}
+ #board{--tile:min(7.5dvh,104px)}
+ #keys,nav{width:min(75vw,68dvh,900px);max-width:none}
+ .row button{font-size:clamp(21px,2.2dvh,29px)}
+ #today,#info{font-size:clamp(14px,1.45dvh,18px)}
+}
+@media(min-aspect-ratio:2/1){
+ body:before{background-size:100% auto;background-position:center 42%}
+}
+@media(min-aspect-ratio:3/1){
+ body:before{background-position:center 37%}
+}
+
+/* Yüksekliği sınırlı pencerelerde tablo ve klavye yan yana. */
+@media(min-width:680px) and (max-height:680px),(min-width:520px) and (max-height:540px){
+ body{min-height:300px}
+ nav{height:clamp(44px,9dvh,60px)}
+ h1{font-size:clamp(24px,5dvh,31px)}
+ small{display:none}
+ main{
+   display:grid;align-content:center;justify-items:center;
+   width:min(100%,1150px,calc(800px + 55dvh));margin:auto;
+   grid-template-columns:minmax(0,39fr) minmax(0,61fr);
+   grid-template-rows:38px auto;gap:clamp(5px,2dvh,16px) clamp(6px,2vw,30px);
+   padding:5px max(8px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))
+ }
+ #board{grid-area:2/1;--tile:min(6.6vw,calc((100dvh - clamp(44px,9dvh,60px) - 82px - 5 * var(--gap) - env(safe-area-inset-bottom))/6),78px)}
+ #keys{grid-area:2/2;--key:clamp(34px,12.8dvh,65px);--space:clamp(2px,.44vw,6px)}
+ #today,#tour{grid-area:1/1}
+ #info,#caption{grid-area:1/2}
+ #today{background:var(--paper);border-radius:5px}
+ #tour{justify-content:flex-start;padding-left:12px;font-size:11px;letter-spacing:1px}
+ #skip{padding:0 8px}
+ .demo #caption{font-size:clamp(13px,1.7vw,17px)}
+ .row button{font-size:clamp(15px,2.4vw,22px)}
+ #info{gap:8px;padding-inline:5px}
+ #legend{gap:6px}
+ #showResult{white-space:nowrap}
+}
+@media(min-width:520px) and (max-width:610px) and (max-height:540px){
+ #info{font-size:11px}
+ #tour{width:100%;padding-left:6px}
+ #keys{--space:2px}
+}
+@media(max-width:519px) and (max-height:540px){
+ body{min-height:400px}
+ :root{--gap:3px;--key:clamp(29px,7.5dvh,39px)}
+ nav{height:44px}
+ h1{font-size:24px}
+ small{display:none}
+ main{gap:3px}
+ #board{--tile:clamp(20px,calc((100dvh - 164px - 4 * var(--key))/6),16vw)}
+ .row button{font-size:15px}
+}
+.example{display:flex;gap:6px;margin:12px 0}.example b{margin:0;flex:0 1 36px}
+.demo #keys button.guide{background:#f7c255;color:#162d2c;outline:2px solid #994b21;outline-offset:1px}

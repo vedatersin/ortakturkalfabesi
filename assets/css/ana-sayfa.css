@@ -1,0 +1,461 @@
+@font-face{font-family:"Oba Başlık";src:url("../fonts/ObaBaslik-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url("../fonts/EBGaramond-Italic.woff2") format("woff2");font-style:italic;font-weight:400 800;font-display:swap}
+@font-face{font-family:"Beau Rivage";src:url("../fonts/BeauRivage-OA.woff2") format("woff2");unicode-range:U+0041,U+004F;font-display:swap}
+:root {
+  --ota-baslik:"Oba Başlık",var(--ota-yazi); --ota-koyu:#34565E; --ota-acik:#DAF6F8;
+}
+
+/* Ana sayfa bölümleri */
+#icerik > section:not(.ota-giris) { background-color:#fff }
+/* Her bölüm sınırında yıldız, iki düz çizgi ve uçlarda dokuma motifleri. */
+#icerik > section + section {
+  position:relative;
+  scroll-margin-top:clamp(2.25rem,3.5vw,3.5rem);
+}
+#icerik > section + section::before {
+  --orta:clamp(11rem,16.5vw,16.5rem);
+  --uc:clamp(2rem,3.25vw,3.125rem);
+  --ara:clamp(.65rem,1vw,1rem);
+  --baslangic:calc(var(--uc) + var(--ara));
+  --uzunluk:calc(50% - var(--orta) / 2 - var(--ara) - var(--baslangic));
+  --hat:linear-gradient(#209fa5,#209fa5);
+  content:"";
+  position:absolute; inset:0 0 auto; margin-inline:auto;
+  transform:translateY(-50%);
+  width:min(100% - 2.5rem,clamp(1240px,90.8vw,1452px));
+  height:calc(var(--orta) * 92 / 252);
+  background:
+    url("../img/gorsel/dokuma-ayrac.svg") center / var(--orta) auto no-repeat,
+    url("../img/gorsel/dokuma-kenar.svg") left center / var(--uc) auto no-repeat,
+    url("../img/gorsel/dokuma-kenar.svg#sag") right center / var(--uc) auto no-repeat,
+    var(--hat) left var(--baslangic) center / var(--uzunluk) 2px no-repeat,
+    var(--hat) right var(--baslangic) center / var(--uzunluk) 2px no-repeat;
+  pointer-events:none;
+}
+@media (max-width:32rem) {
+  #icerik > section + section::before { --orta:clamp(8rem,40vw,11rem); --ara:.45rem }
+}
+@media (max-width:24rem) {
+  #icerik > section + section::before { width:calc(100% - 1.5rem) }
+}
+@media screen {
+  #icerik > .bolum { padding-block:calc(var(--bosluk) + .75rem) }
+  #icerik > .bolum-kisa { padding-block:max(3.5rem,calc(var(--bosluk) * .6 + 1rem)) }
+}
+@media (forced-colors:active),print {
+  #icerik > section + section::before { display:none }
+}
+.ota-giris-ic {
+  display:grid; align-items:center; grid-template-columns:minmax(0,1fr);
+  max-width:100rem; margin-inline:auto;
+}
+.ota-giris-metin {
+  container-type:inline-size; text-align:center;
+  display:flex; flex-direction:column; align-items:center;
+}
+.ota-hat {
+  width:100%; margin:0; color:#064658;
+  font:italic 640 9.1cqi/1.25 "EB Garamond",var(--okuma);
+  letter-spacing:-.03em;
+}
+.ota-hat-ust,.ota-hat-alt { display:block; white-space:nowrap }
+.ota-hat-ust { font-weight:685; transform:skewX(-5deg) scale(.91,1.04) }
+.ota-hat-ust span {
+  font:400 .96em/1 "Beau Rivage",cursive;
+  -webkit-text-stroke:.032em; margin-right:.11em;
+}
+.ota-hat-ust span:first-child { font-size:1.02em; margin-inline:.16em .07em }
+.ota-hat-alt { color:var(--turkuaz-koyu); transform:scaleY(1.08) }
+.ota-hat-alt::first-letter { font-feature-settings:"swsh" }
+/* İtalik ş ve f harflerinin alt uçlarını ayır. */
+.ota-hat-alt span { margin-left:.09em }
+.ota-hat::after {
+  content:""; display:block; width:72%; aspect-ratio:416/38;
+  margin:.2em auto .25em;
+  background:url("../img/gorsel/hat-yildizi.svg") center / contain no-repeat;
+}
+.ota-aciklama {
+  margin:0 0 clamp(1.25rem,3.2cqi,1.9rem); color:white;
+  font:400 clamp(1rem,3.05cqi,1.55rem)/1.42 Georgia,var(--okuma);
+  text-shadow:0 1px 4px #000c,0 2px 16px #0008;
+}
+.ota-aciklama span { display:block }
+.ota-aciklama strong { color:#ffe09b; font-weight:700 }
+.ota-kesfet {
+  display:inline-flex; align-items:center; justify-content:center; gap:.7em;
+  min-height:3rem; padding:.7em 1.5em; border-radius:100vw;
+  color:white; background:var(--turkuaz-koyu); font:700 clamp(1rem,1.444vw,1.85rem)/1.2 var(--ota-yazi);
+  letter-spacing:-.029em; text-decoration:none;
+}
+.ota-kesfet svg { width:1.35em; height:1em }
+.ota-kesfet:hover { background:var(--lacivert); color:white }
+.ota-kesfet:hover svg { transform:translateX(.12em) }
+.ota-giris-ic :focus-visible { outline:3px solid var(--gece); outline-offset:4px; box-shadow:0 0 0 5px white }
+#ota-tanitim { width:min(94vw,68rem); padding:0; overflow:hidden; border-radius:16px; background:var(--gece); color:white }
+#ota-tanitim .film-ust { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.55rem 1rem }
+#ota-tanitim h2 { margin:0; color:white; font-size:clamp(1rem,2vw,1.35rem) }
+#ota-tanitim .kapat { flex:none }
+#ota-tanitim video { display:block; width:100%; max-height:calc(90dvh - 72px); aspect-ratio:16/9; background:black }
+@media (max-width:760px) {
+  .ota-aciklama { font-size:clamp(.875rem,4.35cqi,1.18rem) }
+}
+@media (forced-colors:active), print {
+  .ota-hat::after { display:none }
+  .ota-aciklama, .ota-aciklama strong { color:inherit; text-shadow:none }
+}
+@media print { .ota-giris .ota-kesfet { display:none } }
+
+/* Tanıtım filmi ve slogan */
+.ota-sinema {
+  position:relative; isolation:isolate;
+  background:#122e3a url("../film/tanitim-kapak.webp?v=bozkir-84") center / cover no-repeat;
+}
+.ota-sinema > video, .ota-sinema::before {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.ota-sinema > video {
+  z-index:-2; object-fit:cover; clip-path:inset(0); opacity:0;
+  transition:filter .35s ease, opacity .45s ease;
+}
+.ota-sinema > video.film-yazili { filter:blur(12px) }
+.ota-sinema > video.film-hazir:not(.film-kapanis) { opacity:1 }
+/* Film fonda dönerken MEB ambleminin üstüne slogan binmesin. */
+@media screen {
+  .ota-sinema .ota-giris-metin { transition:opacity .25s ease }
+  .ota-sinema.meb-kapanis:not(:has(.ota-giris-metin:focus-within))::before,
+  .ota-sinema.meb-kapanis .ota-giris-metin:not(:focus-within) {
+    opacity:0; pointer-events:none; transition-duration:.16s;
+  }
+  .ota-sinema.meb-kapanis > video { transition-duration:.2s }
+  .ota-sinema.meb-kapanis:has(.ota-giris-metin:focus-within) > video { opacity:0 }
+}
+/* Orhun Yazıtları başlığını yalnızca ana sayfanın fonunda yumuşat. */
+.ota-sinema.film-yazit:has(> video.film-hazir)::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:#06162866;
+  -webkit-backdrop-filter:blur(28px); backdrop-filter:blur(28px);
+  mask-image:radial-gradient(ellipse 49% 38% at 30% 74%,black 74%,transparent);
+}
+.ota-sinema::before {
+  content:""; z-index:-1; transition:opacity .45s ease;
+  background:linear-gradient(180deg,#0005,#0008 48%,#0006 75%,#0009),
+             radial-gradient(ellipse at center,#0004,transparent 70%);
+}
+.ota-sinema .ota-giris-ic {
+  min-height:clamp(31rem,min(46vw,76svh),54rem);
+  padding:clamp(3rem,5.4vw,5.5rem) 4vw;
+}
+.ota-sinema .ota-giris-metin { width:min(100%,60vw,61rem); margin:auto }
+.ota-sinema :is(.ota-hat,.ota-aciklama) { opacity:.9 }
+.ota-sinema .ota-hat {
+  color:white; text-shadow:0 .04em .18em #0008; line-height:1.18;
+}
+.ota-sinema .ota-hat-alt { color:#fff6da }
+.ota-sinema .ota-hat::after {
+  width:52%; margin:.29em auto .24em;
+  filter:brightness(1.36) drop-shadow(0 1px 4px #0006);
+}
+.ota-sinema .ota-kesfet {
+  margin:0; padding:.86em 1.75em;
+  font-size:clamp(1rem,1.35vw,1.375rem);
+  border:1px solid #ffffff70; box-shadow:0 6px 22px #0014194d;
+  transition:background-color .2s,transform .2s;
+}
+.ota-sinema .ota-kesfet:hover { background:#00636c; transform:translateY(-2px) }
+.ota-sinema .ota-film-araclari {
+  position:absolute; right:clamp(1.25rem,3.5vw,4rem); bottom:clamp(2rem,3.6vw,4rem);
+  display:flex; gap:.65rem;
+}
+.ota-sinema .ota-film-araclari button {
+  display:grid; place-items:center; padding:0; width:clamp(46px,3.6vw,58px); aspect-ratio:1;
+  border-radius:50%; border:1px solid #ffffffa6;
+  background:rgb(6 27 32 / 47%); color:white; box-shadow:0 3px 10px #0002;
+  backdrop-filter:blur(9px); transition:background-color .2s,color .2s;
+}
+.ota-sinema .ota-film-araclari button:is(:hover,:focus-visible) {
+  color:var(--lacivert); background:white;
+}
+.ota-sinema .ota-film-araclari svg {
+  width:52%; height:auto; fill:none; stroke:currentColor; stroke-width:1.85;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.ota-hareket:not(.etkin) .film-surdur, .ota-hareket.etkin .film-duraklat,
+.ota-ses:not(.etkin) .film-sesli, .ota-ses.etkin .film-sessiz { display:none }
+.ota-sinema #ota-tanitim {
+  width:min(96vw,calc((96dvh - 4rem) * 16 / 9));
+  max-width:96vw; max-height:96dvh; background:#041216;
+}
+.ota-sinema #ota-tanitim video { max-height:calc(96dvh - 4rem) }
+.ota-sinema #ota-tanitim::backdrop { background:rgb(0 7 9 / 86%); backdrop-filter:blur(6px) }
+html:has(#ota-tanitim[open]) { overflow:hidden }
+@media (max-width:960px) {
+  .ota-sinema .ota-giris-metin { width:min(100%,42rem) }
+  .ota-sinema.film-yazit:has(> video.film-hazir)::after {
+    mask-image:radial-gradient(ellipse 60% 35% at 18% 71%,black 74%,transparent);
+  }
+}
+@media (max-width:600px) {
+  .ota-sinema .ota-giris-ic {
+    min-height:clamp(24rem,61svh,33rem); padding:4rem 4vw 6rem;
+  }
+  .ota-sinema .ota-hat::after { width:66%; margin:.5em auto .44em }
+  .ota-sinema .ota-film-araclari { right:1rem; bottom:1.6rem; gap:.5rem }
+  .ota-sinema .ota-film-araclari button { width:44px }
+  .ota-sinema #ota-tanitim .film-ust { padding:.4rem .65rem }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ota-sinema .ota-kesfet:hover { transform:none }
+}
+@media print {
+  .ota-sinema { background:none }
+  .ota-sinema > video,.ota-sinema::before,.ota-sinema .ota-film-araclari { display:none }
+  .ota-sinema .ota-hat,.ota-sinema .ota-hat-alt { color:black; text-shadow:none }
+  .ota-sinema .ota-giris-ic { min-height:0 }
+}
+
+/* Beş ülkede Ortak Türk Alfabesi */
+.ota-alfabe {
+  --cetvel:var(--cizgi); --kilim:#209FA5;
+  --kap:clamp(1240px,90.8vw,1452px);
+}
+.ota-alfabe,.ota-oba,.ota-tarih { padding-block:clamp(3.5rem,5.65vw,5.75rem) }
+.ota-ayrac {
+  display:flex; align-items:center; gap:clamp(.65rem,1vw,1rem);
+  color:var(--kilim); pointer-events:none;
+}
+.ota-ayrac::before,.ota-ayrac::after { content:""; height:2px; flex:1; background:currentColor }
+.ota-ayrac svg,.ota-etiket svg { flex:none; fill:currentColor; height:auto }
+.ota-alfabe .ota-etiket {
+  display:flex; align-items:center; gap:.45em; margin:0 0 1em;
+  font-size:clamp(1rem,1.18vw,1.18rem); line-height:1.3; color:var(--turkuaz-koyu); font-weight:710;
+}
+.ota-etiket svg { width:1.42em; margin-left:-.2em; color:var(--kilim) }
+.ota-alfabe h2 { font-weight:800; font-size:clamp(1.85rem,3.15vw,3.15rem); margin:0 }
+.ota-ayrac-baslik { gap:.45rem; width:clamp(6.5rem,8.4vw,8.4rem); margin:clamp(.85rem,1.15vw,1.15rem) 0 }
+.ota-ayrac-baslik svg { width:.75rem }
+.ota-alfabe .oz { margin-bottom:1.2em; font-size:clamp(1rem,1.33vw,1.33rem) }
+@media (forced-colors:active),print {
+  .ota-ayrac,.ota-etiket svg { display:none }
+  .ota-alfabe h2 { margin-bottom:.4em }
+}
+/* Oba bağlantıları */
+.ota-tarih h2 {
+  margin:0 auto clamp(2.5rem,3.5vw,3.75rem);
+  font-size:clamp(1.85rem,3.15vw,3.15rem);
+  font-weight:800;
+  text-align:center;
+}
+.ota-oba h2,.ota-oba h3 { line-height:1.2; letter-spacing:-.025em }
+.ota-oba h2 {
+  margin:0 auto clamp(1.5rem,3.12vw,3.125rem);
+  font-size:clamp(1.65rem,3.95vw,3.85rem);
+  font-weight:850;
+  text-align:center;
+}
+.ota-oba-baglantilar {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:6%;
+  max-width:min(90vw,54rem);
+  margin-inline:auto;
+}
+.ota-oba a {
+  --cerceve:#d6edef;
+  display:block; text-decoration:none; text-align:center;
+  border-radius:1.5rem; color:var(--lacivert);
+}
+.ota-oba-foto {
+  position:relative; display:grid; place-items:center; overflow:hidden;
+  width:100%; aspect-ratio:1; isolation:isolate; border-radius:20%;
+  border:clamp(5px,.64vw,10px) solid var(--cerceve);
+  background:var(--cerceve);
+  box-shadow:0 0 0 1px #215c651f, 0 2px 5px #173d480d;
+}
+/* Tek dosyadaki dört kare, kendi bağlantılarında ayrı ayrı gösterilir. */
+.ota-oba-foto img {
+  position:absolute; top:0; left:0;
+  width:200.5%; height:200.5%; max-width:none;
+}
+.foto-oyunlar img { left:auto; right:0 }
+.foto-videolar img,.foto-oyunlar img { top:auto; bottom:0 }
+.foto-videolar svg {
+  position:relative; width:25%; height:auto;
+  filter:drop-shadow(0 1px 3px #00282e50);
+}
+.ota-oba h3 {
+  margin:clamp(.55rem,1.3vw,1.3rem) -.35em 0;
+  font-size:clamp(1rem,2.24vw,2.0625rem);
+  font-weight:800; color:inherit; text-wrap:balance;
+}
+.ota-oba a:is(:hover,:focus-visible,:active) {
+  --cerceve:#a9e0e2;
+  color:#007580;
+}
+.ota-oba a:focus-visible { outline:3px solid #007580; outline-offset:5px }
+@media (prefers-reduced-motion:no-preference) {
+  .ota-oba-foto { transition:transform .2s ease,border-color .2s ease }
+  .ota-oba a:is(:hover,:focus-visible) .ota-oba-foto { transform:translateY(-4px) }
+}
+@media (max-width:42rem) {
+  .ota-oba-baglantilar { max-width:90vw; column-gap:4% }
+  .ota-oba h3 { font-size:clamp(.95rem,3.7vw,1.4rem) }
+  .ota-oba h2 { font-size:clamp(1.65rem,7vw,2.125rem) }
+  .ota-oba-foto { border-width:clamp(5px,1.6vw,9px) }
+}
+
+/* Ortak Türk Alfabesinin tarihsel gelişimi */
+.ota-tarih {
+  --kap:clamp(1240px,94vw,1512px);
+  --hat:#29989b;
+}
+.ota-yol {
+  --cap:clamp(8.5rem,13vw,13rem);
+  --aralik:clamp(3.25rem,4.2vw,4.5rem);
+  /* Yolun iki ucu çemberde, her motif yalnızca varış ucunda. */
+  --aci:48deg;
+  --x:calc(var(--cap) / 2 * cos(var(--aci)));
+  --y:calc(var(--cap) / 2 * sin(var(--aci)));
+  --motif:clamp(1.875rem,2.5vw,2.55rem);
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.ota-yol li { position:relative; display:grid; align-items:center; --yon:-1 }
+.ota-yol li:nth-child(even) { --yon:1 }
+.ota-olay time {
+  display:block;
+  color:var(--turkuaz-koyu);
+  font-weight:800;
+  font-variation-settings:'FLAR' 100;
+  font-size:clamp(1.55rem,1.96vw,2rem);
+  line-height:1.1;
+}
+.ota-olay h3 { margin:.33rem 0; font-size:clamp(1.125rem,1.34vw,1.35rem); font-weight:760 }
+.ota-olay p { font-size:1rem; margin:0; line-height:1.45; text-wrap:pretty }
+.ota-kare {
+  position:relative;
+  justify-self:center;
+  width:var(--cap);
+  height:var(--cap);
+  border:1.75px solid var(--hat);
+  border-radius:50%;
+  padding:clamp(5px,.55vw,9px);
+  background:#fff;
+  cursor:zoom-in;
+}
+.ota-yol li:not(:first-child) .ota-kare::before {
+  content:""; position:absolute; z-index:1;
+  width:var(--motif); aspect-ratio:1;
+  border-radius:50%;
+  background:var(--turkuaz-koyu) url("../img/tarih/kilim.svg") calc((var(--sira) - 2) * 25%) center / 500% 100% no-repeat;
+  box-shadow:0 0 0 2px white;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+@media (width > 65rem) {
+  .ota-yol {
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    grid-template-rows:repeat(2,1fr);
+    row-gap:var(--aralik);
+  }
+  .ota-yol li { grid-column:var(--sira); grid-row:1; grid-template-columns:minmax(0,1fr) }
+  .ota-yol li:nth-child(even) { grid-row:2 }
+  .ota-kare,.ota-olay { grid-area:1/1 }
+  .ota-olay {
+    position:relative; left:100%; align-self:start;
+    margin-top:max(0px,calc(var(--cap) / 2 - 4.25rem));
+    padding-right:1rem;
+  }
+  .ota-yol li:nth-child(even) .ota-olay {
+    left:-100%; text-align:right; padding:0 0 0 1rem;
+    margin-top:max(1rem,calc(var(--cap) / 2 - 3.75rem));
+  }
+  .ota-kare::before {
+    left:calc(50% - var(--x));
+    top:calc(50% - var(--yon) * var(--y));
+  }
+  .ota-yol li:not(:last-child)::before {
+    content:""; position:absolute; pointer-events:none;
+    left:calc(50% + var(--x)); top:calc(50% + var(--y));
+    width:calc(100% - 2 * var(--x));
+    height:calc(100% + var(--aralik) - 2 * var(--y));
+    background:url("../img/tarih/yol.svg") center / 100% 100% no-repeat;
+    transform:scaleY(-1);
+  }
+  .ota-yol li:nth-child(even)::before { top:auto; bottom:calc(50% + var(--y)); transform:none }
+}
+@media (65rem < width <= 78rem) {
+  .ota-olay p { font-size:.94rem }
+  .ota-olay { padding-right:.65rem }
+  .ota-yol li:nth-child(even) .ota-olay { padding-left:.65rem }
+}
+.ota-kare img {
+  width:100%; height:100%; border-radius:50%;
+  object-fit:cover;
+  box-shadow:0 2px 5px #52361424;
+}
+.ota-kare:is(:hover,:focus-visible) { border-color:var(--turkuaz-koyu) }
+.ota-kare:is(:hover,:focus-visible) img { transform:scale(1.055) }
+@media (prefers-reduced-motion:no-preference) {
+  .ota-kare img { transition:transform .2s ease }
+}
+#ota-arsiv {
+  width:min(43rem,94vw);
+  max-height:90dvh;
+  background:#fff;
+  border-radius:1.25rem;
+  padding:clamp(1rem,2vw,1.6rem);
+  margin:auto;
+  overscroll-behavior:contain;
+}
+.ota-arsiv-ust { position:sticky; top:0; background:inherit; box-shadow:0 -2rem #fff; display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem }
+.ota-arsiv-ust h3 { margin:0; font-size:clamp(1.2rem,2vw,1.6rem) }
+.ota-arsiv-govde>img { max-height:44dvh; margin:auto; border-radius:.6rem }
+.ota-yer { margin:1rem 0 .25rem; color:var(--turkuaz-koyu); font-weight:700 }
+.ota-kaynak { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; font-size:.925rem; border-top:1px solid #ded2c2; padding-top:.85rem }
+
+/* Dar ekranda yol yukarıdan aşağıya kıvrılır. */
+@media (max-width:65rem) {
+  .ota-tarih h2 { max-width:18em }
+  .ota-yol {
+    --cap:clamp(9rem,18vw,11rem); --aci:72deg; --kayma:2.25rem; --eksen:50%;
+    display:block; margin:0 auto; max-width:51rem;
+  }
+  .ota-yol li {
+    grid-template-columns:1fr calc(var(--cap) + 5rem) 1fr;
+    isolation:isolate;
+    width:100%;
+    min-height:calc(var(--cap) + 4rem);
+    padding-block:.875rem;
+    text-align:right;
+  }
+  /* İki yarım eğri, açıklama uzunluğu değişse de satır sınırında buluşur. */
+  .ota-yol li:not(:first-child)::before,.ota-yol li:not(:last-child)::after {
+    content:""; position:absolute; pointer-events:none;
+    left:var(--eksen); width:calc(var(--kayma) - var(--x));
+    height:calc(50% - var(--y));
+    transform-origin:left center;
+    background:url("../img/tarih/dikey-yol.svg") center / 100% 100% no-repeat;
+  }
+  .ota-yol li::before { top:0; transform:scaleX(calc(-1 * var(--yon))) }
+  .ota-yol li::after { bottom:0; transform:scale(calc(-1 * var(--yon)),-1) }
+  .ota-kare {
+    grid-area:1/2;
+    transform:translateX(calc(-1 * var(--yon) * var(--kayma)));
+  }
+  .ota-kare::before { left:calc(50% + var(--yon) * var(--x)); top:calc(50% - var(--y)) }
+  .ota-olay { grid-area:1/1 }
+  .ota-yol li:nth-child(even) .ota-olay { grid-column:3; text-align:left }
+}
+@media (max-width:43rem) {
+  .ota-yol {
+    --cap:clamp(5.75rem,28vw,9rem); --aci:84deg; --kayma:.75rem;
+    --eksen:calc(var(--cap) / 2 + var(--kayma)); --motif:1.65rem;
+  }
+  .ota-yol li { grid-template-columns:calc(var(--cap) + 2 * var(--kayma)) 1fr; gap:1rem; text-align:left; padding-block:1.15rem }
+  .ota-kare { grid-column:1 }
+  .ota-yol li .ota-olay,.ota-yol li:nth-child(even) .ota-olay { grid-column:2 }
+  .ota-tarih h2 { margin-bottom:1rem }
+  .ota-olay time { font-size:1.375rem }
+}

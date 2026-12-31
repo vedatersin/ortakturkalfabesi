@@ -1,0 +1,108 @@
+/* İç sayfa başlığı ve bölüm yolu */
+.sayfa-bas {
+  background:linear-gradient(104deg,#f4fcfc, #e4f8f9 80%, #dbf4f6);
+  padding-block:clamp(1.15rem,2vw,1.8rem) clamp(1.6rem,3vw,2.65rem);
+}
+.sayfa-bas-ic { align-items:center; gap:clamp(1rem,3vw,3.4rem) }
+.sayfa-bas-ic > :first-child { min-width:0 }
+.sayfa-bas-ic h1 { font-size:clamp(2rem,3.45vw,3.1rem); line-height:1.13; margin:0 }
+.sayfa-bas-ic .oz { max-width:48rem; margin-top:.75rem; font-size:clamp(1.03rem,1.48vw,1.22rem) }
+.sayfa-bas-ic .secici { margin-top:1.1rem; border:1px solid #badfe1; background:white }
+.sayfa-bas-ic .secici button[aria-pressed=true] { background:var(--turkuaz-koyu) }
+.sayfa-bas .oba-simge { width:clamp(7rem,12vw,10.2rem); max-height:none; margin:0; margin-right:clamp(0rem,5vw,5rem) }
+.sayfa-bas .tarih-simge { width:clamp(8rem,12vw,11rem); aspect-ratio:1; border-radius:50%; margin:0 3rem 0 0; object-fit:cover; border:6px solid white; outline:2px solid var(--turkuaz-ana) }
+.sayfa-yolu .iz {
+  display:flex; align-items:baseline; margin:0 0 1.25rem; gap:.28rem .58rem; font-size:.94rem;
+  line-height:1.5; font-weight:520; color:var(--lacivert); overflow-wrap:anywhere;
+}
+.sayfa-yolu .iz li { display:flex; align-items:baseline }
+.sayfa-yolu .iz li+li::before { margin-right:.58rem; color:#6e999d; font-weight:430 }
+.sayfa-yolu .iz a { color:var(--turkuaz-koyu); text-decoration-thickness:1px; text-underline-offset:.23em }
+.sayfa-yolu .iz a:hover { color:var(--lacivert); text-decoration-thickness:2px }
+.sayfa-yolu .iz [aria-current] { font-weight:680 }
+.okur-iz { padding-inline:clamp(.7rem,2.7vw,3rem); background:var(--su-acik) }
+.okur-iz .iz { height:2.5rem; align-items:center; flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; font-size:.88rem; margin:0 }
+.okur-iz .iz li { flex:none }
+.okur-iz + h1 + .kitap-okuyucu { height:calc(100vh - var(--ota-tam) - 2.5rem); height:calc(100dvh - var(--ota-tam) - 2.5rem) }
+.bolum-simge, .ulke-resim {
+  display:grid; place-items:center; position:relative; isolation:isolate; overflow:hidden;
+  border-radius:1.1rem; background:var(--su); aspect-ratio:1.85;
+}
+.bolum-simge,.sayfa-bas .ulke-resim { width:clamp(14rem,24vw,19rem) }
+.bolum-simge::before,.ulke-resim::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(125deg,#a1efed14,#007b8836),
+    linear-gradient(#33b8c1bb,#33b8c1bb),var(--manzara) center 55%/cover no-repeat;
+  background-blend-mode:normal,color,normal;
+}
+.bolum-simge::before { opacity:.66 }
+.bolum-simge::after,.ulke-resim::after {
+  content:""; pointer-events:none; width:18%; aspect-ratio:1; position:absolute;
+  bottom:7%; right:4%; background:var(--nakis) center/contain no-repeat;
+  filter:brightness(0) invert(1); opacity:.77
+}
+.bolum-simge .ota-simge,.rol-simge .ota-simge {
+  fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+  color:var(--turkuaz-koyu); flex:none; width:1.4em; height:1.4em;
+}
+.bolum-simge .ota-simge { width:29%; height:auto; background:#ffffffed; padding:6%; border-radius:50%; box-shadow:0 4px 18px #00576221 }
+.manzara-ana { --manzara:url("../img/menu/kapadokya.webp"); --nakis:url("../img/menu/lale.svg") }
+
+/* Atlas kartları, üst menüyle aynı suluboya ve dokuma çiftlerini kullanır. */
+.ulke-kartlar { display:grid; gap:clamp(1.8rem,3vw,2.8rem) clamp(1.15rem,2vw,1.7rem); grid-template-columns:repeat(4,minmax(0,1fr)) }
+.ulke-kart { color:var(--metin); text-decoration:none; line-height:1.44; font-size:1rem }
+.ulke-kart .ulke-resim { aspect-ratio:1.46; margin-bottom:.9rem }
+.ulke-kart .ulke-adi { display:flex; gap:.4rem; align-items:center; justify-content:space-between; margin-bottom:.25rem; color:var(--lacivert); font-size:1.38rem; font-weight:740; font-variation-settings:'FLAR' 100 }
+.ulke-adi svg, .gezin a > svg { width:1.35rem; height:1.35rem; flex:none; color:var(--turkuaz-koyu) }
+.ulke-kart:is(:hover,:focus-visible) .ulke-adi { color:var(--turkuaz-koyu) }
+@media (prefers-reduced-motion:no-preference) {
+  .ulke-resim::before,.ulke-adi svg { transition:transform .3s ease }
+  .ulke-kart:is(:hover,:focus-visible) .ulke-resim::before { transform:scale(1.05) }
+  .ulke-kart:is(:hover,:focus-visible) .ulke-adi svg { transform:translateX(3px) }
+}
+.rol-simge { display:grid; place-items:center; border-radius:1rem; background:var(--su); aspect-ratio:1 }
+.ogrenci-ders { display:grid; gap:.8rem; font-size:1.2rem; text-decoration:none }
+.ogrenci-ders img { border-radius:1.2rem; width:100% }
+.kimlik-renk { display:block; aspect-ratio:2; margin:1rem 0 .5rem; border-radius:.75rem }
+.kimlik-simgeler { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem }
+.kimlik-simgeler a { color:var(--lacivert); font-size:1.2rem; text-decoration:none; font-weight:700; text-align:center }
+.kimlik-simgeler img { display:block; max-width:100%; width:10rem; margin:0 auto .6rem }
+.gezin a { overflow-wrap:anywhere }
+.etiket[class*="r-"] { background:var(--su); color:var(--turkuaz-koyu) }
+
+
+@media (max-width:1020px) {
+  .ulke-kartlar { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media (min-width:761px) and (max-width:980px) {
+  .sayfa-bas-ic:has(> .bolum-simge,.ulke-resim,.oba-simge,.tarih-simge) { grid-template-columns:minmax(0,1fr) auto }
+  .sayfa-bas-ic :is(.oba-simge,.tarih-simge) { display:block; margin:0 1rem }
+}
+@media (max-width:760px) {
+  .ulke-kartlar,.kimlik-simgeler { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .sayfa-bas-ic .bolum-simge,.sayfa-bas-ic .ulke-resim { width:100%; max-width:19rem; justify-self:center }
+  .sayfa-bas-ic:has(> .bolum-simge,.oba-simge,.tarih-simge) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start }
+  .sayfa-bas-ic .bolum-simge { border-radius:50%; aspect-ratio:1; width:clamp(3.6rem,13vw,5rem) }
+  .sayfa-bas-ic .bolum-simge::after { display:none }
+  .sayfa-bas-ic .bolum-simge svg { width:72%; padding:14% }
+  .sayfa-bas-ic :is(.oba-simge,.tarih-simge) { display:block; margin:0; width:clamp(3.6rem,14vw,6rem) }
+  .sayfa-bas-ic h1 { font-size:clamp(1.6rem,6.5vw,2rem); overflow-wrap:anywhere }
+  .sayfa-yolu .iz { font-size:.86rem; gap:.3rem; margin-bottom:1.05rem }
+  .sayfa-yolu .iz li+li::before { margin-right:.3rem }
+  .okur-iz .iz { font-size:.77rem; margin:0 }
+  .ulke-kart .ulke-adi { font-size:1.17rem }
+  .ulke-kart { font-size:.94rem }
+}
+@media (max-width:540px) {
+  .ulke-kartlar { grid-template-columns:minmax(0,1fr) }
+  .ulke-kart .ulke-resim { aspect-ratio:1.9 }
+  .sayfa-bas-ic:has(.ulke-resim) { grid-template-columns:minmax(0,1fr) }
+  .sayfa-bas-ic .ulke-resim { max-width:none; aspect-ratio:2.4 }
+  .sayfa-bas-ic:has(> .bolum-simge,.oba-simge,.tarih-simge) > :first-child { display:contents }
+  .sayfa-bas-ic > :first-child :is(.oz,.secici) { grid-column:1/-1; margin-top:0; justify-self:start }
+  .sayfa-bas-ic > :is(.bolum-simge,.oba-simge,.tarih-simge) { grid-column:2; grid-row:1 }
+  .sayfa-bas-ic h1 { align-self:center }
+}
+@media print {
+  .sayfa-bas-ic > :is(.bolum-simge,.ulke-resim,.sayfa-bas-gorsel),.okur-iz { display:none }
+}

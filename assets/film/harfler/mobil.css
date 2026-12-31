@@ -1,0 +1,56 @@
+/* Dikey ekranda etkinlik için oynatıcının tamamını kullan. */
+@media (max-width:700px) and (max-aspect-ratio: 1/1) {
+  #stage:is([data-mode="scene"],[data-mode="entering"]) {
+    --u: clamp(.66px, .18vw, .88px);
+    --film: min(46vw, 206px);
+    --film-y: calc(var(--film) * 9 / 16);
+    --pad: 14px;
+    --ust: max(110px, calc(28px + var(--film-y)));
+    touch-action: pan-y;
+  }
+  #stage:is([data-mode="scene"],[data-mode="entering"]) #edge { pointer-events: none; }
+  #stage:is([data-mode="scene"],[data-mode="entering"]) #frame {
+    inset: 0; width: 100%; height: 100%;
+    overflow-y: auto; overflow-x: hidden; background: #effafb;
+    -webkit-overflow-scrolling: touch;
+  }
+  #stage:is([data-mode="scene"],[data-mode="entering"]) #vbox {
+    top: calc(var(--ust) / 2 - var(--film-y) / 2); left: var(--pad);
+    width: var(--film); height: var(--film-y); border-radius: 11px;
+  }
+  #scene {
+    position: relative; display: flex; flex-direction: column;
+    padding: var(--ust) var(--pad) 0; min-height: 100%;
+  }
+  .sol { display: contents; }
+  #anlatim, #dinle {
+    position: absolute; right: var(--pad); left: calc(2 * var(--pad) + var(--film));
+    font-size: clamp(12px,3.3vw,15px);
+    justify-content: center; gap: 5px; padding-inline: 5px;
+    background: white; min-height: 37px;
+  }
+  #anlatim { top: calc(var(--ust) / 2 - 41px); }
+  #dinle { top: calc(var(--ust) / 2 + 4px); }
+  #steps { top: calc(var(--ust) + 32px); right: calc(var(--pad) + 8px); gap: 13px; }
+  #steps button { height: 15px; width: 15px; }
+  #panel { position: static; }
+  #baslik { font-size: 19px; margin: 0 0 5px; }
+  #dil { font-size: 12px; margin: 0; }
+  #cumle { gap: 0 1px; width: 100%; margin-top: 8px; }
+  #cumle .soz { padding: 3px 5px; }
+  #cumle .soz .az { font-size: clamp(18px,5vw,24px); }
+  #cumle .soz .tr { font-size: clamp(13px,3.4vw,17px); }
+  #cumle .kim { font-size: 11px; padding-inline: 5px; margin-inline: 0; }
+  #haplar { margin-top: 7px; gap: 6px; }
+  #haplar .hap { min-height: 32px; border-radius: 12px; }
+  #haplar .hap>b { width: min(32vw,126px); min-width: 0; padding: 4px 7px; font-size: 12px; }
+  #haplar .hap>span { font-size: 14px; padding: 4px 7px; }
+  #hap3 { display: contents; }
+  #anlatici { order: 1; margin-top: 8px; align-items: center; }
+  #anlatici>svg { display: none; }
+  #anlatici p { font-size: 14px; }
+  #tekrar { width: 34px; height: 34px; }
+  #scene .actions { order: 2; position: sticky; inset: auto 0 0; margin-top: auto; padding: 9px 0 13px; background: #effafb; }
+  #nextBtn { font-size: 15px; min-height: 40px; padding: 7px 15px; }
+  #skipBtn { bottom: 12px; left: var(--pad); min-height: 40px; z-index: 1; font-size: 14px; }
+}

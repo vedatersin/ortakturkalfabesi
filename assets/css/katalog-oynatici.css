@@ -1,0 +1,33 @@
+.uyg-liste .diger-kapak { width:clamp(4.75rem,7vw,6rem); aspect-ratio:16/9; object-fit:cover; border-radius:.6rem }
+.uyg-liste .uyg-oge { padding:.7rem; gap:.75rem }
+.oynatici-sayfasi .alt { display:none }
+.oynatici { display:flex; flex-direction:column; width:100%; height:calc(100vh - var(--ota-tam)); height:calc(100dvh - var(--ota-tam)); background:#f2fafa }
+.oynatici-ust {
+  padding:.25rem clamp(.55rem,1.5vw,1.5rem); display:grid;
+  grid-template-columns:1fr auto 1fr; align-items:center; gap:.6rem;
+  background:var(--su-acik); border-bottom:1px solid var(--cizgi);
+}
+.oynatici-ust h1 { font-size:clamp(1rem,1.55vw,1.35rem); margin:0; line-height:1.1; text-align:center }
+.oynatici-ust a,.oynatici-ust button {
+  display:inline-flex; gap:.42rem; align-items:center; min-height:42px; min-width:42px;
+  justify-content:center; color:var(--turkuaz-koyu); font-size:1rem; font-weight:640;
+  background:transparent; border:0; text-decoration:none; padding:.25rem .55rem; border-radius:.8rem;
+}
+.oynatici-ust a { justify-self:start }
+.oynatici-ust button { justify-self:end }
+.oynatici-ust :is(a,button):is(:hover,:focus-visible) { background:var(--su); color:var(--lacivert) }
+.oynatici-ust svg { width:1.26rem; height:1.26rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
+.oynatici iframe { display:block; width:100%; flex:1 1 auto; height:0; min-height:0; border:0 }
+.oynatici:fullscreen,.oynatici.buyut { width:100%; height:100vh; height:100dvh }
+.oynatici.buyut { position:fixed; z-index:200; inset:0 }
+.oynatici:fullscreen .oynatici-ust,.oynatici.buyut .oynatici-ust { padding-block:0 }
+@media (max-width:700px) {
+  .oynatici-ust { grid-template-columns:auto 1fr auto; gap:.15rem; padding-block:.08rem }
+  .oynatici-ust span { display:none }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .oynatici-sayfasi .ota-ust { display:none }
+  .oynatici { height:100vh; height:100dvh }
+  .oynatici-ust { padding-block:0 }
+  .oynatici-ust a,.oynatici-ust button { min-height:35px; font-size:.92rem }
+}

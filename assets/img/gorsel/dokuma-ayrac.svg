@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="#209fa5" viewBox="-126 -46 252 92">
+  <defs>
+    <path id="ota-goz" fill-rule="evenodd" d="M0-6 6 0 0 6-6 0Z M0-2.6 2.6 0 0 2.6-2.6 0Z"/>
+    <path id="ota-yildiz" d="M0-43 12.6-30.4H30.4V-12.6L43 0 30.4 12.6V30.4H12.6L0 43-12.6 30.4H-30.4V12.6L-43 0-30.4-12.6V-30.4H-12.6Z"/>
+    <path id="ota-ilmek" fill-rule="evenodd" d="M0-35 10.3-24.7 0-12-10.3-24.7Z M0-28 4-24 0-19-4-24Z"/>
+    <g id="ota-dort-ilmek">
+      <use href="#ota-ilmek"/>
+      <use href="#ota-ilmek" transform="rotate(90)"/>
+      <use href="#ota-ilmek" transform="rotate(180)"/>
+      <use href="#ota-ilmek" transform="rotate(270)"/>
+    </g>
+    <g id="ota-kanat" transform="translate(-5 0) scale(1.05)">
+      <use href="#ota-goz" transform="translate(60 0) scale(1.5)"/>
+      <path d="M76-15h7L98 0 83 15h-7L91 0Z M92-11h6l11 11-11 11h-6l11-11Z"/>
+      <path fill="#00757f" d="M114 0 119-5 124 0 119 5Z"/>
+    </g>
+  </defs>
+  <g transform="scale(.92)">
+    <use href="#ota-yildiz" fill="#00757f"/>
+    <use href="#ota-yildiz" transform="scale(.87)" fill="white"/>
+    <use href="#ota-dort-ilmek"/>
+    <use href="#ota-dort-ilmek" transform="rotate(45)" fill="#00757f"/>
+    <use href="#ota-yildiz" transform="scale(.27)" fill="#00757f"/>
+    <path d="M0-6 6 0 0 6-6 0Z" fill="white"/>
+  </g>
+  <use href="#ota-kanat" transform="scale(-1 1)"/>
+  <use href="#ota-kanat"/>
+</svg>

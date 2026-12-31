@@ -1,0 +1,201 @@
+@font-face {
+  font-family:"Alegreya SC"; font-style:normal; font-weight:700; font-display:swap;
+  src:url("../fonts/AlegreyaSC-Bold.woff2") format("woff2");
+}
+:root { --harf-kenar:#82bec3 }
+
+.ota-harfler {
+  display:grid;
+  justify-items:center; row-gap:clamp(.55rem,1vw,1rem);
+  grid-template-columns:repeat(17,minmax(0,1fr));
+  padding-block:clamp(1.5rem,2.3vw,2.25rem);
+}
+.ota-harf,.ota-ornek,.ota-harfler a {
+  display:grid; place-items:center; min-width:0; aspect-ratio:1;
+  font:700 clamp(1.1rem,min(5.3vw,2.4vw + .7rem),2.95rem)/1 "Alegreya SC",var(--okuma);
+  width:min(1.6em,100% - 4px); color:#000; text-decoration:none;
+  border:1px solid transparent; border-radius:.26em;
+}
+.ota-harfler a { min-height:clamp(2rem,8vw,2.75rem) }
+:is(.ota-harf,.ota-ornek,.ota-harfler a).ek-harf {
+  background:white; color:var(--turkuaz-koyu); border-color:var(--harf-kenar);
+  box-shadow:inset 0 -.06em var(--su),0 2px 3px #004d550d;
+}
+:is(.ota-harf,.ota-ornek,.ota-harfler a).karsiliksiz {
+  background:var(--turkuaz-koyu); color:white; border-color:transparent;
+  box-shadow:inset 0 -.08em #003b4440,0 2px 3px #004d5514;
+}
+.ota-harfler a:is(:hover,:focus-visible) {
+  outline:2px solid var(--turkuaz-koyu); outline-offset:1px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ota-harfler a { transition:transform .16s ease }
+  .ota-harfler a:is(:hover,:focus-visible) { transform:translateY(-2px) }
+}
+.ota-anahtar {
+  grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  list-style:none; margin:0; padding:0 0 1rem; border-bottom:1px solid var(--cizgi);
+}
+.ota-anahtar li {
+  display:flex; align-items:center; gap:.75rem;
+  padding-inline:clamp(.75rem,1.8vw,2rem); line-height:1.35;
+}
+.ota-anahtar li+li { border-inline-start:1px solid var(--cizgi) }
+.ota-anahtar li:first-child { padding-inline-start:0 }
+.ota-anahtar li:last-child { padding-inline-end:0 }
+.ota-ornek { flex:none; width:1.55em; min-height:0; font-size:clamp(1.375rem,1.8vw,1.625rem) }
+.ota-adet { color:var(--turkuaz-koyu); white-space:nowrap; font-size:.9375rem; font-weight:700 }
+.ota-anahtar p { font-size:.875rem; margin:.125rem 0 0; color:var(--soluk); text-wrap:balance }
+
+/* Üç harf grubu. Her sütunda aynı harfin beş ülkedeki karşılığı yer alır. */
+.ota-matris {
+  width:100%; table-layout:fixed; border-collapse:collapse;
+  color:var(--lacivert); margin-top:1.5rem; text-align:center;
+}
+.ota-matris ~ .ota-matris { margin-top:clamp(2rem,4vw,3.5rem) }
+.ota-matris tr { border-bottom:1px solid var(--cizgi) }
+.ota-matris thead { border-bottom:2px solid var(--turkuaz-koyu) }
+.ota-matris th:first-child { width:clamp(9.5rem,15vw,12.5rem); text-align:left }
+.ota-matris th { font-weight:680; font-size:clamp(.93rem,1.25vw,1.125rem) }
+.ota-matris thead th { padding:.35rem 0 }
+.ota-matris th a {
+  display:block; padding:.4rem 0; color:var(--turkuaz-koyu);
+  font:700 clamp(1.15rem,1.6vw,1.45rem)/1.2 var(--okuma); text-decoration:none;
+}
+.ota-matris th a:hover { text-decoration:underline }
+.ota-matris tbody th span { display:flex; gap:.7em; align-items:center }
+.ota-matris img { width:auto; height:1.2em; border-radius:2px }
+.ota-matris td { padding:.6rem 0; vertical-align:top }
+.ota-matris .ota-harf { font-size:clamp(1.35rem,2.1vw,1.75rem); margin-inline:auto }
+.ota-matris small { display:block; color:var(--soluk); font-size:.85rem; line-height:1.25; margin-top:.25rem }
+.ota-matris-not { margin:.8rem 0 0; font-size:.88rem; color:var(--soluk) }
+.ota-matris-not span { display:block }
+@media (max-width:48rem) {
+  .ota-anahtar { grid-template-columns:1fr; gap:.75rem }
+  .ota-anahtar li { padding:0 }
+  .ota-anahtar li+li { border:0 }
+  .ota-matris,.ota-matris tbody,.ota-matris thead { display:block }
+  .ota-matris tr { display:grid; grid-template-columns:repeat(var(--adet),minmax(0,1fr)) }
+  .ota-matris th:first-child { grid-column:1/-1; width:auto }
+  .ota-matris thead th:first-child { display:none }
+  .ota-matris th { padding:.65rem 0 .2rem }
+  .ota-matris thead th { padding:0 }
+  .ota-matris th a { font-size:clamp(1rem,3vw,1.4rem); line-height:1.1 }
+  .ota-matris td { padding:.25rem 0 .65rem }
+  .ota-matris .ota-harf { font-size:clamp(1rem,5.3vw,1.65rem); width:min(1.6em,100% - 2px) }
+  .ota-matris small { font-size:clamp(.7rem,2.65vw,.85rem) }
+}
+@media (max-width:32rem) {
+  .ota-harfler a { width:calc(100% - 2px) }
+  .ota-matris th a span { display:block }
+  .ota-matris small { overflow-wrap:anywhere }
+}
+@media (forced-colors:active),print {
+  :is(.ota-harf,.ota-ornek,.ota-harfler a):is(.ek-harf,.karsiliksiz) {
+    background:none; box-shadow:none; color:CanvasText; border:2px solid CanvasText;
+  }
+  :is(.ota-harf,.ota-ornek,.ota-harfler a).karsiliksiz { border-style:dashed }
+  .ota-matris { break-inside:avoid }
+}
+
+/* Ana sayfa ve Alfabe bölümünde aynı karşılaştırma */
+.ota-ulkeler {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-bottom:1px solid var(--cizgi);
+}
+.ota-ulkeler button {
+  position:relative; display:flex; align-items:center; justify-content:center; gap:.6em;
+  padding:.9em .1em; background:transparent; border:0; color:var(--metin);
+  font-size:clamp(1.0625rem,1.57vw,1.4rem); line-height:1.3; font-weight:570;
+}
+.ota-ulkeler img { width:auto; height:1.3em; border-radius:2px }
+.ota-ulkeler button::after {
+  content:""; position:absolute; inset:auto 0 -1px; height:3px; background:transparent;
+}
+.ota-ulkeler button:hover::after { background:var(--harf-kenar) }
+.ota-ulkeler [aria-selected="true"] { color:var(--turkuaz-koyu); font-weight:750 }
+.ota-ulkeler button[aria-selected="true"]::after { background:currentColor }
+.ota-harfler a { font-size:clamp(1rem,min(4.7vw,2vw + .6rem),2.5rem) }
+.ota-ozet {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.9rem 1.8rem;
+  padding-top:1rem; border-top:1px solid var(--cizgi); font-size:.9375rem;
+}
+.ota-sonuc {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1em; margin:0;
+}
+.ota-sonuc>span:last-child { border-inline-start:1px solid var(--cizgi); padding-inline-start:1em }
+.ota-sonuc b { color:var(--lacivert) }
+.ota-tablo {
+  display:inline-flex; align-items:center; gap:.55em; justify-self:start;
+  font-weight:680; text-decoration:none;
+}
+.ota-tablo svg { width:1.2em; height:1.2em }
+.ota-tablo:hover { text-decoration:underline }
+@media (max-width:57rem) {
+  .ota-ulkeler button { flex-direction:column; gap:.5em; padding:.9em 0 }
+}
+@media (max-width:40rem) {
+  .ota-ozet { grid-template-columns:1fr; gap:.75rem }
+}
+@media (max-width:36rem) {
+  .ota-ulkeler { display:flex; flex-wrap:wrap; justify-content:center; border:0 }
+  .ota-ulkeler button { flex:1 0 30%; font-size:clamp(.9375rem,4.25vw,1.125rem); border-bottom:1px solid var(--cizgi) }
+  .ota-sonuc { gap:.25rem .55rem }
+  .ota-sonuc>span:last-child { padding-inline-start:.55rem }
+}
+@media (max-width:24rem) {
+  .ota-alfabe .kap { width:calc(100% - 1.5rem) }
+  .ota-sonuc { flex-direction:column; align-items:start }
+  .ota-sonuc>span:last-child { border:0; padding:0 }
+}
+@media (forced-colors:active),print {
+  .ota-ulkeler button[aria-selected="true"]::after { background:CanvasText }
+}
+@media (scripting:none) {
+  .ota-alfabe .oz,.ota-ulkeler,.ota-ozet .ota-anahtar,.ota-sonuc { display:none }
+}
+
+.alfabe-panel { padding-block:clamp(1.25rem,2.25vw,2rem) clamp(2rem,4vw,3.5rem) }
+.alfabe-devam {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:var(--bosluk);
+}
+.alfabe-devam a {
+  display:flex; justify-content:space-between; align-items:center; gap:.5rem;
+  padding:1.2rem 1.3rem; color:var(--lacivert); background:var(--su-acik);
+  border-radius:.95rem; font-weight:680; text-decoration:none;
+}
+.alfabe-devam a:hover { background:var(--su); color:var(--turkuaz-koyu) }
+.alfabe-devam svg { width:1.2rem; height:1.2rem; flex:none; color:var(--turkuaz-koyu) }
+.harf-dev .cini,.harf-gezin .cini {
+  background:var(--turkuaz-koyu); color:white;
+  box-shadow:inset 0 -.08em #003b4440,0 2px 3px #004d5514;
+  font-family:"Alegreya SC",var(--okuma); font-weight:700;
+}
+.harf-dev .cift { color:var(--lacivert) }
+.harf-karsiliklari { display:grid; grid-template-columns:repeat(5,1fr); border-block:1px solid var(--cizgi); padding-block:1.1rem }
+.harf-karsiliklari dt { display:flex; gap:.6em; align-items:center; color:var(--lacivert); font-weight:650 }
+.harf-karsiliklari img { width:2em; height:1.12em; object-fit:contain }
+.harf-karsiliklari dd { margin:.6rem 0 0; min-height:1.9rem; display:flex; align-items:center }
+.harf-karsiliklari .var { font-size:1.36rem; color:var(--turkuaz-koyu); line-height:1.2 }
+.harf-karsiliklari .yok { font-size:.96rem }
+.harf-dev ~ .yan .not, .alfabe-panel .not { border-left-color:var(--turkuaz-ana) }
+.harf-gezin a:hover { text-decoration:underline }
+.harf-gezin a:not([rel]) { background:var(--su-acik); padding:.55rem 1rem; border-radius:2rem; white-space:nowrap; align-self:center }
+@media (max-width:59rem) {
+  .harf-karsiliklari { grid-template-columns:1fr; padding:0 }
+  .harf-karsiliklari div { display:flex; align-items:center; justify-content:space-between; padding:.55rem 0 }
+  .harf-karsiliklari div+div { border-top:1px solid var(--cizgi) }
+  .harf-karsiliklari dd { margin:0 }
+  .ota-harfler { grid-template-columns:repeat(18,minmax(0,1fr)) }
+  .ota-harfler a { grid-column:span 2 }
+  .ota-harfler a:is(:nth-child(19),:nth-child(27)) { grid-column:2 / span 2 }
+}
+@media (max-width:46rem) {
+  .alfabe-devam { grid-template-columns:1fr; gap:.7rem }
+}
+@media (max-width:36rem) {
+  .harf-gezin { gap:.5rem; font-size:.9rem }
+  .harf-gezin a[rel] { flex:1; flex-direction:column; gap:.35rem; text-align:center; text-wrap:balance }
+  .harf-gezin a[rel=next] { flex-direction:column-reverse }
+  .ota-harfler { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem .25rem }
+  .ota-harfler a { font-size:1.4rem; width:clamp(2.55rem,11vw,3rem) }
+}

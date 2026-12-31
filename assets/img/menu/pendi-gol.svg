@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -120 240 240" fill="#1FA9B2">
+  <title>Türkmenistan · Mari yöresinin Pendi Göl motifi</title>
+  <defs>
+    <g id="kose">
+      <path d="M0-79h57v9h13v10h12v11h12v12h12V0H96v-30H84v-11H72v-10H60v-10H48v-9H0Z"/>
+      <path opacity=".75" d="M0-64h39v9h12v10h12v10h12v10h14V0H77L60-17v-9H49v-9H37v-9H22L0-54Z"/>
+      <path d="M5-84v-10h8v-7h7v14h-7v3Zm23-2 7-8 8 8-8 1Zm24 1v-12h18v7H59v5h19v8H60Zm31 17v-12h8v6h8v8H88v5ZM105-42v-10h-5v-8h13v18Z"/>
+      <path d="M6-35 23-35 23-22 36-22 36-8 48-8 48-22 32-38 24-38 6-47Z"/>
+      <path d="M55-8h9v-11l10 10v9H55Z"/>
+    </g>
+  </defs>
+  <use href="#kose"/>
+  <use href="#kose" transform="scale(-1 1)"/>
+  <use href="#kose" transform="scale(1 -1)"/>
+  <use href="#kose" transform="scale(-1 -1)"/>
+  <path fill-rule="evenodd" d="M-29 0 0-25 29 0 0 25ZM-15 0 0-13 15 0 0 13Z"/>
+  <path d="M-7 0 0-6 7 0 0 6Z"/>
+</svg>

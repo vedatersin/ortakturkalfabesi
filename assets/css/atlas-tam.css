@@ -1,0 +1,100 @@
+/* Harita, üst menü ile sayfa yolundan kalan alanı doldurur. */
+.atlas-sayfasi {
+  display:grid; grid-template-rows:auto auto minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr); height:100vh; height:100dvh;
+  background:#cee6ed; overflow:hidden;
+}
+.atlas-iz {
+  display:flex; align-items:center; gap:clamp(.65rem,1vw,1.25rem);
+  padding-block:.25rem; padding-inline:clamp(.75rem,1.55vw,2.25rem);
+  background:linear-gradient(100deg,#f2fcfc,#e1f6f7);
+  border-bottom:1px solid #aacdd066;
+}
+.atlas-geri {
+  display:inline-flex; align-items:center; gap:.4rem; flex:none;
+  order:-1; padding:.36rem .9rem .36rem .75rem; border:1px solid #b9dadd; border-radius:2rem;
+  background:#fff; color:var(--turkuaz-koyu); font-size:.9rem; font-weight:660;
+  text-decoration:none;
+}
+.atlas-geri:hover,.atlas-geri:focus-visible { background:var(--turkuaz-koyu); color:white }
+.atlas-iz .iz { min-width:0 }
+.atlas-iz::before { content:""; width:1px; height:1.2rem; background:#b1d4d6; flex:none }
+@media (max-width:30rem) {
+  .atlas-iz { gap:.55rem; padding-inline:.6rem }
+  .atlas-geri { gap:.2rem; font-size:.8rem; padding-inline:.5rem .7rem }
+}
+@media (max-height:31rem) {
+  .atlas-sayfasi { --ota-tam:54px; --ota-yukseklik:var(--ota-tam) }
+  .atlas-iz { padding-block:.1rem }
+  .atlas-iz .iz { height:2.25rem }
+  .atlas-geri { padding-block:.17rem }
+}
+.atlas-sayfasi #icerik { min-height:0; overflow:hidden; position:relative }
+.atlas-genis,.atlas-genis .alfabe-sahne,.atlas-genis .devlet-haritasi {
+  height:100%; width:100%;
+}
+.atlas-genis .harita-duzen.alfabe-sahne { display:block; position:relative; container-type:size }
+.atlas-genis .alfabe-sahne .devlet-haritasi > svg {
+  width:100%; height:100%; border:0; border-radius:0;
+}
+.atlas-genis .ulke-karti {
+  position:absolute; top:50%; transform:translateY(-50%); margin:0;
+  left:clamp(1rem,2vw,2.25rem); bottom:auto;
+  max-height:calc(100% - 2rem); overflow-y:auto; overscroll-behavior:contain;
+}
+.atlas-genis .ulke-karti[data-yon="sag"] { left:auto; right:clamp(1rem,2vw,2.25rem) }
+@media (max-width:60rem) and (orientation:landscape) {
+  .atlas-genis .ulke-karti {
+    width:min(24rem,45%); max-height:calc(100% - 1.6rem); --bos:.8rem;
+  }
+}
+@media (max-width:60rem) and (orientation:portrait) {
+  .atlas-genis .ulke-karti,.atlas-genis .ulke-karti[data-yon="sag"] {
+    width:min(25rem,calc(100% - 1.5rem)); max-height:calc(100% - 1.5rem);
+    left:50%; right:auto; top:auto; bottom:max(.75rem, env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+  }
+}
+@media (max-width:60rem) and (orientation:portrait) and (hover:none) {
+  .atlas-genis .harita-duzen.alfabe-sahne {
+    display:grid; grid-template-rows:minmax(0,1fr) auto; gap:0;
+  }
+  .atlas-genis .alfabe-sahne .devlet-haritasi > svg { overflow:visible }
+  .atlas-genis .ulke-karti,.atlas-genis .ulke-karti[data-yon="sag"] {
+    position:relative; grid-area:2/1; justify-self:center; align-self:end;
+    inset:auto; transform:none; margin:0 auto max(.8rem,env(safe-area-inset-bottom));
+    max-height:calc(100vh - var(--ota-tam) - 52vw - 5rem);
+    max-height:calc(100cqh - 52vw - 1rem - max(.8rem,env(safe-area-inset-bottom)));
+  }
+}
+@media (max-width:60rem) and (max-height:58rem) {
+  .atlas-genis .ulke-alfabe { padding-bottom:.66rem }
+  .atlas-genis .ulke-alfabe-bas { margin-bottom:.45rem }
+  .atlas-genis .ulke-aciklama { margin-top:.58rem }
+  .atlas-genis .ulke-alt { padding-block:.1rem }
+  .atlas-genis .ulke-karti { --harf-boy:1.8rem }
+  .atlas-genis .ulke-ust { padding-block:.5rem }
+  .atlas-genis .ulke-yazi-sec { margin-bottom:.5rem }
+  .atlas-genis #ulke-tutum { margin-block:.5rem }
+}
+
+/* Başkentleri birleştiren tek hat ve ülke sınırlarının içindeki hafif doku. */
+.atlas-hat,.atlas-damar {
+  fill:none; stroke-linejoin:round; stroke-linecap:round;
+}
+.atlas-hat { stroke-width:1.5 }
+.atlas-hat-dis { stroke:#9b691d; stroke-width:.96; opacity:.83 }
+.atlas-hat-ic { stroke:#ffe097; opacity:.92 }
+.atlas-damar { stroke:#ffe8b1; stroke-width:.98; opacity:.39 }
+.atlas-kilcal { stroke-width:.74; opacity:.76 }
+.atlas-genis .baskent {
+  fill:#ffdd92; stroke:#165564; stroke-width:1.3;
+}
+.atlas-genis .secili .baskent { fill:#ffc556; stroke:#fff7e1 }
+@media (max-width:42rem) {
+  .atlas-genis [data-ulke="tr"] text { transform:translate(14px,3px) }
+  .atlas-genis .baskent { r:5.1px; stroke-width:1.8 }
+  .atlas-hat-ic { stroke-width:2.25 }
+  .atlas-hat-dis { stroke-width:1.62 }
+  .atlas-damar { stroke-width:1.4 }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -120 240 240" fill="#1FA9B2">
+  <title>Kuzey Kıbrıs · Lapta hesap işi çiçek</title>
+  <defs>
+    <g id="cicek">
+      <path d="M-5-29H5v10h7v7h7v7H29V5H19v7h-7v7H5v10H-5V19h-7v-7h-7V5h-10V-5h10v-7h7v-7h7Z M-11 0 0 11 11 0 0-11Z" fill-rule="evenodd"/>
+      <path d="M-5 0 0-5 5 0 0 5Z M-24-24h9v9h-9Zm39 0h9v9h-9Zm0 39h9v9h-9Zm-39 0h9v9h-9Z"/>
+    </g>
+    <g id="dal">
+      <path fill="none" stroke="#1FA9B2" stroke-width="6" d="M0 53H-15V39H-29V25H-43V11H-57V-3H-72M0-8H-15V-22H-29V-36H-43V-50"/>
+      <path opacity=".72" d="M-16 13h-10V3h-10V-7h11V3h9ZM-85 19h10v10h10v10h10v10h-20V39h-10ZM-56 61h18v9h11v10h-21v-9h-8Z"/>
+      <use href="#cicek" transform="translate(-81 -17) scale(.88)"/>
+      <use href="#cicek" transform="translate(-43 -56) scale(.72)"/>
+      <path d="M-62 101V91h13V81h14v10h13V81h11v10H0v10Z"/>
+    </g>
+  </defs>
+  <path d="M-3-54H3V95H-3Z"/>
+  <use href="#cicek" transform="translate(0 -78) scale(1.12)"/>
+  <use href="#dal"/>
+  <use href="#dal" transform="scale(-1 1)"/>
+</svg>

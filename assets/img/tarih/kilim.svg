@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" fill="white">
+  <!-- Hayat ağacı, sekiz köşeli yıldız, lale, dört yön ve çiçek. -->
+  <g transform="translate(20 20)">
+    <path d="M0-16 5-11 0-6-5-11Z"/>
+    <path d="M0-7V13M-10-8 0 1 10-8M-11 0 0 9 11 0M-6 13H6" fill="none" stroke="white" stroke-width="3.3"/>
+  </g>
+  <g transform="translate(60 20)">
+    <path fill-rule="evenodd" d="M0-16 5-11H11V-5L16 0 11 5V11H5L0 16-5 11H-11V5L-16 0-11-5V-11H-5Z M0-11 3-8H8V-3L11 0 8 3V8H3L0 11-3 8H-8V3L-11 0-8-3V-8H-3Z"/>
+    <path d="M0-6 2-2 6 0 2 2 0 6-2 2-6 0-2-2Z"/>
+  </g>
+  <g transform="translate(100 20)">
+    <path d="M0-16C-4-9-7-4 0 3 7-4 4-9 0-16ZM-14-12C-10-2-16 5-1 7-8 2-4-6-14-12ZM14-12C10-2 16 5 1 7 8 2 4-6 14-12ZM-10 6Q0 11 10 6L0 15Z"/>
+  </g>
+  <g transform="translate(140 20)">
+    <path id="kol" d="M0-16 8-8 5-5 0-10-5-5-8-8Z"/>
+    <use href="#kol" transform="rotate(90)"/><use href="#kol" transform="rotate(180)"/><use href="#kol" transform="rotate(270)"/>
+    <path d="M0-6 6 0 0 6-6 0Z"/>
+  </g>
+  <g transform="translate(180 20)">
+    <path id="tac" d="M0-16Q6-12 0-5-6-12 0-16ZM0 16Q6 12 0 5-6 12 0 16Z"/>
+    <use href="#tac" transform="rotate(45)"/><use href="#tac" transform="rotate(90)"/><use href="#tac" transform="rotate(135)"/>
+    <circle r="3.2"/>
+  </g>
+</svg>

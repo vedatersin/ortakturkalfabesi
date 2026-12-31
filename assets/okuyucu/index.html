@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Dedem Korkut Kitabı · Sesli ve etkileşimli kitap</title>
+  <script>
+    if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+      window.readerAudioWorker = navigator.serviceWorker.register('./book-audio-sw.js?v=83', {updateViaCache: 'none'}).catch(() => null);
+    }
+  </script>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="style.css?v=bogac-8">
+  <link rel="stylesheet" href="reader-theme.css?v=bogac-8">
+  <link rel="stylesheet" href="languages.css?v=82">
+  <link rel="stylesheet" href="player.css?v=81">
+  <link rel="stylesheet" href="alfabe-modu.css?v=86">
+  <script src="vendor/page-flip.js" defer></script>
+  <script src="alfabe-sozlugu.js?v=86" defer></script>
+  <script src="alfabe-modu.js?v=86" defer></script>
+  <script src="languages.js?v=90" defer></script>
+  <script src="pdf-yayin.js?v=82" defer></script>
+</head>
+<body class="child-reader pdf-reader">
+  <main aria-labelledby="bookTitle">
+    <section class="reading-panel" aria-label="PDF okuyucu">
+      <div class="reader-frame">
+        <header class="site-header">
+          <div class="book-heading">
+            <button id="frameMenu" class="frame-menu" aria-label="Kitap menüsünü aç" aria-controls="tocDialog" aria-expanded="false" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+            </button>
+            <h1 id="bookTitle">Dedem Korkut Kitabı</h1>
+          </div>
+          <button id="chooseLanguage" type="button" aria-haspopup="dialog" aria-controls="languageDialog">
+            <img src="../img/bayrak/tr.svg" alt="">
+            Dil seç
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+        </header>
+        <div id="activityStickers" aria-label="Sayfa etkinlikleri"></div>
+        <div class="reader-area">
+          <button class="side-nav prev-side" aria-label="Önceki sayfa" id="prevSide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div id="book-shell"><div id="book"></div></div>
+          <button class="side-nav next-side" aria-label="Sonraki sayfa" id="nextSide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <section id="thumbnailPanel" class="page-overview" aria-labelledby="thumbTitle" hidden>
+          <div class="overview-heading"><h2 id="thumbTitle">Tüm sayfalar</h2><button id="returnToBook" type="button">Kitaba dön</button></div>
+          <div id="thumbList"></div>
+        </section>
+      </div>
+      <div class="player-dock" role="region" aria-label="Kitap ve ses kontrolleri">
+        <div class="player-inner">
+          <span id="readerStatus" class="sr-only" role="status" aria-live="polite">Kitap yükleniyor…</span>
+          <div id="syncedPlayer" role="group" aria-label="Kitap seslendirmesi">
+            <audio id="recordedAudio" preload="metadata" data-stream hidden></audio>
+            <span id="audioPending" role="status" hidden>Seslendirme yakında</span>
+            <div id="audioTimes" data-needs-audio>
+              <span id="audioElapsed">0:00</span>
+              <input id="audioProgress" type="range" aria-label="Seslendirmede konum" min="0" max="1" step="0.1" value="0" disabled>
+              <span id="audioDuration">0:00</span>
+            </div>
+            <div class="transport" data-needs-audio>
+              <button id="audioPrevious" aria-label="Önceki paragrafa geç" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="solid"><rect x="4" y="4" width="2.8" height="16" rx="1.4"/><path d="M19.8 5.45c0-1.1-1.21-1.77-2.14-1.18L7.58 10.82a1.4 1.4 0 0 0 0 2.36l10.08 6.55c.93.59 2.14-.08 2.14-1.18z"/></svg>
+              </button>
+              <button id="audioRewind" aria-label="15 saniye geri sar">
+                <svg viewBox="0 0 32 32" aria-hidden="true" class="skip"><path d="M15.5 5.5a11.8 11.8 0 1 1-10.9 8.1M16 1.8l-4.2 4 4.2 3.8"/><text x="16" y="22">15</text></svg>
+              </button>
+              <button id="audioToggle" aria-label="Seslendirmeyi başlat" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="solid audio-play-icon"><path d="M6 4.83c0-1.38 1.48-2.21 2.66-1.51l12.08 7.16a1.76 1.76 0 0 1 0 3.04L8.66 20.68C7.48 21.38 6 20.55 6 19.17z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="solid audio-pause-icon"><rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/></svg>
+              </button>
+              <button id="audioForward" aria-label="15 saniye ileri sar">
+                <svg viewBox="0 0 32 32" aria-hidden="true" class="skip"><path d="M16.5 5.5a11.8 11.8 0 1 0 10.9 8.1M16 1.8l4.2 4L16 9.6"/><text x="16" y="22">15</text></svg>
+              </button>
+              <button id="audioNext" aria-label="Sonraki paragrafa geç">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="solid"><rect x="17.2" y="4" width="2.8" height="16" rx="1.4"/><path d="M4.2 5.45c0-1.1 1.21-1.77 2.14-1.18l10.08 6.55a1.4 1.4 0 0 1 0 2.36L6.34 19.73c-.93.59-2.14-.08-2.14-1.18z"/></svg>
+              </button>
+            </div>
+            <span id="syncStatus" class="sr-only" role="status"></span>
+          </div>
+          <div class="page-group">
+            <button id="thumbnailView" aria-label="Tüm sayfalar" aria-controls="thumbnailPanel" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="7" height="8" rx="1.6"/><rect x="14" y="2.5" width="7" height="8" rx="1.6"/><rect x="3" y="13.5" width="7" height="8" rx="1.6"/><rect x="14" y="13.5" width="7" height="8" rx="1.6"/></svg>
+            </button>
+            <div class="page-step" role="group" aria-label="Sayfa seçimi">
+              <button id="firstPage" aria-label="İlk sayfaya git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M17 5l-7 7 7 7"/></svg></button>
+              <button id="prev" aria-label="Önceki sayfayı çevir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <label><span class="sr-only">Sayfaya git</span><input id="pageInput" type="number" min="0" max="35" value="0" inputmode="numeric" enterkeyhint="go"></label>
+              <span id="total">/ 35</span>
+              <button id="next" aria-label="Sonraki sayfayı çevir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              <button id="lastPage" aria-label="Son sayfaya git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M7 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="view-group">
+            <button id="audioSpeed" data-needs-audio aria-label="Oynatma hızı, 1 kat">1×</button>
+            <div class="zoom-group">
+              <button id="zoomMenu" aria-label="Yakınlaştırma ayarları" aria-controls="zoomTools" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 6 6M7 10h6m-3-3v6"/></svg>
+              </button>
+              <div id="zoomTools" role="group" aria-label="Yakınlaştırma">
+                <button id="zoomOut" aria-label="Uzaklaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <button id="resetView" aria-label="Görünümü sıfırla"><span id="zoomValue">100%</span></button>
+                <button id="zoomIn" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+            </div>
+            <button id="full" aria-label="Tam ekran">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="expand"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="collapse"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog id="languageDialog" aria-labelledby="languageTitle">
+    <div class="language-sheet">
+      <button type="button" id="closeLanguage" aria-label="Dil seçimini kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+      <div class="language-ornament" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <path fill="none" stroke="currentColor" stroke-width="3" d="m20 2 5.3 5.3h7.4v7.4L38 20l-5.3 5.3v7.4h-7.4L20 38l-5.3-5.3H7.3v-7.4L2 20l5.3-5.3V7.3h7.4Z"/>
+          <path fill="currentColor" d="M20 8 32 20 20 32 8 20Z"/>
+          <path fill="#edb34a" d="m20 14 6 6-6 6-6-6Z"/>
+        </svg>
+      </div>
+      <h2 id="languageTitle">Kitap dilini seç</h2>
+      <div id="bookLanguages" role="group" aria-label="Kitabın dili">
+        <button type="button" data-lang="tr" aria-pressed="true" title="Türkçe">
+          <img src="../img/bayrak/tr.svg" alt=""><span>Türkçe</span>
+        </button>
+        <button type="button" data-lang="az" aria-pressed="false" title="Azerbaycan Türkçesi">
+          <img src="../img/bayrak/az.svg" alt=""><span>Azerbaycan Türkçesi</span>
+        </button>
+        <button type="button" data-lang="kk" aria-pressed="false" title="Kazak Türkçesi">
+          <img src="../img/bayrak/kz.svg" alt=""><span>Kazak Türkçesi</span>
+        </button>
+        <button type="button" data-lang="ky" aria-pressed="false" title="Kırgız Türkçesi">
+          <img src="../img/bayrak/kg.svg" alt=""><span>Kırgız Türkçesi</span>
+        </button>
+        <button type="button" data-lang="uz" aria-pressed="false" title="Özbek Türkçesi">
+          <img src="../img/bayrak/uz.svg" alt=""><span>Özbek Türkçesi</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="tocDialog" class="reader-drawer" tabindex="-1" aria-label="Kitap menüsü">
+    <div class="reader-menu-header">
+      <div class="reader-menu-tabs" role="tablist" aria-label="Kitap menüsü bölümleri">
+        <button id="contentsTab" type="button" role="tab" aria-selected="true" aria-controls="tocPanel" tabindex="0">İçindekiler</button>
+        <button id="readingToolsButton" type="button" role="tab" aria-selected="false" aria-controls="toolsDialog" tabindex="-1" data-story-control hidden>Okuma Araçları</button>
+        <button id="helpTop" type="button" role="tab" aria-selected="false" aria-controls="helpDialog" tabindex="-1">Yardım</button>
+      </div>
+      <button class="reader-menu-close" type="button" data-close="tocDialog" aria-label="Kitap menüsünü kapat">✕</button>
+    </div>
+    <section id="tocPanel" role="tabpanel" aria-labelledby="contentsTab" tabindex="0">
+    <input id="search" class="search" type="search" placeholder="Bölüm ara…" aria-label="Bölüm ara">
+    <div id="tocList"></div>
+    <div class="menu-book-actions">
+      <button id="menuCover">Kitabın kapağı</button><button id="menuPages">Tüm sayfalar</button>
+    </div>
+    <details class="menu-extra">
+      <summary>Yer imi ve PDF</summary>
+      <div id="menuTools">
+        <button id="bookmark">Sayfayı işaretle</button><button id="resume">Yer imime git</button>
+        <button id="helpBtn">Nasıl kullanılır?</button><a id="sourcePdf" download>PDF’yi indir</a>
+      </div>
+    </details>
+    </section>
+    <section id="toolsDialog" role="tabpanel" aria-labelledby="readingToolsButton" tabindex="0" hidden>
+    <aside class="reading-tools" aria-label="Hikâye araçları" data-story-control hidden>
+      <button id="startReading" class="start-reading">Okumaya başla <span aria-hidden="true">→</span></button>
+      <div class="tools-card">
+
+        <button data-story-view="listen"><span aria-hidden="true">A</span><span id="readingModeLabel">Metni oku ve dinle</span><span aria-hidden="true">›</span></button>
+        <button data-story-view="paragraphs"><span aria-hidden="true">¶</span><span>Paragraftan dinle</span><span aria-hidden="true">›</span></button>
+        <button data-story-view="words"><span aria-hidden="true">Aa</span><span>Sözlük</span><span aria-hidden="true">›</span></button>
+        <button data-story-view="activity"><span aria-hidden="true">◇</span><span>Düşünelim</span><span aria-hidden="true">›</span></button>
+        <button data-story-view="notes"><span aria-hidden="true">✎</span><span>Defterim</span><span aria-hidden="true">›</span></button>
+      </div>
+      <a id="referenceStory" target="_blank" rel="noopener">Kaynak metni aç <span aria-hidden="true">↗</span></a>
+    </aside>
+    </section>
+    <section id="helpDialog" role="tabpanel" aria-labelledby="helpTop" tabindex="0" hidden>
+    <div class="help-card"><h3>Sayfa çevirme</h3><p>Sayfa köşelerini sürükleyerek, ok düğmeleriyle veya klavyenin yön tuşlarıyla sayfa çevirebilirsin.</p></div>
+    <div class="help-card"><h3>Yakınlaştırma</h3><p>Yakınlaştırmak için + düğmesine basabilir veya kitabın üzerinde fare tekerleğini kullanabilirsin. Büyütülmüş sayfayı boş bir yerinden tutup sürükle. ↻ düğmesi görünümü sıfırlar.</p></div>
+    <div class="help-card" data-needs-audio><h3>Kelimeyi dinleme</h3><p>Bir kelimeye tıkla veya dokun. Seslendirme o kelimeden başlar. Okunan kelime sayfada Türk mavisiyle vurgulanır.</p></div>
+    <div class="help-card"><h3>Metni kopyalama</h3><p>Metni kopyalamak için yazının üzerinde sürükle. Dokunmatik ekranda bir sözcüğe basılı tut.</p></div>
+    <div class="help-card"><h3>Kitapta gezinme</h3><p>İçindekiler menüsünden bir bölüme veya sayfaya geçebilir, sayfayı işaretleyebilir ya da PDF’yi indirebilirsin.<span data-needs-audio> Dinlerken sayfalar kendiliğinden ilerler.</span></p></div>
+    </section>
+  </dialog>
+
+  <dialog id="storyDialog" aria-labelledby="storyDialogTitle">
+    <div class="dialog-header"><h2 id="storyDialogTitle"></h2><button data-close="storyDialog" aria-label="Okuma aracını kapat">✕</button></div>
+    <div id="storyDialogBody"></div>
+  </dialog>
+  <dialog id="activityDialog" aria-labelledby="activityTitle">
+    <div class="activity-dialog-header">
+      <div><span>ETKİNLİK</span><h2 id="activityTitle">Sayfa etkinliği</h2></div>
+      <button data-close="activityDialog" aria-label="Etkinliği kapat ve kitaba dön">✕ <span>Kitaba dön</span></button>
+    </div>
+    <div class="activity-game-area">
+      <p id="activityLoading" role="status" hidden>Etkinlik yükleniyor…</p>
+      <iframe id="activityGame" title="Sayfa etkinliği" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </dialog>
+  <div id="selectionActions" role="group" aria-label="Seçili metin araçları" hidden>
+    <button type="button" id="listenSelection" hidden>Dinle</button>
+    <button type="button" data-selection-type="quote">Alıntı ekle</button>
+    <button type="button" data-selection-type="highlight">Vurgula</button>
+    <button type="button" data-selection-type="note">Not ekle</button>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Kitabı okumak için JavaScript etkin olmalıdır.</noscript>
+</body>
+</html>

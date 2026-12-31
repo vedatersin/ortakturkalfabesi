@@ -1,0 +1,246 @@
+(() => {
+  'use strict';
+  const root = document.querySelector('.vm');
+  const find = selector => root.querySelector(selector);
+  const box = find('.vm-cinema');
+  if (!box?.showModal) return;
+
+  const media = find('.vm-media');
+  const end = find('.vm-end');
+  const stops = find('.vm-stops');
+  const auto = find('#vm-next');
+  const go = find('.vm-go');
+  const tally = find('.vm-tally');
+  const cards = Array.from(root.querySelectorAll('[data-video]'));
+  const items = cards.map((card, index) => {
+    const film = card.hasAttribute('data-track');
+    const title = card.querySelector('strong').textContent;
+    const sub = card.querySelector('small').textContent;
+    const letter = card.querySelector('.vm-char')?.textContent;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.title = letter ? letter + ' · ' + title : title;
+    button.setAttribute('aria-label', button.title);
+    if (letter) {
+      button.classList.add(...Array.from(card.classList).filter(name=>name!=='vm-stamp'));
+      button.textContent = letter;
+    } else {
+      const image = card.querySelector('img').cloneNode();
+      image.alt = '';
+      button.append(image);
+    }
+    button.addEventListener('click', () => show(index));
+    stops.append(button);
+    card.setAttribute('aria-haspopup','dialog');
+    card.addEventListener('click', event => {
+      if (event.metaKey || event.shiftKey || event.altKey || event.ctrlKey || event.button) return;
+      event.preventDefault();
+      show(index);
+    });
+    return {card, button, film, title, sub, letter, id:card.dataset.video};
+  });
+
+  let current = -1;
+  let pendingNext = 0;
+  let flight;
+  let trackChanges;
+  let release;
+  const key = 'ota-video-mektuplari-1';
+  const seen = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    items.forEach(({id}) => { if (saved?.watched?.includes(id)) seen.add(id); });
+    auto.checked = saved?.auto !== false;
+  } catch { /* Storage can be disabled in a private window. */ }
+  function remember() {
+    try { localStorage.setItem(key, JSON.stringify({watched:[...seen], auto:auto.checked})); } catch {}
+  }
+  function markSeen() {
+    items.forEach(({card, button, id}) => {
+      card.classList.toggle('vm-seen',seen.has(id));
+      button.classList.toggle('vm-seen',seen.has(id));
+      button.setAttribute('aria-label', button.title + (seen.has(id) ? ', izlendi' : ''));
+    });
+    tally.hidden = !seen.size;
+    tally.textContent = seen.size === items.length
+      ? 'Yedi videoyu da izledin. Mektup yerine ulaştı!'
+      : '7 videodan ' + seen.size + ' tanesini izledin.';
+  }
+  markSeen();
+
+  // Fly from the postcard on entry, then between the actual stops in the player.
+  function fly(from,to) {
+    flight?.remove();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+    const plane = flight = find('.vm-letter').cloneNode(true);
+    plane.setAttribute('aria-hidden','true');
+    plane.setAttribute('class','vm-flying');
+    box.append(plane);
+    const dest = to.getBoundingClientRect();
+    const dx = dest.x + dest.width/2 - from.x - from.width/2;
+    const dy = dest.y + dest.height/2 - from.y - from.height/2;
+    const distance = Math.hypot(dx,dy);
+    const curve = Math.min(165,Math.max(66,distance * .42));
+    plane.style.left = (from.x + from.width/2 - plane.clientWidth/2) + 'px';
+    plane.style.top = (from.y + from.height/2 - plane.clientHeight/2) + 'px';
+    const frames = Array.from({length:35}, (_,i) => {
+      const p=i/34, arc = Math.sin(p*Math.PI);
+      const x=p*dx + arc * Math.min(120,Math.abs(dy)*.34);
+      const y=p*dy - arc * curve;
+      const turn=(dx>0?1:-1)*(p*51-28);
+      return {transform:'translate('+x+'px,'+y+'px) rotate('+turn+'deg) scale('+(.48+arc*.68)+')',
+              opacity:Math.min(1,p*9,(1-p)*6)};
+    });
+    plane.animate(frames,{duration:850,easing:'cubic-bezier(.23,.57,.44,1)'}).onfinish = () => plane.remove();
+  }
+
+  function schedule() {
+    clearTimeout(pendingNext);
+    end.classList.remove('vm-counting');
+    if (end.hidden || !auto.checked || !box.open || document.hidden || current >= items.length-1) return;
+    end.classList.add('vm-counting');
+    pendingNext = setTimeout(() => show(current+1), 5000);
+  }
+  auto.addEventListener('change', () => { remember(); schedule(); });
+  document.addEventListener('visibilitychange',schedule);
+
+  function finish(entry) {
+    if (!box.open || items[current] !== entry || !end.hidden) return;
+    seen.add(entry.id);
+    remember();
+    markSeen();
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(()=>{});
+    const next = items[current+1];
+    end.querySelector('small').textContent = next ? 'Sıradaki video' : 'Mektup yerine ulaştı';
+    end.querySelector('h3').textContent = next
+        ? (next.letter ? next.letter+' · ' : '') + next.title
+        : (seen.size===items.length ? 'Yedi videoyu da izledin!' : 'Son mektubu açtın!');
+    go.textContent = next ? 'Sıradakini izle' : 'Videolara dön';
+    end.hidden = false;
+    media.inert = true;
+    if (box.contains(document.activeElement) && media.contains(document.activeElement)) go.focus({preventScroll:true});
+    schedule();
+  }
+
+  function empty() {
+    clearTimeout(pendingNext);
+    trackChanges?.disconnect();
+    trackChanges = null;
+    media.querySelector('video')?.pause();
+    media.replaceChildren(); // Discard the lesson's audio context along with its iframe.
+    release?.();
+    release = null;
+    media.inert = false;
+    box.classList.remove('vm-activity');
+    end.hidden = true;
+    end.classList.remove('vm-counting');
+  }
+
+  function failed(entry) {
+    const text = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = entry.card.href;
+    link.textContent = 'Videoyu doğrudan aç';
+    text.append('Video yüklenemedi. ',link);
+    media.replaceChildren(text);
+  }
+
+  function openFilm(entry) {
+    const video = document.createElement('video');
+    video.poster = entry.card.querySelector('img').src;
+    video.controls = video.playsInline = true;
+    video.setAttribute('aria-label',entry.title);
+    video.src = entry.card.href;
+    const track = document.createElement('track');
+    track.kind = 'captions';
+    track.srclang = 'tr';
+    track.label = 'Türkçe';
+    track.src = entry.card.dataset.track;
+    video.append(track);
+    media.append(video);
+    video.addEventListener('ended',()=>finish(entry));
+    video.addEventListener('error',()=>{ if(video.isConnected) failed(entry); });
+    // Some static hosts serve a single 200 response instead of supporting ranges.
+    // Only in that case, use a seekable copy of the same video and preserve captions.
+    const canSeekToEnd=()=>video.seekable.length && video.seekable.end(video.seekable.length-1)>=video.duration-.1;
+    video.addEventListener('loadedmetadata',async()=>{
+      if (location.protocol === 'file:' || canSeekToEnd()) return;
+      try {
+        const response = await fetch(video.src,{cache:'force-cache'});
+        if (response.status!==200 || !response.headers.get('content-type')?.startsWith('video/mp4')) return;
+        const blob=await response.blob();
+        if (!video.isConnected || !blob.size || video.ended || canSeekToEnd()) return;
+        const playing=!video.paused;
+        const pos=video.currentTime, speed=video.playbackRate, captions=track.track.mode;
+        const url=URL.createObjectURL(blob);
+        release=()=>URL.revokeObjectURL(url);
+        video.src=url;
+        video.currentTime=pos;
+        video.addEventListener('loadedmetadata',()=>{video.playbackRate=speed;track.track.mode=captions;},{once:true});
+        if (playing) video.play().catch(()=>{});
+      } catch { /* Leave the original stream playing if the copy is unavailable. */ }
+    },{once:true});
+    video.play().catch(()=>{ /* Native controls remain available when autoplay is disabled. */ });
+  }
+
+  function openLesson(entry) {
+    const frame=document.createElement('iframe');
+    frame.title=entry.letter+' · '+entry.title+' · '+entry.sub;
+    frame.allow='autoplay; fullscreen';
+    frame.allowFullscreen=true;
+    frame.onload=()=>{
+      if (!frame.isConnected) return;
+      const doc=frame.contentDocument;
+      if (!doc) return; // A file: embed may only expose its own controls.
+      const stage=doc.getElementById('stage');
+      const video=doc.getElementById('video');
+      if (!video || !stage) return failed(entry);
+      const resize=()=>box.classList.toggle('vm-activity',['entering','scene'].includes(stage.dataset.mode));
+      trackChanges=new MutationObserver(resize);
+      trackChanges.observe(stage,{attributes:true,attributeFilter:['data-mode']});
+      // Wait for the subtitled replay, not the initial pause for exercises.
+      video.addEventListener('ended',()=>{
+        if (doc.getElementById('marker').classList.contains('done')) finish(entry);
+      });
+      doc.addEventListener('keydown', event=>{
+        if (event.key==='Escape' && !doc.fullscreenElement && !document.fullscreenElement) box.close();
+      });
+      doc.getElementById('centerPlay').click();
+    };
+    frame.src=entry.card.href;
+    media.append(frame);
+  }
+
+  function show(index) {
+    const entry=items[index];
+    if (!entry) return;
+    const origin = box.open ? items[current].button : entry.card;
+    const from=origin.getBoundingClientRect();
+    empty();
+    current=index;
+    find('#vm-title').textContent=entry.letter ? entry.letter+' · '+entry.title : entry.title;
+    find('#vm-meta').textContent=(index+1)+' / '+items.length+' · '+entry.sub;
+    items.forEach(({button},i)=>{
+      if(i===index) button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+    });
+    if (!box.open) box.showModal();
+    box.scrollTop=0;
+    if (entry.film) openFilm(entry);
+    else openLesson(entry);
+    if (origin!==entry.button) fly(from,entry.button);
+  }
+
+  find('.vm-close').onclick=()=>box.close();
+  find('.vm-replay').onclick=()=>show(current);
+  go.onclick=()=>current<items.length-1 ? show(current+1) : box.close();
+  // Dispose the lesson before the next paint, including native Escape and backdrop closes.
+  new MutationObserver(()=>{
+    if (box.open) return;
+    empty();
+    flight?.remove();
+    current=-1;
+  }).observe(box,{attributes:true,attributeFilter:['open']});
+  window.addEventListener('pagehide',()=>{ if(box.open) box.close(); });
+})();
+

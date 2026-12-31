@@ -1,0 +1,91 @@
+/* Kitap vitrini ve fotoğraf takvimi. Hiçbir liste kendiliğinden ilerlemez. */
+(() => {
+  "use strict";
+
+  document.querySelectorAll(".vitrin").forEach(vitrin => {
+    const raf = vitrin.querySelector(".vitrin-raf");
+    const kitaplar = [...raf.children];
+    const bilgi = vitrin.querySelector(".vitrin-bilgi");
+    const bilgiler = [...bilgi.children];
+    const gecis = vitrin.querySelector(".vitrin-gecis");
+    const sayi = kitaplar.length;
+    let sira = 0;
+
+    function goster(i) {
+      sira = (i + sayi) % sayi;
+      kitaplar.forEach((kitap, j) => {
+        const yer = (j - sira + sayi + 2) % sayi - 2;
+        if (yer <= 2) kitap.dataset.konum = yer;
+        else kitap.removeAttribute("data-konum");
+        kitap.tabIndex = yer === 0 ? 0 : -1;
+        bilgiler[j].classList.toggle("acik", yer === 0);
+      });
+      gecis.querySelector("span").textContent = (sira + 1) + " / " + sayi;
+    }
+
+    goster(0);
+    vitrin.classList.add("vitrin-hazir");
+    gecis.hidden = false;
+    gecis.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => goster(sira + Number(btn.dataset.adim)));
+    });
+    vitrin.addEventListener("keydown", event => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      goster(sira + (event.key === "ArrowRight" ? 1 : -1));
+      if (raf.contains(event.target)) kitaplar[sira].focus({preventScroll:true});
+    });
+
+    let baslangic;
+    let kaydi = false;
+    raf.addEventListener("pointerdown", e => {
+      kaydi = false;
+      baslangic = e.isPrimary && e.button === 0 ? e : null;
+    });
+    raf.addEventListener("pointercancel", () => { baslangic = null; });
+    raf.addEventListener("pointerup", e => {
+      if (e.pointerId !== baslangic?.pointerId) return;
+      const dx = e.clientX - baslangic.clientX;
+      const dy = e.clientY - baslangic.clientY;
+      baslangic = null;
+      if (Math.abs(dx) > Math.max(35, Math.abs(dy))) {
+        kaydi = true;
+        goster(sira + (dx < 0 ? 1 : -1));
+      }
+    });
+
+    vitrin.addEventListener("click", event => {
+      if (kaydi && event.detail && raf.contains(event.target)) {
+        event.preventDefault();
+        return;
+      }
+      // Filtrelenmiş listede kapaktaki kitabın açıklamasını görünür kıl.
+      const hedef = event.target.closest('a[href^="#kitap-"]');
+      if (hedef && document.getElementById(hedef.hash.slice(1))?.hidden) {
+        document.querySelector('[data-suz-grup="kitaplar"] [data-suz=""]').click();
+      }
+    });
+  });
+
+  document.querySelectorAll(".takvim-serit").forEach(alan => {
+    const liste = alan.querySelector(".takvim-kayar");
+    const gecis = alan.querySelector(".vitrin-gecis");
+    liste.classList.add("takvim-hazir");
+    gecis.hidden = false;
+    function kaydir(yon) {
+      const adim = liste.children[1].offsetLeft - liste.children[0].offsetLeft;
+      const son = liste.scrollWidth - liste.clientWidth;
+      const yeni = Math.round(liste.scrollLeft / adim) * adim + yon * adim;
+      const yavas = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      liste.scrollTo({left:yeni < -2 ? son : yeni > son + 2 ? 0 : yeni, behavior:yavas ? "smooth" : "instant"});
+    }
+    gecis.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => kaydir(Number(btn.dataset.adim)));
+    });
+    liste.addEventListener("keydown", event => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      kaydir(event.key === "ArrowRight" ? 1 : -1);
+    });
+  });
+})();

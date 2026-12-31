@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -120 240 240" fill="#1FA9B2">
+  <title>Özbekistan · Semerkant süzani rozeti</title>
+  <defs>
+    <g id="dilim">
+      <path opacity=".73" d="M-21-78q3-17 20-19l-3-5 14 3-1-5 11 4 5-3q-5 13-19 18l2-5q-7 6-17 6l3-4q-9 2-15 10Z"/>
+      <path d="M-15-58C-27-85-6-88 0-78c6-10 27-7 15 20Q0-68-15-58Z"/>
+      <path d="M0-14Q-23-42 0-48 23-42 0-14Z"/>
+      <circle cy="-93" cx="-21" r="3.5"/>
+    </g>
+    <g id="ceyrek">
+      <use href="#dilim"/>
+      <use href="#dilim" transform="rotate(30)"/>
+      <use href="#dilim" transform="rotate(60)"/>
+    </g>
+  </defs>
+  <use href="#ceyrek"/>
+  <use href="#ceyrek" transform="rotate(90)"/>
+  <use href="#ceyrek" transform="rotate(180)"/>
+  <use href="#ceyrek" transform="rotate(270)"/>
+  <circle r="55" fill="none" stroke="#1FA9B2" stroke-width="6"/>
+  <circle r="10"/>
+</svg>

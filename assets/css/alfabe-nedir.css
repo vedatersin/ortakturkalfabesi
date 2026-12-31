@@ -1,0 +1,90 @@
+.ota-nedir {
+  --kap:clamp(1240px,90.8vw,1452px);
+  padding-block:clamp(3rem,4.6vw,5.25rem);
+  background:linear-gradient(180deg,#fff,#f0fafb);
+  scroll-margin-top:5rem;
+}
+.ota-nedir .kap {
+  display:grid;
+  grid-template-columns:minmax(0,47fr) minmax(0,53fr);
+  align-items:center;
+  gap:clamp(2rem,4vw,4rem);
+}
+.ota-nedir h2 {
+  font-size:clamp(1.85rem,2.95vw,3rem);
+  margin:0 0 .48em;
+  line-height:1.14;
+  font-weight:810;
+  letter-spacing:-.023em;
+}
+.ota-nedir-metin {
+  font-size:clamp(1.075rem,1.35vw,1.34rem);
+  line-height:1.52;
+  text-wrap:pretty;
+}
+.ota-nedir-metin p { max-width:55ch; margin:0 }
+.ota-nedir-metin p + p { margin-top:.72em }
+.ota-nedir-metin strong { color:var(--turkuaz-koyu); white-space:nowrap }
+.ota-nedir-film button small {
+  justify-self:end;
+  padding:.28em .58em;
+  background:rgb(3 22 34 / 80%);
+  color:white;
+  border-radius:.4em;
+  font-size:clamp(.87rem,1.02vw,1.1rem);
+  font-variant-numeric:tabular-nums;
+  font-weight:700;
+}
+@media (max-width:32rem) {
+  .ota-nedir-film video:not(:fullscreen)::cue { font-size:128% }
+  .ota-nedir-film button span { font-size:.96rem; min-height:2.6rem }
+}
+.ota-nedir-film {
+  aspect-ratio:16/9;
+  position:relative;
+  border-radius:clamp(.9rem,1.6vw,1.5rem);
+  box-shadow:0 .75rem 2rem rgb(10 42 51 / 14%);
+  background:var(--gece);
+}
+.ota-nedir-film video {
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:inherit;
+}
+.ota-nedir-film video:fullscreen { border-radius:0 }
+.ota-nedir-film button {
+  position:absolute;
+  inset:0;
+  width:100%;
+  cursor:pointer;
+  border:0;
+  border-radius:inherit;
+  padding:clamp(.8rem,1.65vw,1.5rem);
+  background:linear-gradient(0deg,rgb(3 22 34 / 42%),transparent 35%);
+  color:white;
+}
+.ota-nedir-film button:not([hidden]) { display:grid; grid-template-columns:1fr auto; place-items:end start }
+.ota-nedir-film button span {
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+  padding:.62em 1.15em;
+  min-height:2.75rem;
+  border:1px solid rgb(255 255 255 / 66%);
+  border-radius:100vw;
+  background:var(--turkuaz-koyu);
+  font-size:clamp(1rem,1.15vw,1.13rem);
+  font-weight:700;
+  line-height:1.2;
+}
+.ota-nedir-film button:is(:hover,:focus-visible) span { background:var(--lacivert) }
+.ota-nedir-film button svg { width:1.12em; fill:currentColor }
+@media (max-width:61rem) {
+  .ota-nedir .kap { grid-template-columns:1fr; max-width:45rem; gap:1.6rem }
+  .ota-nedir h2 { font-size:clamp(1.65rem,5.5vw,2.25rem) }
+}
+@media print {
+  .ota-nedir .kap { display:block }
+  .ota-nedir-film { display:none }
+}

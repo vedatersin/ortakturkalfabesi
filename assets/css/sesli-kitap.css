@@ -1,0 +1,38 @@
+/* The reader repeats the current title below the path. Keep all parent links in view. */
+@media screen and (max-width: 415px) {
+  .okur-iz .iz li[aria-current] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .okur-iz .iz { font-size: .84rem; }
+}
+@media screen and (max-height: 510px) {
+  .okur-iz { display: none; }
+  .okur-iz + h1 + .kitap-okuyucu { min-height: 240px; height: calc(100dvh - var(--ota-tam)); }
+}
+/* Use the available screen on phones without element fullscreen support. */
+.okur-iz + h1 + .kitap-okuyucu.okur-tam {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  min-height: 0;
+  z-index: 10000;
+  background: white;
+}
+body:has(.kitap-okuyucu.okur-tam) { overflow: hidden; }
+
+/* Continue the reader's modal backdrop across the navigation and breadcrumb. */
+.okur-perde {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: #082932a8;
+  backdrop-filter: blur(3px);
+}
+.kitap-okuyucu:has(+ .okur-perde):not(.okur-tam) {
+  position: relative;
+  z-index: 9999;
+}

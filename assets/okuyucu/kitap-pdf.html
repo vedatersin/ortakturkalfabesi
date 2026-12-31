@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dedem Korkut Kitabı · PDF</title>
+  <style>
+    body{display:grid;place-items:center;min-height:100vh;margin:0;color:#113d48;background:#effafa;font:1.1rem system-ui;text-align:center}
+    main{padding:1.25rem} h1{font-size:1.5rem} a,button{display:inline-block;background:#007680;color:white;padding:.75rem 1rem;border:0;border-radius:.65rem;font:inherit;cursor:pointer} [hidden]{display:none}
+  </style>
+  <script src="pdf-yayin.js?v=a8622610fbf4" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Dedem Korkut Kitabı</h1>
+    <p id="pdf-status" role="status">PDF hazırlanıyor…</p>
+    <a id="pdf-ready" hidden>PDF’yi aç</a>
+    <button id="pdf-retry" hidden>Yeniden dene</button>
+    <noscript>Belgeyi açmak için JavaScript’i etkinleştirin.</noscript>
+  </main>
+</body>
+</html>

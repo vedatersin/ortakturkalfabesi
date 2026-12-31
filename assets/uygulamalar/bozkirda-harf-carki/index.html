@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bozkırda Harf Çarkı</title>
+<meta name="description" content="Çarktaki harfleri birleştir. Ə, X, Q, Ñ ve Ū harflerini Azerbaycan, Kırgız, Özbek ve Kazak Türkçesinden sözcüklerle tanı.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHRpdGxlPk9ydGFrIFTDvHJrIEFsZmFiZXNpPC90aXRsZT4KICA8cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjMDA3NTdGIi8+CiAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMgMTJxNy0yIDEyIDJ2MTNxLTUtNC0xMi0yem0yNiAwcS03LTItMTIgMnYxM3E1LTQgMTItMnoiLz4KICA8cGF0aCBmaWxsPSIjRjdDNDUzIiBkPSJtMTYgMiAxLjggNC4yTDIyIDhsLTQuMiAxLjhMMTYgMTRsLTEuOC00LjJMMTAgOGw0LjItMS44eiIvPgo8L3N2Zz4K">
+<link rel="stylesheet" href="../../../vendor/bootstrap.min.css">
+<style>
+
+@font-face{font-family:'Commissioner';font-style:normal;font-display:swap;font-weight:100 900;src:url("../../fonts/commissioner-latin-ext-flar-normal.woff2") format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Commissioner';font-style:normal;font-display:swap;font-weight:100 900;src:url("../../fonts/commissioner-latin-flar-normal.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Gentium Plus';font-style:normal;font-display:swap;font-weight:400;src:url("../../fonts/gentium-plus-latin-ext-400-normal.woff2") format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Gentium Plus';font-style:normal;font-display:swap;font-weight:400;src:url("../../fonts/gentium-plus-latin-400-normal.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Gentium Plus';font-style:italic;font-display:swap;font-weight:400;src:url("../../fonts/gentium-plus-latin-ext-400-italic.woff2") format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Gentium Plus';font-style:italic;font-display:swap;font-weight:400;src:url("../../fonts/gentium-plus-latin-400-italic.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Gentium Plus';font-style:normal;font-display:swap;font-weight:700;src:url("../../fonts/gentium-plus-latin-ext-700-normal.woff2") format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Gentium Plus';font-style:normal;font-display:swap;font-weight:700;src:url("../../fonts/gentium-plus-latin-700-normal.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Ortak Harflerden Kadim Kültürün Keşfine — tasarım sistemi (çini)
+   Yazı: Commissioner (başlık ve arayüz), Gentium Plus (okuma, ses yazısı). Renk: İznik sırları.
+   Marka renkleri (12 Aralık 2026 kararı): zemin #DAF6F8, ana turkuaz #1FA9B2, koyu #16858C, metin ve düğme #00757F.
+   Ana turkuaz üstünde beyaz yazı yeterli karşıtlık vermediği için çinilerde koyu ton, süs ve çizgilerde ana ton kullanılır.
+   Kural: 29 ortak harf turkuaz; eklenen beş harfin her biri kendi sır renginde (Ə mercan, X mor, Q kobalt, Ñ zümrüt, Ū altın). */
+:root{
+  --turkuaz-ana:#1FA9B2; --turkuaz:#16858C; --turkuaz-2:#117A81; --turkuaz-3:#1B929A; --turkuaz-koyu:#00757F; --su:#DAF6F8; --su-acik:#EFFAFB;
+  --lacivert:#113D48; --gece:#0A2A33;
+  --mercan:#C8372D; --mor:#6B3FA0; --kobalt:#1F4FA8; --zumrut:#17804F; --altin:#E9A820;
+  --mercan-a:#FCE9E6; --mor-a:#F1EAF8; --kobalt-a:#E6EEFB; --zumrut-a:#E2F3EA; --altin-a:#FCF0D2; --turkuaz-a:#DAF6F8;
+  --mercan-k:#A32A21; --mor-k:#553084; --kobalt-k:#173F8A; --zumrut-k:#146B45; --altin-k:#7A5200; --turkuaz-k:#00757F;
+  --murekkep:#14282E; --metin:#2C444B; --soluk:#566D74; --cizgi:#D3E2E5; --kagit:#F4F9FA;
+  --baslik:'Commissioner',system-ui,-apple-system,'Segoe UI',sans-serif; --okuma:'Gentium Plus',Georgia,'Times New Roman',serif;
+  --kap:1240px; --bosluk:clamp(3.5rem,7vw,6rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:4.75rem;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--baslik);font-size:1.0625rem;line-height:1.6;color:var(--metin);background:#fff;font-variation-settings:'FLAR' 0;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{font-family:var(--baslik);color:var(--lacivert);margin:0 0 .5em;font-variation-settings:'FLAR' 100;text-wrap:balance}
+h1{font-size:clamp(2.1rem,3.8vw,3.25rem);line-height:1.06;font-weight:800;letter-spacing:-.018em}
+h2{font-size:clamp(1.65rem,2.7vw,2.3rem);line-height:1.12;font-weight:760;letter-spacing:-.012em}
+h3,h2.alt-baslik{font-size:1.3rem;line-height:1.25;font-weight:700}
+h4{font-size:1.05rem;line-height:1.3;font-weight:700}
+p{margin:0 0 1em;text-wrap:pretty}
+a{color:var(--turkuaz-koyu);text-decoration-thickness:1.5px;text-underline-offset:.18em}
+a:hover{color:var(--lacivert)}
+:focus-visible{outline:3px solid var(--lacivert);outline-offset:3px;border-radius:4px}
+.serit :focus-visible,.ust-ic :focus-visible,.alt :focus-visible,.z-gece :focus-visible{outline-color:#fff}
+.ust-ic :focus-visible{outline-offset:-3px}
+main:focus{outline:0}
+ul,ol{margin:0 0 1em;padding-left:1.25em}
+button{font:inherit;color:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%}
+.atla{position:absolute;left:-999px;top:8px;background:#fff;color:var(--lacivert);padding:.6rem 1rem;border-radius:8px;z-index:200;font-weight:700}
+.atla:focus{left:8px}
+.gizli{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kap{width:min(100% - 2.5rem,var(--kap));margin-inline:auto}
+.dar-kap{width:min(100% - 2.5rem,820px);margin-inline:auto}
+.bolum{padding-block:var(--bosluk)}
+.bolum-kisa{padding-block:calc(var(--bosluk)*.6)}
+.z-su{background:var(--su-acik)} .z-kagit{background:var(--kagit)}
+.z-gece{background:var(--gece);color:#D5E6E9}
+.z-gece h2,.z-gece h3,.z-gece h4{color:#fff}
+.z-gece a{color:#8FE3EA}
+.bas{max-width:44rem;margin-bottom:2.25rem}
+.bas p{font-size:1.2rem;line-height:1.5;margin:0}
+.bas-yan{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.25rem}
+.bas-yan .bas{margin-bottom:0}
+.oz{font-size:1.2rem;line-height:1.55;color:var(--metin)}
+.kucuk{font-size:.9rem;color:var(--soluk)}
+.okuma{font-family:var(--okuma);font-size:1.28rem;line-height:1.7;color:var(--murekkep)}
+.ipa{font-family:var(--okuma);font-size:1.15em}
+
+/* düğmeler */
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.6rem 1.5rem;border-radius:999px;border:2px solid var(--turkuaz-koyu);background:var(--turkuaz-koyu);color:#fff;font-weight:650;text-decoration:none;line-height:1.2;transition:background-color .15s,border-color .15s,color .15s}
+.dugme:hover{background:var(--lacivert);border-color:var(--lacivert);color:#fff}
+.dugme.ikincil{background:#fff;color:var(--turkuaz-koyu)}
+.dugme.ikincil:hover{background:var(--su);color:var(--lacivert);border-color:var(--lacivert)}
+.dugme.beyaz{background:#fff;border-color:#fff;color:var(--lacivert)}
+.dugme.beyaz:hover{background:var(--su);border-color:var(--su)}
+.dugme.kucuk{min-height:2.4rem;padding:.35rem 1.1rem;font-size:.95rem;color:#fff}
+.dugme.kucuk.ikincil{color:var(--turkuaz-koyu)}
+.dugmeler{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.etiket{display:inline-block;text-decoration:none;font-size:.8125rem;font-weight:650;line-height:1.3;padding:.2rem .6rem;border-radius:6px;background:var(--su);color:var(--turkuaz-k)}
+.etiketler{display:flex;flex-wrap:wrap;gap:.4rem}
+
+/* renk sınıfları: --r sır, --a açık ton, --k koyu ton */
+.r-turkuaz{--r:var(--turkuaz);--a:var(--turkuaz-a);--k:var(--turkuaz-k);--y:#fff}
+.r-mercan{--r:var(--mercan);--a:var(--mercan-a);--k:var(--mercan-k);--y:#fff}
+.r-mor{--r:var(--mor);--a:var(--mor-a);--k:var(--mor-k);--y:#fff}
+.r-kobalt{--r:var(--kobalt);--a:var(--kobalt-a);--k:var(--kobalt-k);--y:#fff}
+.r-zumrut{--r:var(--zumrut);--a:var(--zumrut-a);--k:var(--zumrut-k);--y:#fff}
+.r-altin{--r:var(--altin);--a:var(--altin-a);--k:var(--altin-k);--y:var(--gece)}
+.etiket[class*="r-"]{background:var(--a);color:var(--k)}
+/* küçük beyaz yazı taşıyan turkuaz yüzeyler bir ton koyudur (karşıtlık 4,5:1) */
+.kutu.r-turkuaz,.afis.r-turkuaz,.kkart.r-turkuaz{--r:var(--turkuaz-koyu)}
+
+/* çini: sitenin imzası */
+.cini{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--r,var(--turkuaz));color:var(--y,#fff);font-weight:800;font-variation-settings:'FLAR' 100;line-height:1;text-decoration:none;box-shadow:inset 0 -.14em 0 rgba(0,0,0,.17),inset 0 .07em 0 rgba(255,255,255,.26)}
+.cini.t2{--r:var(--turkuaz-2)} .cini.t3{--r:var(--turkuaz-3)}
+a.cini:hover{color:var(--y,#fff)}
+main .bordur{height:14px;background-image:linear-gradient(90deg,var(--turkuaz-ana) 0 14px,transparent 14px 18px,var(--mercan) 18px 32px,transparent 32px 36px,var(--turkuaz) 36px 50px,transparent 50px 54px,var(--kobalt) 54px 68px,transparent 68px 72px,var(--turkuaz-ana) 72px 86px,transparent 86px 90px,var(--altin) 90px 104px,transparent 104px 108px,var(--turkuaz) 108px 122px,transparent 122px 126px,var(--zumrut) 126px 140px,transparent 140px 144px,var(--turkuaz-ana) 144px 158px,transparent 158px 162px,var(--mor) 162px 176px,transparent 176px 180px);background-size:180px 14px;background-repeat:repeat-x}
+
+body:has(dialog[open]){overflow:hidden}
+dialog{color:inherit;border:none}
+dialog::backdrop{background:rgba(10,42,51,.65)}
+/* form */
+.alan{display:grid;gap:.3rem}
+.alan label,.alan-ad{font-size:.9rem;font-weight:650;color:var(--lacivert)}
+input[type=text],input[type=search],input[type=email],select,textarea{font:inherit;color:var(--murekkep);min-height:3rem;padding:.55rem .9rem;border:1.5px solid #71898F;border-radius:12px;background:#fff;width:100%}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23113D48' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;background-size:.75rem;padding-right:2.3rem}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--lacivert);outline-offset:1px;border-color:var(--turkuaz-koyu)}
+textarea{min-height:7rem;resize:vertical}
+.secici{display:inline-flex;padding:.25rem;border-radius:999px;background:var(--su);gap:.2rem;flex-wrap:wrap}
+.secici button{border:0;background:none;padding:.42rem 1rem;border-radius:999px;font-weight:640;color:var(--lacivert);font-size:.95rem}
+.secici button[aria-pressed="true"]{background:var(--lacivert);color:#fff}
+.z-gece .secici{background:rgba(255,255,255,.12)} .z-gece .secici button{color:#fff} .z-gece .secici button[aria-pressed="true"]{background:#fff;color:var(--gece)}
+
+/* ızgaralar ve kartlar */
+.izgara{display:grid;gap:1.5rem}
+.iki{grid-template-columns:repeat(2,minmax(0,1fr))} .uc{grid-template-columns:repeat(3,minmax(0,1fr))} .dort{grid-template-columns:repeat(4,minmax(0,1fr))}
+.yan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
+.yan.ters{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.yan-ust{align-items:start}
+.kutu{position:relative;display:grid;align-content:end;min-height:15rem;padding:1.4rem;border-radius:22px;background:var(--r);color:var(--y);text-decoration:none;overflow:hidden;transition:transform .15s}
+.kutu:hover{color:var(--y);transform:translateY(-4px)}
+.kutu :is(h2,h3){color:inherit;margin:0 0 .25rem;font-size:1.45rem}
+.kutu p{margin:0;font-size:.98rem;line-height:1.4;max-width:17rem}
+.kutu-harf{position:absolute;right:-.06em;top:-.2em;font-size:11rem;font-weight:800;font-variation-settings:'FLAR' 100;line-height:1;opacity:.2}
+.kutu img.kutu-ikon{position:absolute;right:1.1rem;top:1.1rem;width:6.4rem;height:6.4rem;opacity:.38;pointer-events:none}
+.cini.ikon-cini img{width:64%;height:64%;display:block}
+.uyg-liste{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.5rem}
+.uyg-oge{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;border-radius:16px;background:#fff;border:1px solid var(--cizgi);text-decoration:none;color:var(--metin);transition:transform .15s,border-color .15s}
+.uyg-oge:hover{transform:translateY(-3px);border-color:var(--turkuaz-ana);color:var(--metin)}
+.uyg-oge .cini{width:3.25rem;flex:0 0 auto;border-radius:10px}
+.uyg-oge-ic{display:grid;gap:.15rem;min-width:0}
+.uyg-oge-ic b{color:var(--lacivert);line-height:1.25}
+.uyg-oge-ic .kucuk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kutu img{position:absolute;right:0;top:0;width:58%;height:62%;object-fit:contain;object-position:right top}
+.gkart{display:grid;grid-template-rows:auto 1fr;gap:.9rem;text-decoration:none;color:inherit}
+.gkart-g{border-radius:18px;background:var(--a,var(--su));aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center}
+.gkart-g img{width:100%;height:100%;object-fit:contain;transition:transform .25s}
+.gkart-g.dolu img{object-fit:cover}
+.gkart:hover .gkart-g img{transform:scale(1.04)}
+.gkart h3{margin:0 0 .3rem;font-size:1.22rem}
+.gkart:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+.gkart p{margin:0 0 .5rem;font-size:.98rem;line-height:1.45}
+.pano{border-radius:22px;background:var(--a,var(--kagit));padding:clamp(1.25rem,2.5vw,2rem)}
+.pano>:last-child{margin-bottom:0}
+.pano.cizgili{background:#fff;border:1.5px solid var(--cizgi)}
+.not{border-left:4px solid var(--r,var(--altin));padding:.2rem 0 .2rem 1rem;margin:1.5rem 0;font-size:.98rem;color:var(--metin)}
+.not>:last-child{margin-bottom:0}
+.satirlar{border-top:1.5px solid var(--lacivert)}
+.satir{display:grid;grid-template-columns:var(--sol,9rem) minmax(0,1fr) auto;gap:1.25rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--cizgi);text-decoration:none;color:inherit}
+a.satir:hover :is(h2,h3){text-decoration:underline;text-decoration-thickness:2px}
+.satir :is(h2,h3){margin:0 0 .15rem;font-size:1.15rem}
+.satir p{margin:0;font-size:.97rem;line-height:1.45}
+.satir .sol{font-weight:700;color:var(--lacivert)}
+.tablo{font-size:.98rem}
+.tablo th{text-align:left;font-weight:700;color:var(--lacivert);border-bottom:1.5px solid var(--lacivert);padding:.6rem .75rem .6rem 0;vertical-align:bottom}
+.tablo td{border-bottom:1px solid var(--cizgi);padding:.65rem .75rem .65rem 0;vertical-align:top}
+.tablo-kap{overflow-x:auto;max-width:100%}
+.matris-harf{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none}
+.satir>.cini.r-turkuaz{--r:var(--turkuaz-koyu)}
+.alan{min-width:0}
+.kod{font-weight:700;color:var(--k,var(--turkuaz-koyu));white-space:nowrap}
+.adimlar{list-style:none;padding:0;margin:0;counter-reset:adim;display:grid;gap:1rem}
+.adimlar li{counter-increment:adim;display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start}
+.adimlar li::before{content:counter(adim);display:grid;place-items:center;width:3rem;height:3rem;border-radius:10px;background:var(--turkuaz);color:#fff;font-weight:800;font-size:1.3rem;font-variation-settings:'FLAR' 100;box-shadow:inset 0 -4px 0 rgba(0,0,0,.17)}
+.adimlar h3{margin:0 0 .2rem;font-size:1.15rem}
+.adimlar p{margin:0}
+
+/* sayfa başı */
+.sayfa-bas{background:var(--su-acik);padding-block:1.5rem clamp(2.25rem,4vw,3.5rem)}
+.sayfa-bas-ic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end}
+.sayfa-bas h1{margin-bottom:.45rem}
+.sayfa-bas .oz{max-width:44rem;margin:0}
+.iz{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0 0 1.5rem;font-size:.9rem}
+.iz li+li::before{content:"/";margin-right:.4rem;color:#8FA9AF}
+.iz a{color:var(--soluk)}
+.sayfa-bas .cini{width:clamp(5.5rem,10vw,8.5rem);font-size:clamp(3rem,5.5vw,4.75rem);border-radius:16px}
+.sayfa-bas-gorsel{width:clamp(9rem,20vw,17rem);max-height:13rem;object-fit:contain;margin-bottom:-1rem}
+
+.var{color:var(--zumrut-k);font-weight:700} .yok{color:var(--soluk)}
+
+/* oyunlar */
+.oyun{border-radius:22px;background:var(--kagit);padding:clamp(1.25rem,3vw,2.25rem)}
+.oyun-ust{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.secenekler{display:grid;gap:.6rem}
+.secenek{display:block;width:100%;text-align:left;border:1.5px solid #71898F;background:#fff;border-radius:14px;padding:.85rem 1.1rem;font-weight:560;color:var(--murekkep);line-height:1.4}
+.secenek:hover{border-color:var(--turkuaz-koyu)}
+.secenek.dogru{border-color:var(--zumrut);background:var(--zumrut-a)}
+.secenek.yanlis{border-color:var(--mercan);background:var(--mercan-a)}
+.secenek[aria-pressed="true"]{border-color:var(--lacivert);background:var(--su)}
+.geri{border-radius:14px;padding:.9rem 1.1rem;background:#fff;border-left:4px solid var(--turkuaz-ana);margin-top:1rem}
+.geri:empty{display:none}
+.tas-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.6rem,1fr));gap:.6rem}
+.tas{aspect-ratio:1;border:0;font-size:2.2rem;cursor:pointer}
+.tas.soluk{opacity:.3} .tas.bulundu{--r:var(--zumrut)}
+.masalar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.masa{border-radius:16px;background:#fff;padding:1rem;display:grid;gap:.5rem;justify-items:center;text-align:center}
+.kalemler{min-height:2rem;font-size:1.4rem;letter-spacing:.1em;color:var(--mercan)}
+.kkart{border-radius:22px;background:var(--r);color:var(--y);padding:1.6rem;display:grid;gap:.8rem;max-width:24rem;min-height:15rem;align-content:start}
+.kkart .cift{font-size:4.5rem;font-weight:800;line-height:1;font-variation-settings:'FLAR' 100}
+.kkart p{overflow-wrap:anywhere;margin:0;font-size:1.15rem;line-height:1.4}
+.defter-oge{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;padding:1rem 0;border-bottom:1px solid var(--cizgi)}
+.sozluk-m{padding:.7rem 0;border-bottom:1px solid var(--cizgi)}
+.sozluk-m b{color:var(--lacivert);font-size:1.08rem}
+
+/* uyarlanır düzen */
+@media(max-width:1200px){
+  .menu,.mega.acik{display:none}.hamburger{display:grid}
+  .alt-ic{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .alt-kimlik{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;column-gap:1.5rem}
+  .alt-marka{grid-row:span 2}
+  .alt-kimlik p{margin:0}
+}
+@media(max-width:860px){
+  .serit-roller nav{display:none}
+  .araclar{gap:.6rem}
+  .alt-ic{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kurum-adi{display:block;line-height:1.35}
+  .kurum-adi span{display:block;padding:0;border:0;font-size:.8rem}
+  .serit .kap{gap:.6rem;padding-block:.5rem}
+}
+@media (max-width:980px){
+  .kahraman-ic,.kopru,.yan,.yan.ters,.harita-duzen,.okur,.ikili,.harf-dev{grid-template-columns:minmax(0,1fr)}
+  .dort{grid-template-columns:repeat(2,minmax(0,1fr))} .uc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .okur-yan{position:static} .ikili>img{width:13rem}
+  .sayfa-bas-ic{grid-template-columns:minmax(0,1fr)} .sayfa-bas-gorsel{display:none}
+}
+@media (max-width:640px){
+  body{font-size:1rem}
+  .kimlik-satiri{grid-template-columns:1fr 1fr}
+  .kimlik-satiri .meb-alan{justify-self:center}
+  .platform-adi{grid-column:1/-1;grid-row:2;margin:0 12px 18px}
+  .kimlik-satiri .proje-bagi{grid-column:2;grid-row:1}
+  .ust-ic{gap:.25rem;width:calc(100% - 1rem)}
+  .araclar{gap:.35rem}
+  .defter-dugme{font-size:.9rem;padding:.5rem .8rem}
+  .alt-kimlik{grid-template-columns:minmax(0,1fr)}
+  .alt-marka{grid-row:auto}
+  .alt-ic{gap:1.5rem 1rem;overflow-wrap:anywhere}
+  .iki,.uc,.dort,.afisler,.masalar{grid-template-columns:minmax(0,1fr)}
+  .masalar{grid-template-columns:repeat(2,1fr)}
+  .satir{grid-template-columns:minmax(0,1fr)} .satir .sol{font-size:.9rem}
+  .kopru-sonuc{grid-template-columns:minmax(0,1fr)} .kopru-ok{transform:rotate(90deg)}
+  .par-ic.cift{grid-template-columns:minmax(0,1fr)} .kitap{grid-template-columns:6.5rem 1fr}
+  .alt-ic{grid-template-columns:repeat(2,1fr)}
+  .sayfa-bas .cini{display:none}
+}
+@media(max-width:480px){
+  .kitap{grid-template-columns:minmax(0,1fr)}
+
+  .serit .kap{width:calc(100% - 1.5rem)}
+  .serit .kurum-adi,.serit .kurum-adi span{font-size:.76rem}
+  .prototip{max-width:5.4rem;text-align:center;line-height:1.25;padding:.28rem .55rem}
+  .araclar .defter-yazi{display:none}
+  .logo-cifti{padding-right:12px;gap:4px}
+  .harf-dev,.satir,.kitap{overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  @page{margin:14mm}
+  body{font-size:11pt}
+  .site-baslik{break-inside:avoid;break-after:avoid;border-bottom:1pt solid #00757F;margin-bottom:12pt}
+  .kimlik-satiri{grid-template-columns:156px 1fr 156px}
+  .platform-adi{grid-column:2;grid-row:1;margin:0}
+  .platform-adi strong{font-size:18pt}
+  .platform-adi span{font-size:10pt}
+  .serit,.serit a,.prototip{background:white;color:#14282e}
+  .serit nav,.ust,.alt,.suzgec,.dugmeler,.gezin,dialog[open],.iz,.defter-oge button{display:none!important}
+  .sayfa-bas{padding:0;background:white}
+  .sayfa-bas h1{font-size:20pt}
+  .sayfa-bas .cini,.sayfa-bas-gorsel{display:none}
+  .sayfa-bas-ic{display:block}
+  .bolum-kisa{padding-block:10pt}
+  body:has(#kkOyun) main>section:not(:has(#kkOyun)),body:has(#kkOyun) .sayfa-bas .oz,
+  main section:has(#kkOyun) :is(.bas-yan,.izgara:not(#kkOyun)),#kkOyun>div:first-child,#kkDurum,
+  main:has(#defterListe) .yan>div:last-child{display:none!important}
+  #kkOyun,main:has(#defterListe) .yan{display:block;padding:0}
+  .kkart{break-inside:avoid;color:#14282e;background:white;border:2pt solid #00757F;max-width:none}
+  .kkart .cift{color:#00757F}
+  .defter-oge{break-inside:avoid;overflow-wrap:anywhere}
+}
+
+.harita .devlet{fill:#B5DCE1;stroke:#fff;stroke-width:.8}
+.gezin>a{max-width:48%}
+
+/* Ortak oyun alanı */
+.oyun-sahnesi {
+  --scene:url("../../img/oyunlar/bozkir.webp");
+  --golge:0 6px 20px #0b525914;
+  --hat:1px solid var(--cizgi);
+  color:var(--lacivert);
+}
+
+.oyun-sahnesi .sayfa-bas {
+  background:linear-gradient(90deg,var(--su) 23%,#daf6f8eb 41%,#daf6f814 78%),
+    var(--scene) right 62% / 75% auto no-repeat var(--su);
+  padding-block:1.15rem 1.5rem;
+}
+.oyun-sahnesi .iz { margin-bottom:.5rem }
+.oyun-sahnesi .iz a { color:var(--lacivert) }
+.oyun-sahnesi .sayfa-bas-ic { align-items:center; gap:.75rem }
+.oyun-sahnesi h1 { margin:0; font-size:clamp(1.7rem,3.2vw,2.65rem) }
+.oyun-sahnesi h2 { margin:.15rem 0; font-size:clamp(1.35rem,2.3vw,1.85rem) }
+.oyun-icerik { padding-block:clamp(1.3rem,3vw,2.6rem); line-height:1.4 }
+.oyun-icerik p { margin:0 }
+.oyun-sahnesi button { -webkit-tap-highlight-color:transparent; line-height:1.2 }
+.oyun-sahnesi :is(.oyun-yardim,.quiet-button,.joker-wallet,.submit,.button) {
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.65rem 1.1rem; min-height:44px; border-radius:30px; border:1px solid #86bbc0;
+  background:white; color:var(--turkuaz-koyu); font-size:1rem; font-weight:680; cursor:pointer;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.oyun-sahnesi .oyun-yardim { border-color:white; color:var(--lacivert); box-shadow:var(--golge) }
+.oyun-yardim span,.help-symbol { display:grid; place-items:center; border:2px solid; border-radius:50%; width:1.35em; height:1.35em; line-height:1 }
+.oyun-sahnesi :is(.submit,.primary-button) { background:var(--turkuaz-koyu); border-color:var(--turkuaz-koyu); color:white }
+.oyun-sahnesi :is(.button-hint,.joker-wallet) { background:#fff6db; color:#734900; border-color:#e9c474 }
+.joker-wallet > span { color:#bd7300; font-size:1.25rem }
+.oyun-sahnesi :is(.oyun-yardim,.quiet-button,.joker-wallet,.button,.submit):not(:disabled):hover {
+  color:white; background:var(--lacivert); border-color:var(--lacivert)
+}
+.oyun-sahnesi :is(button:disabled,[aria-disabled=true]) { opacity:.5; cursor:default }
+.oyun-sahnesi dialog {
+  width:min(94vw,38rem); max-height:85dvh; padding:clamp(1.2rem,4vw,2.25rem); border-radius:22px;
+  box-shadow:0 24px 60px #082f3a42; color:var(--metin)
+}
+.oyun-sahnesi dialog h2 { margin:0 0 1rem }
+.oyun-sahnesi dialog p,.oyun-sahnesi dialog li { margin-bottom:.8em }
+.oyun-sahnesi dialog form { text-align:right }
+.oyun-sahnesi .level-tag,.oyun-sahnesi .eyebrow { font-size:.95rem; font-weight:680; color:var(--turkuaz-koyu) }
+.puzzle-header,.puzzle-heading,.wheel-tools,.wheel-actions,.oyun-icerik .actions,.cengel-bilgi,.cengel-ipucu .eylem,#perde .eylem {
+  display:flex; gap:.75rem; align-items:center; justify-content:space-between; flex-wrap:wrap
+}
+.puzzle-header h2,.puzzle-heading h2 { margin-bottom:0 }
+.oyun-sahnesi .puzzle,.oyun-sahnesi .chapters,.cengel-panel {
+  min-width:0; background:white; border:var(--hat); border-radius:22px; padding:clamp(1.1rem,2.1vw,2rem); box-shadow:var(--golge)
+}
+
+/* Bozkırda Harf Çarkı */
+.play-area { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(1.25rem,3vw,3rem); align-items:center }
+.play-area .puzzle {
+  background:radial-gradient(ellipse at 50% 0,white 12%,transparent 87%),var(--su)
+}
+.play-area .board-wrap { container-type:inline-size; display:grid; place-items:center; padding-block:1.25rem .6rem }
+.play-area .board {
+  --tile:min(3.45rem, (100cqi - (var(--cols) - 1) * 5px) / var(--cols));
+  display:grid; grid-template-columns:repeat(var(--cols),var(--tile)); grid-auto-rows:var(--tile); gap:5px;
+}
+.play-area .word-count { margin:.35rem 0 0; color:var(--soluk); font-size:1rem }
+.play-area .cell:not(.gap) {
+  display:grid; place-items:center; border-radius:18%; background:white; border:1px solid #b3d6da;
+  color:var(--turkuaz-koyu); box-shadow:0 3px #94c7cc; font-weight:760; font-size:clamp(1rem,5cqi,1.7rem)
+}
+.play-area .cell.solved { background:var(--turkuaz-koyu); box-shadow:0 3px #075058; border-color:transparent; color:white }
+.play-area .cell.revealed:not(.solved) { background:#fff2c6; color:#764100 }
+.play-area .cell.just-found { animation:word-flash .65s ease }
+@keyframes word-flash { 45% { background-color:#138554; transform:translateY(-4px) } }
+#clues { position:relative; z-index:3 }
+#open-clues::before { content:"+"; font-size:1.2em }
+#clues[open] #open-clues::before { content:"−" }
+#open-clues::-webkit-details-marker { display:none }
+.clues-panel {
+  position:absolute; top:calc(100% + 8px); right:0; width:min(22rem,100vw - 6rem); max-height:min(47dvh,26rem);
+  overflow:auto; overscroll-behavior:contain; padding:1rem; background:white; border:var(--hat); border-radius:14px;
+  box-shadow:0 8px 26px #16384430
+}
+#clues-list { margin:0; padding:0; list-style:none; font-size:1rem }
+#clues-list li { border-top:var(--hat); margin-top:.65rem; padding-top:.65rem }
+#clues-list strong { font-size:.9rem; color:var(--turkuaz-koyu) }
+.play-area .controls { text-align:center; min-width:0 }
+#word { font-size:clamp(1.45rem,2.2vw,2rem); font-weight:800; letter-spacing:.07em; color:var(--turkuaz-koyu) }
+.oyun-icerik #feedback { font-size:1rem; color:var(--metin); min-height:1.4em }
+.wheel {
+  position:relative; margin:1rem auto 1.25rem; width:min(96%,21rem,44vh); aspect-ratio:1;
+  touch-action:none; user-select:none; -webkit-user-select:none; border-radius:50%; background:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9IiMyMDlmYTUiIHZpZXdCb3g9IjAgLTEyIDUwIDI0Ij4KICA8ZGVmcz4KICAgIDxnIGlkPSJvdGEtZG9rdW1hIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICA8cGF0aCBkPSJNLTMtMTZIM3Y0aDV2NGg0djVoNVYzaC01djVIOHY0SDN2NGgtNnYtNGgtNVY4aC00VjNoLTV2LTZoNXYtNWg0di00aDVaIE0wLTEwIDEwIDAgMCAxMC0xMCAwWiIvPgogICAgICA8cGF0aCBkPSJNMC01IDUgMCAwIDUtNSAwWiIvPgogICAgPC9nPgogICAgPGcgaWQ9Im90YS11YyI+CiAgICAgIDxwYXRoIGQ9Ik0wIDAgNC00IDggMCA0IDRaIE00MCAwIDQ1LTUgNTAgMCA0NSA1WiIvPgogICAgICA8dXNlIGhyZWY9IiNvdGEtZG9rdW1hIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNCAwKSBzY2FsZSguNjgyNSkiLz4KICAgIDwvZz4KICA8L2RlZnM+CiAgPHN0eWxlPiNzYWc6dGFyZ2V0IHsgdHJhbnNmb3JtOnNjYWxlWCgtMSkgdHJhbnNsYXRlWCgtNTBweCkgfTwvc3R5bGU+CiAgPHVzZSBpZD0ic2FnIiBocmVmPSIjb3RhLXVjIi8+Cjwvc3ZnPgo=") center / 31% auto no-repeat,
+    radial-gradient(closest-side,#fff 23%,#d3f4f5 98%);
+  border:2px solid #9ad8de; box-shadow:inset 0 0 0 6px white,0 5px 0 #b6dee1,0 10px 25px #0b525918;
+}
+#trace { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.wheel .letter {
+  position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center; padding:0; border-radius:50%;
+  width:22%; aspect-ratio:1; font-size:clamp(1.32rem,3vw,2rem); font-weight:770; border:2px solid white;
+  color:white; background:var(--turkuaz-koyu); box-shadow:0 3px #074a51,0 5px 8px #073e4828
+}
+.wheel.dense-wheel .letter { width:19.8% }
+.wheel .letter.special { background:#ffdc79; color:#653c00; box-shadow:0 3px #be8524 }
+.wheel .letter[aria-pressed=true] { background:var(--lacivert); border-color:#ffcf4b; box-shadow:0 0 0 3px #ffcf4b }
+.wheel-actions { justify-content:center }
+.wheel-actions button { min-width:4.7rem }
+.play-area .discovery { margin:1.25rem auto 0; border-radius:15px; padding:.7rem; background:var(--su-acik) }
+.play-area .game-complete { margin-top:.5rem }
+.play-area .game-complete button { margin-top:.75rem }
+.bonus,.sources { font-size:1rem; margin-top:1.2rem; color:var(--metin) }
+.oyun-sahnesi details > summary { color:var(--turkuaz-koyu); font-weight:680; cursor:pointer }
+.oyun-sahnesi details p { margin-top:.5rem }
+.bonus { text-align:center }
+
+@media (prefers-reduced-motion:reduce) {
+  .oyun-sahnesi * { transition:none!important; animation:none!important }
+}
+@media (max-width:1050px) {
+  .puzzle-header { gap:.6rem }
+  .wheel-tools { gap:.4rem }
+  .oyun-sahnesi .wheel-tools :is(summary,button) { padding:.45rem .7rem }
+  .group-layout { grid-template-columns:minmax(0,1fr) 14rem; gap:1rem }
+  .group-layout .chapters { padding:1rem }
+}
+@media (max-width:900px) {
+  .group-layout,.cengel-duzen { grid-template-columns:minmax(0,1fr) }
+  .cengel-duzen { gap:.8rem }
+  .cengel-panel { padding:.6rem; top:var(--ota-yukseklik); z-index:5 }
+  .seg { width:auto; flex:1 }
+  .cengel-bilgi { padding:0; border:none; gap:.5rem }
+  .ipucu-karti { min-height:4.2rem; margin:.5rem 0; padding:.5rem; font-size:1rem }
+  .cengel-ipucu { display:grid; grid-template-columns:1fr auto }
+  .ipucu-karti { grid-column:1/-1 }
+  #sorular,#yildizlar { display:none }
+  .hak { align-self:center; margin:0 }
+  .cengel-ipucu .eylem { gap:.4rem }
+  .cengel-ipucu .eylem button { flex:auto; font-size:.95rem }
+}
+@media (max-width:760px) {
+  .oyun-sahnesi .kap { width:calc(100% - 1.5rem) }
+  .oyun-sahnesi .sayfa-bas {
+    background-size:auto,cover; background-position:center,right 60%; padding-block:.75rem 1rem
+  }
+  .oyun-sahnesi .sayfa-bas-ic { grid-template-columns:minmax(0,1fr) auto }
+  .oyun-sahnesi h1 { font-size:clamp(1.27rem,5.8vw,1.8rem) }
+  .oyun-yardim { position:relative }
+  .oyun-sahnesi .oyun-yardim { padding:0; width:44px; height:44px; font-size:0 }
+  .oyun-yardim span { font-size:1.1rem }
+  .oyun-icerik { padding-block:.9rem 1.8rem }
+  .play-area { grid-template-columns:minmax(0,1fr); gap:.8rem }
+  .oyun-sahnesi .puzzle { padding:.85rem }
+  .play-area .puzzle { position:relative }
+  .play-area .word-count { font-size:.92rem; margin-top:.15rem }
+  .play-area .board-wrap { padding:.65rem 0 .15rem }
+  .play-area .board { --tile:min(2.4rem,4.3svh,(100cqi - (var(--cols) - 1) * 5px) / var(--cols)) }
+  .play-area h2 { font-size:1.15rem }
+  .play-area .wheel-tools { margin-left:auto }
+  .play-area .level-tag { font-size:.86rem }
+  .play-area #clues { position:static }
+  .clues-panel { top:5rem; right:.6rem; width:calc(100% - 1.2rem) }
+  .wheel { width:min(72vw,32svh,17rem); min-width:13rem; margin:.6rem auto 1rem }
+  #word { font-size:1.3rem }
+  .wheel-actions { gap:.5rem }
+  .wheel-actions button { padding-inline:.8rem }
+  .quick-help { font-size:.95rem }
+  .group-layout .board { gap:.45rem; margin:1rem 0 .5rem }
+  .group-layout .word-card { min-height:4.5rem; padding:.62rem .22rem; font-size:clamp(.95rem,3.9vw,1.12rem); border-radius:12px; hyphens:auto }
+  .group-layout .word-card.card-long { font-size:.915rem; line-height:1.35 }
+  .group-layout .actions { display:grid; grid-template-columns:1fr 1fr; gap:.6rem }
+  .group-layout .actions button { padding-inline:.5rem }
+  .group-layout .check-button { grid-column:1/-1; margin:0 }
+  .group-layout .puzzle-heading { gap:.5rem }
+  .group-layout h2 { font-size:1.22rem }
+  .tepsi { border-radius:15px }
+}
+@media (max-width:520px) {
+  .seg button { padding:.2rem }
+  .seg .uz { display:none }
+  .seg::before { content:"Seviye"; font-size:.9rem; align-self:center; margin-right:.1rem }
+  .hak,.cengel-bilgi { font-size:.9rem }
+  .cengel-ipucu .eylem button { font-size:.9rem; padding-inline:.5rem }
+  .play-area .wheel-tools :is(summary,button) { font-size:.88rem; padding:.4rem .6rem; gap:.3rem }
+  .play-area .wheel-tools { gap:.4rem }
+  .play-area .puzzle-header { gap:.35rem }
+  .play-area .board { --tile:min(2.4rem,3.8svh,(100cqi - (var(--cols) - 1) * 5px) / var(--cols)) }
+  .play-area .wheel { width:min(72vw,27svh,16rem); margin:.5rem auto .75rem }
+  .play-area { gap:.45rem }
+  .play-area #feedback { font-size:.925rem }
+  .play-area .wheel-tools .joker-wallet { padding:.35rem .6rem }
+}
+@media (max-height:540px) {
+  .cengel-panel { position:static }
+}
+
+/* Farklı beş harf: sitenin her yerindeki sır renkleri (Ə mercan, X mor, Q kobalt, Ñ zümrüt, Ū altın) */
+.oyun-sahnesi [data-h="Ə"],.oyun-sahnesi [data-h="Ä"] { --h:var(--mercan); --hy:#fff; --hg:var(--mercan-k) }
+.oyun-sahnesi [data-h="X"] { --h:var(--mor); --hy:#fff; --hg:var(--mor-k) }
+.oyun-sahnesi [data-h="Q"] { --h:var(--kobalt); --hy:#fff; --hg:var(--kobalt-k) }
+.oyun-sahnesi [data-h="Ñ"] { --h:var(--zumrut); --hy:#fff; --hg:var(--zumrut-k) }
+.oyun-sahnesi [data-h="Ū"] { --h:var(--altin); --hy:var(--gece,#10242b); --hg:var(--altin-k) }
+.wheel .letter.special[data-h] { background:var(--h); color:var(--hy); box-shadow:0 3px var(--hg),0 5px 8px #073e4828 }
+.wheel .letter.special[data-h][aria-pressed=true] { box-shadow:0 0 0 3px #ffcf4b; border-color:#ffcf4b }
+.play-area .cell.special[data-h].revealed { background:var(--h); color:var(--hy); box-shadow:0 3px var(--hg); border-color:transparent }
+.level-lang { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .6rem; margin:.35rem 0 0!important; font-size:1rem; font-weight:650; color:var(--metin) }
+.harf-seridi { display:inline-flex; gap:.25rem }
+.harf-cip {
+  display:inline-grid; place-items:center; min-width:1.75rem; height:1.75rem; padding:0 .2rem; border-radius:7px;
+  font-weight:780; font-size:1rem; line-height:1; color:var(--soluk); background:white; border:1.5px dashed #b7cdd0
+}
+.harf-cip.var { background:var(--h); color:var(--hy); border:1.5px solid var(--h) }
+.harf-cip.var:not(.odak) { opacity:.55 }
+.harf-cip.odak { box-shadow:0 0 0 2px white,0 0 0 4px var(--h) }
+dialog .harf-cip { font-size:.95rem; margin:0 .05rem }
+.play-area .discovery .kesif-tr { font-weight:680; color:var(--turkuaz-koyu); margin:.2rem 0!important }
+.play-area .discovery strong { font-size:1.35rem; letter-spacing:.04em }
+/* İç sayfa başlığı ve bölüm yolu */
+.sayfa-bas {
+  background:linear-gradient(104deg,#f4fcfc, #e4f8f9 80%, #dbf4f6);
+  padding-block:clamp(1.15rem,2vw,1.8rem) clamp(1.6rem,3vw,2.65rem);
+}
+.sayfa-bas-ic { align-items:center; gap:clamp(1rem,3vw,3.4rem) }
+.sayfa-bas-ic > :first-child { min-width:0 }
+.sayfa-bas-ic h1 { font-size:clamp(2rem,3.45vw,3.1rem); line-height:1.13; margin:0 }
+.sayfa-bas-ic .oz { max-width:48rem; margin-top:.75rem; font-size:clamp(1.03rem,1.48vw,1.22rem) }
+.sayfa-bas-ic .secici { margin-top:1.1rem; border:1px solid #badfe1; background:white }
+.sayfa-bas-ic .secici button[aria-pressed=true] { background:var(--turkuaz-koyu) }
+.sayfa-bas .oba-simge { width:clamp(7rem,12vw,10.2rem); max-height:none; margin:0; margin-right:clamp(0rem,5vw,5rem) }
+.sayfa-bas .etkinlik-kapak { width:clamp(6rem,10vw,8.5rem); margin:0 3rem 0 0; box-shadow:0 6px 14px #143c4f2b; border-radius:3px 8px 8px 3px }
+.sayfa-bas .tarih-simge { width:clamp(8rem,12vw,11rem); aspect-ratio:1; border-radius:50%; margin:0 3rem 0 0; object-fit:cover; border:6px solid white; outline:2px solid var(--turkuaz-ana) }
+.sayfa-yolu .iz {
+  display:flex; align-items:baseline; margin:0 0 1.25rem; gap:.28rem .58rem; font-size:.94rem;
+  line-height:1.5; font-weight:520; color:var(--lacivert); overflow-wrap:anywhere;
+}
+.sayfa-yolu .iz li { display:flex; align-items:baseline }
+.sayfa-yolu .iz li+li::before { margin-right:.58rem; color:#6e999d; font-weight:430 }
+.sayfa-yolu .iz a { color:var(--turkuaz-koyu); text-decoration-thickness:1px; text-underline-offset:.23em }
+.sayfa-yolu .iz a:hover { color:var(--lacivert); text-decoration-thickness:2px }
+.sayfa-yolu .iz [aria-current] { font-weight:680 }
+.okur-iz { padding-inline:clamp(.7rem,2.7vw,3rem); background:var(--su-acik) }
+.okur-iz .iz { height:2.5rem; align-items:center; flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; font-size:.88rem; margin:0 }
+.okur-iz .iz li { flex:none }
+.okur-iz + h1 + .kitap-okuyucu { height:calc(100vh - var(--ota-tam) - 2.5rem); height:calc(100dvh - var(--ota-tam) - 2.5rem) }
+.bolum-simge, .ulke-resim {
+  display:grid; place-items:center; position:relative; isolation:isolate; overflow:hidden;
+  border-radius:1.1rem; background:var(--su); aspect-ratio:1.85;
+}
+.bolum-simge,.sayfa-bas .ulke-resim { width:clamp(14rem,24vw,19rem) }
+.bolum-simge::before,.ulke-resim::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(125deg,#a1efed14,#007b8836),
+    linear-gradient(#33b8c1bb,#33b8c1bb),var(--manzara) center 55%/cover no-repeat;
+  background-blend-mode:normal,color,normal;
+}
+.bolum-simge::before { opacity:.66 }
+.bolum-simge::after,.ulke-resim::after {
+  content:""; pointer-events:none; width:18%; aspect-ratio:1; position:absolute;
+  bottom:7%; right:4%; background:var(--nakis) center/contain no-repeat;
+  filter:brightness(0) invert(1); opacity:.77
+}
+.bolum-simge .ota-simge,.rehber-menu .ota-simge,.rehber-grup .ota-simge,.rol-simge .ota-simge {
+  fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+  color:var(--turkuaz-koyu); flex:none; width:1.4em; height:1.4em;
+}
+.bolum-simge .ota-simge { width:29%; height:auto; background:#ffffffed; padding:6%; border-radius:50%; box-shadow:0 4px 18px #00576221 }
+
+
+@media (max-width:760px) {
+  .ulke-kartlar,.kimlik-simgeler { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .sayfa-bas-ic .bolum-simge,.sayfa-bas-ic .ulke-resim { width:100%; max-width:19rem; justify-self:center }
+  .sayfa-bas-ic:has(> .bolum-simge,.oba-simge,.tarih-simge,.etkinlik-kapak) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start }
+  .sayfa-bas-ic .bolum-simge { border-radius:50%; aspect-ratio:1; width:clamp(3.6rem,13vw,5rem) }
+  .sayfa-bas-ic .bolum-simge::after { display:none }
+  .sayfa-bas-ic .bolum-simge svg { width:72%; padding:14% }
+  .sayfa-bas-ic :is(.oba-simge,.etkinlik-kapak,.tarih-simge) { display:block; margin:0; width:clamp(3.6rem,14vw,6rem) }
+  .sayfa-bas-ic h1 { font-size:clamp(1.6rem,6.5vw,2rem); overflow-wrap:anywhere }
+  .sayfa-yolu .iz { font-size:.86rem; gap:.3rem; margin-bottom:1.05rem }
+  .sayfa-yolu .iz li+li::before { margin-right:.3rem }
+  .okur-iz .iz { font-size:.77rem; margin:0 }
+  .ulke-kart .ulke-adi { font-size:1.17rem }
+  .ulke-kart { font-size:.94rem }
+  .rehber-grup .sayfa-baglari { grid-template-columns:minmax(0,1fr) }
+  .rehber-grup a { padding-block:.55rem }
+}
+@media (max-width:540px) {
+  .ulke-kartlar { grid-template-columns:minmax(0,1fr) }
+  .ulke-kart .ulke-resim { aspect-ratio:1.9 }
+  .sayfa-bas-ic:has(.ulke-resim) { grid-template-columns:minmax(0,1fr) }
+  .sayfa-bas-ic .ulke-resim { max-width:none; aspect-ratio:2.4 }
+  .sayfa-bas-ic:has(> .bolum-simge,.oba-simge,.tarih-simge,.etkinlik-kapak) > :first-child { display:contents }
+  .sayfa-bas-ic > :first-child :is(.oz,.secici) { grid-column:1/-1; margin-top:0; justify-self:start }
+  .sayfa-bas-ic > :is(.bolum-simge,.oba-simge,.tarih-simge,.etkinlik-kapak) { grid-column:2; grid-row:1 }
+  .sayfa-bas-ic h1 { align-self:center }
+  .rehber-menu { display:grid; grid-template-columns:1fr 1fr }
+}
+@media print {
+  .sayfa-bas-ic > :is(.bolum-simge,.ulke-resim,.sayfa-bas-gorsel),.rehber-menu,.rehber-bas,.okur-iz { display:none }
+  .site-rehberi { display:block }
+}
+
+.wheel-guide[hidden], .oyun-icerik[hidden] { display: none; }
+.wheel-guide { padding-block: 1rem; }
+.guide-bar {
+  position: relative; display: flex; justify-content: space-between; align-items: center;
+  gap: .75rem; padding: .6rem .8rem; border-radius: .65rem;
+  background: #fffcf5; color: #173b3b; overflow: hidden;
+}
+.guide-bar h2 { font-size: 1rem; margin: 0; }
+.guide-track { position: absolute; inset: auto 0 0; height: 3px; }
+.guide-track span { display: block; height: 100%; background: #00757f; transform: scaleX(0); transform-origin: left; }
+.guide-play { align-items: center; padding-block: .8rem; }
+.guide-board { --cols: 4; --rows: 1; justify-content: center; }
+.guide-wheel { pointer-events: none; }
+.guide-wire, .guide-pointer { position: absolute; pointer-events: none; }
+.guide-wire { height: 4px; border-radius: 4px; background: #00757f; transform-origin: left center; }
+.guide-pointer {
+  z-index: 2; width: 22px; height: 22px; border: 2px solid white;
+  border-radius: 50%; background: #073e48a6; transform: translate(-50%, -50%);
+}
+#guide-word { min-height: 1.5em; margin: 0; font-weight: 750; letter-spacing: .08em; }
+#guide-caption {
+  margin: .25rem 0 .75rem; min-height: 3.25rem; display: grid; place-items: center;
+  padding: .5rem .75rem; border-radius: .55rem; color: white; background: #173b3b;
+  text-align: center; font-weight: 650;
+}
+@media (max-width: 480px) {
+  .oyun-sahnesi #guide-watch { width: auto; max-width: 7.5rem; padding-inline: .55rem; font-size: .8rem; line-height: 1.1; }
+}
+</style>
+</head>
+<body>
+<main id="icerik" tabindex="-1">
+<div class="oyun-sahnesi bozkirda-harf-carki"><header class="sayfa-bas"><div class="kap"><div class="sayfa-bas-ic"><div><h1>Bozkırda Harf Çarkı</h1></div><button type="button" class="oyun-yardim" id="guide-watch" aria-controls="wheel-guide" aria-expanded="false"><span aria-hidden="true">▶</span> Nasıl oynanır?</button></div></div></header>
+<section class="kap wheel-guide" id="wheel-guide" aria-labelledby="guide-title" hidden>
+  <header class="guide-bar">
+    <h2 id="guide-title">Örnek oyun</h2>
+    <button type="button" class="quiet-button" id="guide-close">Kapat ×</button>
+    <div class="guide-track" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="play-area guide-play">
+    <div class="puzzle">
+      <p class="level-tag">Azerbaycan Türkçesi</p>
+      <div class="board-wrap"><div class="board guide-board" aria-label="Örnek bulmaca"></div></div>
+    </div>
+    <div class="controls">
+      <p id="guide-word" aria-hidden="true">—</p>
+      <div class="wheel guide-wheel" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p id="guide-caption" role="status"></p>
+  <button type="button" class="quiet-button" id="guide-rules">Oyun kuralları</button>
+</section>
+<div class="kap oyun-icerik"><div class="play-area">
+      <section class="puzzle" aria-labelledby="level-name">
+        <header class="puzzle-header">
+          <div>
+            <p class="level-tag">Bölüm <span id="level-number"></span> · <span id="level-difficulty"></span></p>
+            <h2 id="level-name"></h2>
+            <p class="level-lang"><span id="level-lang"></span> <span class="harf-seridi" id="level-letters" role="img"></span></p>
+          </div>
+          <div class="wheel-tools">
+            <button id="reveal" type="button" class="joker-wallet"><span aria-hidden="true">★</span> Harf aç <strong id="joker-count"></strong></button>
+            <details id="clues">
+            <summary class="quiet-button" id="open-clues">İpuçları</summary>
+            <section class="clues-panel" aria-labelledby="clues-level" tabindex="0">
+              <p class="level-tag" id="clues-level"></p>
+              <ul id="clues-list"></ul>
+            </section>
+          </details></div>
+        </header>
+        <p class="word-count" id="progress" role="status"></p>
+        <div class="board-wrap">
+          <div id="board" class="board" role="group" aria-label="Çapraz bulmaca"></div>
+        </div>
+      </section>
+
+      <section class="controls" aria-labelledby="wheel-heading">
+        <h2 id="wheel-heading" class="gizli">Harf çarkı</h2>
+        <div class="wheel-top">
+          <p aria-live="polite" id="word" aria-label="Seçilen harfler">—</p>
+          <p id="feedback" role="status">Harfleri birleştir, sözcüğü bul.</p>
+          <div id="game-complete" class="game-complete" hidden>
+            <p role="status">Bütün bölümleri tamamladın!</p>
+            <button id="replay" class="submit" type="button">Tekrar Oyna</button>
+          </div>
+        </div>
+        <div class="wheel" id="wheel">
+          <canvas id="trace" aria-hidden="true"></canvas>
+          <div id="letters"></div>
+        </div>
+        <div class="wheel-actions">
+          <button type="button" id="undo" class="quiet-button" disabled>Sil</button>
+          <button class="quiet-button" id="shuffle" type="button" aria-label="Çarktaki harfleri karıştır">Karıştır</button>
+          <button type="button" id="try-word" class="submit" disabled>Dene</button>
+        </div>
+        <div id="discovery" class="discovery" role="status" hidden><strong id="discovered-word"></strong><p id="discovered-tr" class="kesif-tr"></p><p id="meaning"></p></div>
+      </section>
+    </div>
+    <details class="bonus"><summary>Yedek kelimeler</summary><p id="bonus-list"></p></details>
+
+<dialog id="oyun-kilavuz" aria-labelledby="help-heading">
+    <h2 id="help-heading">Nasıl oynanır?</h2>
+    <ul>
+      <li>Harflere sırayla dokunup <strong>Dene</strong> düğmesine bas ya da ilk harften başlayıp diğer harflerin üzerinden sürükle. Parmağını kaldırınca sözcük denenir.</li>
+      <li>Her bölüm bir kardeş lehçeden: önce Azerbaycan Türkçesi, sonra Kırgız, Özbek ve Kazak Türkçesi. Bulduğun her sözcüğün Türkiye Türkçesindeki karşılığını da görürsün.</li>
+      <li>Renkli taşlar Ortak Türk Alfabesindeki farklı beş harftir: <b class="harf-cip var" data-h="Ə">Ə</b> <b class="harf-cip var" data-h="X">X</b> <b class="harf-cip var" data-h="Q">Q</b> <b class="harf-cip var" data-h="Ñ">Ñ</b> <b class="harf-cip var" data-h="Ū">Ū</b>. Başlığın altındaki şerit, o dilin bu harflerden hangilerini kullandığını gösterir.</li>
+      <li>Bu harfler Türkiye Türkçesine eklenmez. Türkiye’deki 29 harf aynen kalır; beş harf, kardeş ülkelerdeki yazıları okuyabilmen için.</li>
+      <li><strong>İpuçları</strong> her sözcüğün Türkiye Türkçesindeki karşılığını ve anlamını verir. <strong>Harf aç</strong> rastgele bir kutuyu açar ve bir joker harcar. Her bölümü bitirince 1 joker kazanırsın, en fazla 3 joker biriktirebilirsin.</li>
+      <li>Klavyeyle de oynayabilirsin: Enter ile dene, Backspace ile son harfi sil. E ile Ə, K ile Q, H ile X, N ile Ñ, U ile Ū seçilir.</li>
+    </ul>
+    <form method="dialog"><button class="dugme" type="submit">Oyuna dön</button></form>
+  </dialog>
+</div></div><section class="bolum-kisa z-su oyun-bilgi"><div class="kap"><div class="izgara iki"><div><h2>Beş harf, dört lehçe</h2><p>Ortak Türk Alfabesindeki Ə, X, Q, Ñ ve Ū harflerini her ülke farklı sayıda kullanır. Oyunlardaki sözcükler bu lehçelerden seçildi; her sözcüğün Türkiye Türkçesindeki karşılığı da verilir.</p><div class="tablo-kap" tabindex="0" role="region" aria-label="Beş harfin lehçelere göre kullanımı"><table class="tablo "><thead><tr><th scope="col">Lehçe</th><th scope="col">Alfabe</th><th scope="col">Beş harften kullandıkları</th><th scope="col">Sayı</th></tr></thead><tbody><tr><td>Azerbaycan Türkçesi</td><td>Kullanılan alfabe</td><td><span class="etiketler"><span class="harf-cip var" style="--h:var(--mercan);--hy:#fff">Ə</span><span class="harf-cip var" style="--h:var(--mor);--hy:#fff">X</span><span class="harf-cip var" style="--h:var(--kobalt);--hy:#fff">Q</span></span></td><td>3</td></tr><tr><td>Kazak Türkçesi</td><td>Önerilen alfabe (2026)</td><td><span class="etiketler"><span class="harf-cip var" style="--h:var(--mercan);--hy:#fff">Ä</span><span class="harf-cip var" style="--h:var(--kobalt);--hy:#fff">Q</span><span class="harf-cip var" style="--h:var(--zumrut);--hy:#fff">Ñ</span><span class="harf-cip var" style="--h:var(--altin);--hy:var(--gece)">Ū</span></span></td><td>4</td></tr><tr><td>Özbek Türkçesi</td><td>Yeni alfabe (2026 yasası)</td><td><span class="etiketler"><span class="harf-cip var" style="--h:var(--mor);--hy:#fff">X</span><span class="harf-cip var" style="--h:var(--kobalt);--hy:#fff">Q</span></span></td><td>2</td></tr><tr><td>Kırgız Türkçesi</td><td>Önerilen alfabe (2026)</td><td><span class="etiketler"><span class="harf-cip var" style="--h:var(--zumrut);--hy:#fff">Ñ</span></span></td><td>1</td></tr></tbody></table></div><p class="kucuk">Kazak Türkçesi önerisinde Ə sesi Ä ile yazılır. Türkmen Türkçesi kendi Latin alfabesini kullanır.</p></div><div class="pano cizgili"><h2 class="alt-baslik">Öğretmen için</h2><ul><li><b>Türkiye’deki 29 harf aynen kalır.</b> Bu beş harf Türkiye Türkçesine eklenmez; Türkiye Türkçesiyle yazılan metinler bu harflerle yazılmaz.</li><li>Amaç, Türk cumhuriyetlerinde yolda, çarşıda, okulda ya da bir şarkıda karşılaşılan yazıları tanıyıp okuyabilmektir.</li><li>Oyunlar önce Türkiye Türkçesine benzeyen tanıdık sözcüklerle başlar. Sonraki bölümlerde sözcük lehçedeki biçimiyle, Türkiye Türkçesindeki karşılığı da yanında verilir.</li><li>Okumak, anlamak demek değildir: Kazak Türkçesindeki <i>qol</i> sözcüğü Türkiye Türkçesinde “el” demektir.</li></ul><p class="kucuk">Lehçe sözcükleri uzman denetiminden geçirilecektir.</p></div></div></div></section>
+</main>
+<script>
+(() => {
+  'use strict';
+
+  const watch = document.getElementById('guide-watch');
+  const guide = document.getElementById('wheel-guide');
+  const game = document.querySelector('.oyun-icerik');
+  const close = document.getElementById('guide-close');
+  const rules = document.getElementById('guide-rules');
+  const dialog = document.getElementById('oyun-kilavuz');
+  const caption = document.getElementById('guide-caption');
+  const word = document.getElementById('guide-word');
+  const wheel = guide.querySelector('.guide-wheel');
+  const track = guide.querySelector('.guide-track span');
+  const letters = ['Q', 'A', 'L', 'A', 'X', 'N', 'R'];
+  const answer = 'QALA';
+  const duration = 9000;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  let started = 0;
+
+  const cells = Array.from(answer, () => {
+    const cell = document.createElement('span');
+    cell.className = 'cell';
+    guide.querySelector('.guide-board').append(cell);
+    return cell;
+  });
+  const points = letters.map((letter, index) => {
+    const angle = index * 2 * Math.PI / letters.length - Math.PI / 2;
+    const x = 50 + 35 * Math.cos(angle);
+    const y = 50 + 35 * Math.sin(angle);
+    const tile = document.createElement('span');
+    tile.className = 'letter';
+    if (letter === 'Q' || letter === 'X') {
+      tile.classList.add('special');
+      tile.dataset.h = letter;
+    }
+    tile.textContent = letter;
+    tile.style.left = x + '%';
+    tile.style.top = y + '%';
+    wheel.append(tile);
+    return {x, y, tile};
+  });
+  const wires = points.slice(0, 3).map((point, index) => {
+    const next = points[index + 1];
+    const dx = next.x - point.x;
+    const dy = next.y - point.y;
+    const wire = document.createElement('span');
+    wire.className = 'guide-wire';
+    wire.style.left = point.x + '%';
+    wire.style.top = point.y + '%';
+    wire.style.width = Math.hypot(dx, dy) + '%';
+    wire.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+    wheel.prepend(wire);
+    return wire;
+  });
+  const pointer = document.createElement('span');
+  pointer.className = 'guide-pointer';
+  wheel.append(pointer);
+
+  function showStep(time) {
+    const route = Math.max(0, Math.min(3, (time - 1450) / 570));
+    const index = Math.floor(route);
+    const fraction = reducedMotion.matches ? 0 : route - index;
+    const from = points[index];
+    const to = points[Math.min(index + 1, 3)];
+    const placed = time >= 4350;
+    const count = placed || time < 750 ? 0 : index + 1;
+    const label = time < 1450 ? 'İlk harf olan Q’nun üzerine bas.'
+      : time < 3500 ? 'Bırakmadan A, L ve ikinci A’nın üzerinden geç.'
+      : time < 4350 ? 'QALA hazır. Kelimeyi denemek için bırak.'
+      : time < 7050 ? 'Doğru kelime kutulara yerleşir. QALA, “kale” demek.'
+      : 'Bölümdeki tüm kelimeleri bulunca sıradaki bulmaca açılır.';
+    if (caption.textContent !== label) caption.textContent = label;
+    word.textContent = answer.slice(0, count) || '—';
+    points.forEach(({tile}, i) => tile.setAttribute('aria-pressed', String(i < count)));
+    wires.forEach((wire, i) => { wire.hidden = i >= count - 1; });
+    cells.forEach((cell, i) => {
+      cell.textContent = placed ? answer[i] : '';
+      cell.classList.toggle('solved', placed);
+    });
+    pointer.hidden = placed || time < 750;
+    pointer.style.left = from.x + fraction * (to.x - from.x) + '%';
+    pointer.style.top = from.y + fraction * (to.y - from.y) + '%';
+    track.style.transform = 'scaleX(' + Math.min(time / duration, 1) + ')';
+  }
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    guide.hidden = true;
+    game.hidden = false;
+    watch.setAttribute('aria-expanded', 'false');
+    watch.focus({preventScroll: true});
+  }
+
+  function play(now) {
+    const elapsed = now - started;
+    if (elapsed >= duration) {
+      stop();
+      return;
+    }
+    showStep(elapsed);
+    frame = requestAnimationFrame(play);
+  }
+
+  watch.addEventListener('click', () => {
+    if (!guide.hidden) {
+      stop();
+      return;
+    }
+    game.hidden = true;
+    guide.hidden = false;
+    watch.setAttribute('aria-expanded', 'true');
+    started = performance.now();
+    showStep(0);
+    close.focus({preventScroll: true});
+    frame = requestAnimationFrame(play);
+  });
+  close.addEventListener('click', stop);
+  rules.addEventListener('click', () => {
+    stop();
+    dialog.showModal();
+  });
+  guide.addEventListener('keydown', event => {
+    if (event.key === 'Escape') stop();
+  });
+})();
+</script>
+<script>
+(() => {
+'use strict';
+
+const levels = [
+ {
+  "id": "harf-carki-az-1",
+  "title": "Bakı yolunda",
+  "difficulty": "Kolay",
+  "lang": "Azerbaycan Türkçesi",
+  "uses": [
+   "Ə",
+   "X",
+   "Q"
+  ],
+  "focus": [
+   "X",
+   "Q"
+  ],
+  "background": "../../img/oyunlar/bozkir.webp",
+  "rows": 4,
+  "cols": 8,
+  "words": [
+   {
+    "answer": "QALA",
+    "tr": "kale",
+    "clue": "Çevresi surlarla çevrili, sağlam yapı.",
+    "row": 0,
+    "col": 3,
+    "vertical": true
+   },
+   {
+    "answer": "QAN",
+    "tr": "kan",
+    "clue": "Damarlarımızda dolaşan kırmızı sıvı.",
+    "row": 0,
+    "col": 3,
+    "vertical": false
+   },
+   {
+    "answer": "NAR",
+    "tr": "nar",
+    "clue": "İçi kırmızı taneli meyve. İki dilde de aynı yazılır.",
+    "row": 0,
+    "col": 5,
+    "vertical": true
+   },
+   {
+    "answer": "QAR",
+    "tr": "kar",
+    "clue": "Kışın gökten yağan beyaz taneler.",
+    "row": 3,
+    "col": 2,
+    "vertical": false
+   },
+   {
+    "answer": "QARA",
+    "tr": "kara",
+    "clue": "Siyah renk.",
+    "row": 1,
+    "col": 0,
+    "vertical": false
+   },
+   {
+    "answer": "XAN",
+    "tr": "han",
+    "clue": "Eski Türk devletlerinde hükümdar.",
+    "row": 0,
+    "col": 1,
+    "vertical": true
+   },
+   {
+    "answer": "ANA",
+    "tr": "ana",
+    "clue": "Anne. İki dilde de aynı yazılır.",
+    "row": 1,
+    "col": 5,
+    "vertical": false
+   },
+   {
+    "answer": "XALQ",
+    "tr": "halk",
+    "clue": "Bir ülkede yaşayan insanların bütünü.",
+    "row": 0,
+    "col": 7,
+    "vertical": true
+   }
+  ]
+ },
+ {
+  "id": "harf-carki-az-2",
+  "title": "Günəşin dili",
+  "difficulty": "Kolay",
+  "lang": "Azerbaycan Türkçesi",
+  "uses": [
+   "Ə",
+   "X",
+   "Q"
+  ],
+  "focus": [
+   "Ə"
+  ],
+  "background": "../../img/oyunlar/kale-yolu.webp",
+  "rows": 5,
+  "cols": 6,
+  "words": [
+   {
+    "answer": "GÜNƏŞ",
+    "tr": "güneş",
+    "clue": "Bize ışık ve sıcaklık veren yıldız.",
+    "row": 0,
+    "col": 1,
+    "vertical": true
+   },
+   {
+    "answer": "NƏ",
+    "tr": "ne",
+    "clue": "Soru sözcüğü: “… oldu?”",
+    "row": 3,
+    "col": 0,
+    "vertical": false
+   },
+   {
+    "answer": "GÜL",
+    "tr": "gül",
+    "clue": "Güzel kokulu, dikenli çiçek. İki dilde de aynı yazılır.",
+    "row": 1,
+    "col": 0,
+    "vertical": false
+   },
+   {
+    "answer": "ŞƏN",
+    "tr": "şen",
+    "clue": "Neşeli, keyifli.",
+    "row": 4,
+    "col": 1,
+    "vertical": false
+   },
+   {
+    "answer": "GÜN",
+    "tr": "gün",
+    "clue": "Sabahtan akşama kadar süren zaman. İki dilde de aynı yazılır.",
+    "row": 2,
+    "col": 3,
+    "vertical": true
+   },
+   {
+    "answer": "GƏL",
+    "tr": "gel",
+    "clue": "“Gelmek” eyleminin emir biçimi.",
+    "row": 2,
+    "col": 3,
+    "vertical": false
+   },
+   {
+    "answer": "ƏL",
+    "tr": "el",
+    "clue": "Kolumuzun ucunda, parmaklarımızın bulunduğu organ.",
+    "row": 1,
+    "col": 5,
+    "vertical": true
+   }
+  ]
+ },
+ {
+  "id": "harf-carki-ky",
+  "title": "Ala-Too eteklerinde",
+  "difficulty": "Orta",
+  "lang": "Kırgız Türkçesi",
+  "uses": [
+   "Ñ"
+  ],
+  "focus": [
+   "Ñ"
+  ],
+  "background": "../../img/oyunlar/aladag.webp",
+  "rows": 6,
+  "cols": 6,
+  "words": [
+   {
+    "answer": "KET",
+    "tr": "git",
+    "clue": "“Gitmek” eyleminin emir biçimi.",
+    "row": 2,
+    "col": 3,
+    "vertical": true
+   },
+   {
+    "answer": "TOO",
+    "tr": "dağ",
+    "clue": "Çok yüksek tepe. Kırgızistan’da Ala-Too sıradağları vardır.",
+    "row": 4,
+    "col": 3,
+    "vertical": false
+   },
+   {
+    "answer": "KEÑ",
+    "tr": "geniş",
+    "clue": "Dar olmayan, enli.",
+    "row": 2,
+    "col": 3,
+    "vertical": false
+   },
+   {
+    "answer": "TEÑ",
+    "tr": "denk",
+    "clue": "Birbirine eşit olan.",
+    "row": 0,
+    "col": 5,
+    "vertical": true
+   },
+   {
+    "answer": "OÑ",
+    "tr": "sağ",
+    "clue": "Solun karşıtı olan yön.",
+    "row": 4,
+    "col": 4,
+    "vertical": true
+   },
+   {
+    "answer": "KEME",
+    "tr": "gemi",
+    "clue": "Denizde yolcu ve yük taşıyan büyük taşıt.",
+    "row": 3,
+    "col": 0,
+    "vertical": false
+   },
+   {
+    "answer": "KİM",
+    "tr": "kim",
+    "clue": "Soru sözcüğü: “Kapıdaki …?” İki dilde de aynı yazılır.",
+    "row": 3,
+    "col": 0,
+    "vertical": true
+   },
+   {
+    "answer": "MİÑ",
+    "tr": "bin",
+    "clue": "Dokuz yüz doksan dokuzdan sonra gelen sayı.",
+    "row": 5,
+    "col": 0,
+    "vertical": false
+   }
+  ]
+ },
+ {
+  "id": "harf-carki-uz",
+  "title": "Semerkant çarşısında",
+  "difficulty": "Orta",
+  "lang": "Özbek Türkçesi",
+  "uses": [
+   "X",
+   "Q"
+  ],
+  "focus": [
+   "X",
+   "Q"
+  ],
+  "background": "../../img/oyunlar/kale-yolu.webp",
+  "rows": 6,
+  "cols": 7,
+  "words": [
+   {
+    "answer": "XONA",
+    "tr": "oda",
+    "clue": "Evin duvarlarla ayrılmış bölümlerinden her biri.",
+    "row": 2,
+    "col": 3,
+    "vertical": true
+   },
+   {
+    "answer": "NON",
+    "tr": "ekmek",
+    "clue": "Özbek sofrasının fırında pişen yuvarlak ekmeği.",
+    "row": 4,
+    "col": 1,
+    "vertical": false
+   },
+   {
+    "answer": "QON",
+    "tr": "kan",
+    "clue": "Damarlarımızda dolaşan kırmızı sıvı.",
+    "row": 2,
+    "col": 1,
+    "vertical": true
+   },
+   {
+    "answer": "OQ",
+    "tr": "ak",
+    "clue": "Beyaz renk.",
+    "row": 2,
+    "col": 0,
+    "vertical": false
+   },
+   {
+    "answer": "ONA",
+    "tr": "ana",
+    "clue": "Anne.",
+    "row": 3,
+    "col": 3,
+    "vertical": false
+   },
+   {
+    "answer": "QORA",
+    "tr": "kara",
+    "clue": "Siyah renk.",
+    "row": 0,
+    "col": 5,
+    "vertical": true
+   },
+   {
+    "answer": "QOR",
+    "tr": "kar",
+    "clue": "Kışın gökten yağan beyaz taneler.",
+    "row": 1,
+    "col": 4,
+    "vertical": false
+   }
+  ]
+ },
+ {
+  "id": "harf-carki-kk",
+  "title": "Astana bozkırında",
+  "difficulty": "Zor",
+  "lang": "Kazak Türkçesi",
+  "uses": [
+   "Ä",
+   "Q",
+   "Ñ",
+   "Ū"
+  ],
+  "focus": [
+   "Q",
+   "Ñ",
+   "Ū"
+  ],
+  "background": "../../img/oyunlar/bozkir.webp",
+  "rows": 5,
+  "cols": 8,
+  "words": [
+   {
+    "answer": "QARTTAR",
+    "tr": "yaşlılar",
+    "clue": "İleri yaştaki kimseler.",
+    "row": 4,
+    "col": 0,
+    "vertical": false
+   },
+   {
+    "answer": "ATA",
+    "tr": "dede",
+    "clue": "Babanın ya da annenin babası; soyun büyüğü.",
+    "row": 2,
+    "col": 1,
+    "vertical": true
+   },
+   {
+    "answer": "QAZ",
+    "tr": "kaz",
+    "clue": "Uzun boyunlu, perdeli ayaklı su kuşu.",
+    "row": 2,
+    "col": 0,
+    "vertical": false
+   },
+   {
+    "answer": "QŪRT",
+    "tr": "kurut",
+    "clue": "Kurutulmuş, tuzlu süt ürünü.",
+    "row": 1,
+    "col": 4,
+    "vertical": true
+   },
+   {
+    "answer": "QARA",
+    "tr": "kara",
+    "clue": "Siyah renk.",
+    "row": 1,
+    "col": 4,
+    "vertical": false
+   },
+   {
+    "answer": "TAÑ",
+    "tr": "tan",
+    "clue": "Sabah gün ağarırken görülen aydınlık.",
+    "row": 0,
+    "col": 7,
+    "vertical": true
+   },
+   {
+    "answer": "TŪZ",
+    "tr": "tuz",
+    "clue": "Yemeklere tat veren beyaz taneler.",
+    "row": 0,
+    "col": 2,
+    "vertical": true
+   },
+   {
+    "answer": "QŪT",
+    "tr": "kut",
+    "clue": "Uğur, bereket, mutluluk.",
+    "row": 0,
+    "col": 0,
+    "vertical": false
+   }
+  ]
+ }
+];
+
+const reserveWords = [
+ {
+  "answer": "QAL",
+  "tr": "kal",
+  "clue": "“Kalmak” eyleminin emir biçimi.",
+  "lang": "Azerbaycan Türkçesi"
+ },
+ {
+  "answer": "ARQON",
+  "tr": "urgan",
+  "clue": "Bir şeyi bağlamaya yarayan kalın ip.",
+  "lang": "Özbek Türkçesi"
+ },
+ {
+  "answer": "QART",
+  "tr": "yaşlı",
+  "clue": "İleri yaşta olan kimse.",
+  "lang": "Kazak Türkçesi"
+ },
+ {
+  "answer": "TART",
+  "tr": "çek",
+  "clue": "“Çekmek” eyleminin emir biçimi.",
+  "lang": "Kazak Türkçesi"
+ }
+];
+
+const byId = id => document.getElementById(id);
+const storageKey = 'ota-harf-carki-v2';
+const specialLetters = new Set(['Ə', 'Ä', 'X', 'Q', 'Ñ', 'Ū']);
+// Türkiye Türkçesi klavyesinde olmayan harfler için yakın harf: E ile Ə, K ile Q, H ile X, N ile Ñ, U ile Ū.
+const nearLetter = { 'E': 'Ə', 'K': 'Q', 'H': 'X', 'N': 'Ñ', 'U': 'Ū', 'Ä': 'Ə' };
+const FIVE = ['Ə', 'X', 'Q', 'Ñ', 'Ū'];
+const board = byId('board');
+const wheel = byId('wheel');
+const letters = byId('letters');
+const trace = byId('trace');
+const drawing = trace.getContext('2d');
+const feedback = byId('feedback');
+const reveal = byId('reveal');
+const help = byId('oyun-kilavuz');
+const clues = byId('clues');
+let successAudio;
+let activeLevel = 0;
+let tiles = [];
+let chosen = [];
+let gesture = null;
+let transitioning = false;
+let jokers = 1;
+let bonusFound = new Set();
+const rewardedLevels = new Set();
+const lastWheelOrder = levels.map(() => '');
+
+function playSuccessSound() {
+  try {
+    successAudio ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (successAudio.state === 'suspended') successAudio.resume().catch(() => {});
+    const start = successAudio.currentTime;
+    [659.25, 880, 1108.73].forEach((frequency, index) => {
+      const tone = successAudio.createOscillator();
+      const volume = successAudio.createGain();
+      tone.type = 'sine';
+      tone.frequency.value = frequency;
+      const at = start + index * .065;
+      volume.gain.setValueAtTime(0, at);
+      volume.gain.linearRampToValueAtTime(.07, at + .008);
+      volume.gain.exponentialRampToValueAtTime(.001, at + .19);
+      tone.connect(volume).connect(successAudio.destination);
+      tone.start(at);
+      tone.stop(at + .2);
+    });
+  } catch {
+    // Reading and play remain available without audio support.
+  }
+}
+
+function nextUnfinishedLevel() {
+  const unfinished = (level, index) => progress[index].found.size < level.words.length;
+  const next = levels.findIndex((level, index) => index > activeLevel && unfinished(level, index));
+  return next >= 0 ? next : levels.findIndex(unfinished);
+}
+
+function squares(word) {
+  return Array.from(word.answer, (letter, index) => {
+    const row = word.row + (word.vertical ? index : 0);
+    const col = word.col + (word.vertical ? 0 : index);
+    return { key: row + ':' + col, row, col, letter };
+  });
+}
+
+const solutions = levels.map(level => level.words.map(squares));
+const progress = levels.map(() => ({ found: new Set(), hints: new Set() }));
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved) return;
+    bonusFound = new Set((Array.isArray(saved.bonus) ? saved.bonus : []).filter(w => reserveWords.some(entry => entry.answer === w)));
+    progress.forEach((entry, index) => {
+      const hasIds = saved.progress?.some(state => state.id);
+      let state = hasIds ? saved.progress.find(state => state.id === levels[index].id) :
+        saved.progress?.[levels[index].legacyIndex];
+      if (!state && hasIds && levels[index].migrateFrom) {
+        const previous = saved.progress.filter(item => levels[index].migrateFrom.includes(item.id));
+        state = { found: previous.flatMap(item => Array.isArray(item.found) ? item.found : []), hints: [] };
+      }
+      if (!state) return;
+      const boardKeys = new Set(solutions[index].flat().map(tile => tile.key));
+      const hints = Array.isArray(state.hints) ? state.hints : [];
+      const keys = hasIds ? hints : hints.map(key => {
+        const [row, col] = key.split(':').map(Number);
+        return (row - levels[index].offsetRow) + ':' + (col - levels[index].offsetCol);
+      });
+      entry.hints = new Set(keys.filter(key => boardKeys.has(key)));
+      const answers = new Set(levels[index].words.map(word => word.answer));
+      entry.found = new Set(Array.isArray(state.found) ? state.found.filter(word => answers.has(word)) : []);
+    });
+    const completed = progress.flatMap((entry, i) => entry.found.size === levels[i].words.length ? [i] : []);
+    for (const index of completed) rewardedLevels.add(index);
+    if (Number.isInteger(saved.jokers)) jokers = Math.max(0, Math.min(3, saved.jokers));
+  } catch {
+    // The game still works when browser storage is unavailable.
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({
+      level: activeLevel,
+      activeId: levels[activeLevel].id,
+      jokers,
+      bonus: [...bonusFound],
+      progress: progress.map(({ found, hints }, index) => ({ id: levels[index].id, found: [...found], hints: [...hints] }))
+    }));
+  } catch {
+    // The current session can keep playing without storage.
+  }
+}
+
+function updatePuzzle() {
+  const level = levels[activeLevel];
+  const state = progress[activeLevel];
+  const puzzle = solutions[activeLevel];
+  const squaresByKey = new Map(puzzle.flat().map(tile => [tile.key, tile]));
+  const solved = new Set(puzzle.flatMap((row, index) => state.found.has(level.words[index].answer) ? row.map(tile => tile.key) : []));
+
+  const fragment = document.createDocumentFragment();
+  for (let row = 0; row < level.rows; row++) {
+    for (let col = 0; col < level.cols; col++) {
+      const key = row + ':' + col;
+      const tile = squaresByKey.get(key);
+      const cell = document.createElement('span');
+      cell.className = 'cell';
+      cell.dataset.square = key;
+      if (!tile) {
+        cell.classList.add('gap');
+        cell.setAttribute('aria-hidden', 'true');
+      } else {
+        const known = solved.has(key) || state.hints.has(key);
+
+        cell.classList.toggle('solved', solved.has(key));
+        cell.classList.toggle('revealed', known);
+        cell.classList.toggle('special', specialLetters.has(tile.letter));
+        if (specialLetters.has(tile.letter)) cell.dataset.h = tile.letter;
+        cell.textContent = known ? tile.letter : '';
+        cell.setAttribute('aria-label', known ? tile.letter : 'Boş kutu');
+      }
+      fragment.append(cell);
+    }
+  }
+  board.style.setProperty('--cols', level.cols);
+  board.style.setProperty('--rows', level.rows);
+  board.replaceChildren(fragment);
+  byId('level-name').textContent = level.title;
+  byId('level-lang').textContent = level.lang;
+  const strip = byId('level-letters');
+  strip.replaceChildren(...FIVE.map(letter => {
+    const shown = letter === 'Ə' && level.uses.includes('Ä') ? 'Ä' : letter;
+    const chip = document.createElement('span');
+    const used = level.uses.includes(shown);
+    chip.className = 'harf-cip' + (used ? ' var' : '') + (level.focus.includes(shown) ? ' odak' : '');
+    chip.dataset.h = letter;
+    chip.textContent = shown;
+    chip.title = shown + (used ? ' bu dilin alfabesinde var' : ' bu dilin alfabesinde yok');
+    return chip;
+  }));
+  strip.setAttribute('aria-label', level.lang + ' beş harften ' + level.uses.length + ' tanesini kullanır: ' + level.uses.join(', ') + '. Bu bölümde: ' + level.focus.join(', ') + '.');
+  byId('level-difficulty').textContent = level.difficulty;
+  byId('level-number').textContent = (activeLevel + 1) + ' / ' + levels.length;
+  byId('progress').textContent = state.found.size + ' / ' + level.words.length + ' kelime';
+  if (clues.open) renderClues();
+
+  const finished = progress.every((item, index) => item.found.size === levels[index].words.length);
+  byId('game-complete').hidden = !finished;
+
+  reveal.disabled = jokers === 0 || puzzle.flat().every(tile => solved.has(tile.key) || state.hints.has(tile.key));
+  byId('joker-count').textContent = jokers + ' / 3';
+  reveal.setAttribute('aria-label', 'Bir joker kullanarak rastgele bir harf aç. Kalan joker ' + jokers);
+  byId('bonus-list').textContent = reserveWords.filter(w => bonusFound.has(w.answer)).map(w => w.answer).join(' · ') || 'Bulmacada yeri olmayan doğru kelimeler burada birikir.';
+
+}
+
+function mix(array) {
+  for (let index = array.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [array[index], array[other]] = [array[other], array[index]];
+  }
+  return array;
+}
+
+function drawLine() {
+  const rect = trace.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  const width = Math.round(rect.width * ratio);
+  const height = Math.round(rect.height * ratio);
+  if (trace.width !== width || trace.height !== height) {
+    trace.width = width;
+    trace.height = height;
+  }
+  drawing.setTransform(ratio, 0, 0, ratio, 0, 0);
+  drawing.clearRect(0, 0, rect.width, rect.height);
+  if (!chosen.length) return;
+  drawing.beginPath();
+  chosen.forEach((id, index) => {
+    const button = tiles[id].button.getBoundingClientRect();
+    const x = button.left + button.width / 2 - rect.left;
+    const y = button.top + button.height / 2 - rect.top;
+    if (index === 0) drawing.moveTo(x, y);
+    else drawing.lineTo(x, y);
+  });
+  if (gesture?.dragging) drawing.lineTo(gesture.x - rect.left, gesture.y - rect.top);
+  drawing.strokeStyle = '#00757fca';
+  drawing.lineWidth = 5;
+  drawing.lineCap = 'round';
+  drawing.lineJoin = 'round';
+  drawing.stroke();
+}
+
+function updateSelection() {
+  tiles.forEach(({ button }, id) => button.setAttribute('aria-pressed', String(chosen.includes(id))));
+  const word = chosen.map(id => tiles[id].letter).join('');
+  byId('undo').disabled = !chosen.length;
+  byId('try-word').disabled = chosen.length < 2;
+  byId('word').textContent = word || '—';
+  drawLine();
+}
+
+function pick(index) {
+  if (transitioning || chosen.includes(index)) return;
+  chosen.push(index);
+  updateSelection();
+}
+
+function drawWheel(bag) {
+  gesture = null;
+  chosen = [];
+  const order = mix([...bag]);
+  if (order.join('') === lastWheelOrder[activeLevel]) order.push(order.shift());
+  lastWheelOrder[activeLevel] = order.join('');
+  wheel.classList.toggle('dense-wheel', order.length > 8);
+  const fragment = document.createDocumentFragment();
+  const occurrences = new Map();
+  tiles = order.map((letter, index, all) => {
+    const radius = all.length > 8 ? 38 : 35;
+    const angle = Math.PI * 2 * index / all.length - Math.PI / 2;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'letter';
+    button.classList.toggle('special', specialLetters.has(letter));
+    if (specialLetters.has(letter)) button.dataset.h = letter;
+    button.textContent = letter;
+    const count = bag.filter(value => value === letter).length;
+    if (count > 1) {
+      const occurrence = (occurrences.get(letter) || 0) + 1;
+      occurrences.set(letter, occurrence);
+      button.setAttribute('aria-label', letter + ' · ' + occurrence + ' / ' + count);
+    }
+    button.style.left = 50 + radius * Math.cos(angle) + '%';
+    button.style.top = 50 + radius * Math.sin(angle) + '%';
+    button.dataset.tile = index;
+    button.addEventListener('click', event => {
+      if (event.detail === 0) pick(index);
+    });
+    fragment.append(button);
+    return { letter, button };
+  });
+  letters.replaceChildren(fragment);
+  updateSelection();
+}
+
+// One stable alphabet per level, with separate tiles for repeated letters.
+const levelLetters = levels.map(level => [...new Set(level.words.flatMap(word => [...word.answer]))]);
+const wheelBags = levels.map((level, index) => {
+  const alphabet = levelLetters[index];
+  const bonus = reserveWords.filter(word => [...word.answer].every(letter => alphabet.includes(letter)));
+  const counts = new Map();
+  for (const { answer } of [...level.words, ...bonus]) {
+    const wordCounts = new Map();
+    for (const letter of answer) wordCounts.set(letter, (wordCounts.get(letter) || 0) + 1);
+    for (const [letter, count] of wordCounts) counts.set(letter, Math.max(counts.get(letter) || 0, count));
+  }
+  return alphabet.flatMap(letter => Array(counts.get(letter)).fill(letter));
+});
+// Bonus answers never expand the wheel: each must fit an existing level alphabet.
+for (const word of reserveWords) {
+  if (!levelLetters.some(bag => [...word.answer].every(letter => bag.includes(letter)))) {
+    throw new Error('Yedek kelime çarktan yazılamıyor: ' + word.answer);
+  }
+}
+for (const bag of levelLetters) {
+  if (bag.length < 5 || bag.length > 7) throw new Error('Çark 5–7 farklı harf içermeli.');
+}
+function changeLevel(index) {
+  if (!levels[index]) return;
+  transitioning = false;
+  activeLevel = index;
+  document.querySelector(".oyun-sahnesi").style.setProperty('--scene', 'url("' + new URL(levels[index].background, document.baseURI).href + '")');
+  drawWheel(wheelBags[index]);
+  updatePuzzle();
+  byId('discovery').hidden = true;
+  feedback.textContent = nextUnfinishedLevel() < 0
+    ? ''
+    : 'Harfleri sürükle veya sırayla seçip Dene’ye bas.';
+  saveProgress();
+}
+
+function flashWord(word) {
+  const index = levels[activeLevel].words.findIndex(entry => entry.answer === word);
+  const keys = new Set(solutions[activeLevel][index].map(tile => tile.key));
+  const cells = [...board.querySelectorAll('.cell')].filter(cell => keys.has(cell.dataset.square));
+  for (const cell of cells) {
+    cell.classList.add('just-found');
+    cell.addEventListener('animationend', () => cell.classList.remove('just-found'), { once: true });
+  }
+  return cells[0]?.getAnimations().find(animation => animation.animationName === 'word-flash');
+}
+
+function showMeaning(entry) {
+  byId('discovery').hidden = false;
+  byId('discovered-word').textContent = entry.answer;
+  byId('discovered-tr').textContent = (entry.lang || levels[activeLevel].lang) + ' · Türkiye Türkçesinde “' + entry.tr + '”';
+  byId('meaning').textContent = entry.clue;
+}
+function tryWord() {
+  if (transitioning) return;
+  const word = chosen.map(index => tiles[index].letter).join('');
+  if (word.length < 2) {
+    chosen = [];
+    updateSelection();
+    return;
+  }
+  const level = levels[activeLevel];
+  const state = progress[activeLevel];
+  const answer = level.words.find(entry => entry.answer === word);
+  if (state.found.has(word)) feedback.textContent = word + ' zaten bulundu.';
+  else if (answer) {
+    state.found.add(word);
+    playSuccessSound();
+    const completed = state.found.size === level.words.length;
+    let earnedJoker = false;
+    if (completed && !rewardedLevels.has(activeLevel)) {
+      rewardedLevels.add(activeLevel);
+      earnedJoker = jokers < 3;
+      if (earnedJoker) jokers++;
+    }
+    const next = completed ? nextUnfinishedLevel() : -1;
+    updatePuzzle();
+    const flash = flashWord(word);
+    saveProgress();
+    showMeaning(answer);
+    feedback.textContent = next >= 0 ? 'Bölüm tamamlandı.' : word + ' doğru!';
+    if (earnedJoker) feedback.textContent += ' +1 joker kazandın.';
+    if (next >= 0) {
+      transitioning = true;
+      const advance = () => changeLevel(next);
+      if (flash) flash.finished.then(advance, advance);
+      else setTimeout(advance, 650);
+    }
+  } else if (reserveWords.some(entry => entry.answer === word)) {
+    if (bonusFound.has(word)) feedback.textContent = word + ' zaten yedek kelimelerde.';
+    else {
+      bonusFound.add(word);
+      playSuccessSound();
+      feedback.textContent = word + ' doğru! Yedek kelimelere eklendi.';
+      showMeaning(reserveWords.find(entry => entry.answer === word));
+      updatePuzzle();
+      saveProgress();
+    }
+  } else {
+    feedback.textContent = word + ' bu bölümde yok. Tekrar dene.';
+  }
+  chosen = [];
+  updateSelection();
+}
+
+wheel.addEventListener('pointerdown', event => {
+  const button = event.target.closest('.letter');
+  if (!button || gesture || transitioning || event.button !== 0) return;
+  const start = Number(button.dataset.tile);
+  const previous = [...chosen];
+  chosen = [start];
+  gesture = { id: event.pointerId, lastTile: start, previous, dragging: false, x: event.clientX, y: event.clientY };
+  wheel.setPointerCapture(event.pointerId);
+  updateSelection();
+});
+
+function followPointer(event) {
+  gesture.x = event.clientX;
+  gesture.y = event.clientY;
+  const tile = document.elementFromPoint(gesture.x, gesture.y)?.closest('.letter');
+  let index = null;
+  if (tile && wheel.contains(tile)) {
+    const rect = tile.getBoundingClientRect();
+    const distance = Math.hypot(gesture.x - rect.left - rect.width / 2, gesture.y - rect.top - rect.height / 2);
+    // On a full wheel, ignore glancing hits when dragging past a neighboring tile.
+    if (!wheel.classList.contains('dense-wheel') || distance <= rect.width * .37) index = Number(tile.dataset.tile);
+  }
+  if (index !== null && index !== gesture.lastTile) {
+    if (index === chosen.at(-2)) chosen.pop();
+    else if (!chosen.includes(index)) chosen.push(index);
+    gesture.dragging = true;
+  }
+  gesture.lastTile = index;
+  updateSelection();
+}
+
+wheel.addEventListener('pointermove', event => {
+  if (gesture?.id === event.pointerId) followPointer(event);
+});
+
+wheel.addEventListener('pointerup', event => {
+  if (gesture?.id !== event.pointerId) return;
+  followPointer(event);
+  const { dragging, previous } = gesture;
+  gesture = null;
+  if (dragging) {
+    tryWord();
+  } else {
+    const tile = chosen[0];
+    chosen = previous;
+    if (chosen.at(-1) === tile) chosen.pop();
+    else if (!chosen.includes(tile)) chosen.push(tile);
+    updateSelection();
+  }
+});
+
+wheel.addEventListener('lostpointercapture', event => {
+  if (gesture?.id !== event.pointerId) return;
+  chosen = gesture.previous;
+  gesture = null;
+  updateSelection();
+});
+
+reveal.onclick = () => {
+  if (jokers === 0) return;
+  const state = progress[activeLevel];
+  const level = levels[activeLevel];
+  const solved = new Set(solutions[activeLevel].flatMap((row, i) => state.found.has(level.words[i].answer) ? row.map(tile => tile.key) : []));
+  const available = [...new Map(solutions[activeLevel].flat().filter(cell => !solved.has(cell.key) && !state.hints.has(cell.key)).map(cell => [cell.key, cell])).values()];
+  const tile = available[Math.floor(Math.random() * available.length)];
+  if (!tile) return;
+  state.hints.add(tile.key);
+  jokers--;
+  updatePuzzle();
+  saveProgress();
+  feedback.textContent = 'Açılan harf ' + tile.letter + '.';
+};
+byId('undo').onclick = () => { chosen.pop(); updateSelection(); };
+byId('try-word').onclick = tryWord;
+function renderClues() {
+  const level = levels[activeLevel];
+  const { found } = progress[activeLevel];
+  byId('clues-level').textContent = 'Bölüm ' + (activeLevel + 1) + ' · ' + level.title;
+  const words = [...level.words].sort((a, b) => a.row - b.row || a.col - b.col || Number(a.vertical) - Number(b.vertical));
+  const items = words.map(word => {
+    const item = document.createElement('li');
+    const position = document.createElement('strong');
+    const direction = word.vertical ? 'Dikey' : 'Yatay';
+    position.textContent = direction + ' · ' + word.answer.length + ' harf · ' + (word.row + 1) + '. satır, ' + (word.col + 1) + '. sütun';
+    if (found.has(word.answer)) position.textContent += ' · Bulundu';
+    const description = document.createElement('p');
+    description.textContent = 'Türkiye Türkçesinde “' + word.tr + '”. ' + word.clue;
+    item.append(position, description);
+    return item;
+  });
+  byId('clues-list').replaceChildren(...items);
+}
+clues.addEventListener('toggle', () => {
+  if (clues.open) {
+    renderClues();
+    clues.querySelector('.clues-panel').scrollTop = 0;
+  }
+});
+document.addEventListener('pointerdown', event => {
+  if (clues.open && !clues.contains(event.target)) clues.open = false;
+});
+byId('shuffle').onclick = () => drawWheel(wheelBags[activeLevel]);
+byId('replay').onclick = () => {
+  for (const { found, hints } of progress) {
+    found.clear();
+    hints.clear();
+  }
+  bonusFound.clear();
+  rewardedLevels.clear();
+  jokers = 1;
+  changeLevel(0);
+  tiles[0].button.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+};
+
+document.addEventListener('keydown', event => {
+  if (event.target !== document.body && !(event.target.closest('.play-area') || event.target.id === 'icerik')) return;
+  if (help.open || gesture || transitioning || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+  if (clues.open && event.key === 'Escape') {
+    event.preventDefault();
+    clues.open = false;
+    byId('open-clues').focus({ preventScroll: true });
+    return;
+  }
+  if (clues.contains(event.target) || event.target.closest('a')) return;
+  if (event.key === 'Backspace' || event.key === 'Escape') {
+    if (!chosen.length) return;
+    event.preventDefault();
+    if (event.key === 'Backspace') chosen.pop();
+    else chosen = [];
+    updateSelection();
+  } else if (event.key === 'Enter' && (!event.target.closest('button') || event.target.closest('.letter'))) {
+    if (chosen.length < 2 || event.target.closest('.letter')) return;
+    event.preventDefault();
+    tryWord();
+  } else if (Array.from(event.key).length === 1) {
+    const letter = event.key.normalize('NFC').toLocaleUpperCase('tr-TR');
+    const free = wanted => tiles.findIndex((tile, tileIndex) => tile.letter === wanted && !chosen.includes(tileIndex));
+    let index = free(letter);
+    if (index === -1 && nearLetter[letter]) index = free(nearLetter[letter]);
+    if (index !== -1) pick(index);
+  }
+});
+
+window.addEventListener('resize', drawLine);
+loadProgress();
+const firstUnfinished = progress.findIndex((state, index) => state.found.size < levels[index].words.length);
+changeLevel(firstUnfinished >= 0 ? firstUnfinished : levels.length - 1);
+})();
+
+</script>
+</body>
+</html>

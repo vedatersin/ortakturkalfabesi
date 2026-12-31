@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Söz İzi · Ortak Türk Alfabesi</title>
+<link rel="stylesheet" href="kaynak/oyun.css">
+<body>
+<header><nav>
+<button id="help" aria-label="Oyun kuralları"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.25c-1 1-2 1-2 2.5M12 17v.1"/></svg></button>
+<button id="theme" aria-label="Tema seç"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button>
+<h1>Söz İzi<small>ORTAK TÜRK ALFABESİ</small></h1>
+<button id="stats" aria-label="İstatistikler"><svg viewBox="0 0 24 24"><path d="M3 21V11h6v10zm6 0V3h6v18zm6 0V8h6v13z"/></svg></button>
+<button id="watch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg>Nasıl oynanır?</button>
+</nav></header>
+<main>
+<div id="tour"><span>ÖRNEK OYUN</span><button id="skip">Kapat ×</button><div id="track"></div></div>
+<div id="today">Günün sözü</div>
+<section id="board" aria-label="Tahminler"></section>
+<div id="caption" role="status"></div><div id="info"><button id="legend" aria-label="Renklerin anlamları"><span><i class="c3"></i>Doğru yerde</span><span><i class="c2"></i>Yanlış yerde</span><span><i class="c1"></i>Yok</span></button><button id="showResult" hidden>Sonucu gör</button></div>
+<section id="keys" aria-label="Türkçe Q klavye ve ek harfler"></section>
+</main>
+<div role="status" id="notice" hidden></div>
+<dialog><button id="close" aria-label="Kapat">×</button><article></article></dialog>
+<script src="kaynak/sozluk.js"></script><script src="kaynak/havuz.js"></script><script src="kaynak/oyun.js"></script>
+</body></html>

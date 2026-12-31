@@ -1,0 +1,33 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#22799f"><meta name="apple-mobile-web-app-capable" content="yes"><title>Söz Obası • Ortak Türk Alfabesi</title>
+<link rel="stylesheet" href="kaynak/oyun-1.css">
+<header><div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><path d="M30 3L41 15H53V27L57 31L30 57L3 31L7 27V15H19Z M30 12L48 30L30 48L12 30Z M30 23L37 30L30 37L23 30Z"/></svg><div>Söz <em>Obası</em><small>ORTAK TÜRK ALFABESİ</small></div></div>
+</header>
+<main>
+<aside class="left">
+<section class="scores"><h3><i>cup</i>Skor tablosu</h3><div id="players"></div><div class="bag"><i>bag</i>Torbadaki taşlar<b id="count" aria-label="Kalan taş sayısı"></b></div></section>
+<section class="legend"><h3><i>gem</i>Bonus kareler</h3><div id="legend"></div></section>
+</aside>
+<article><div class="boardArea"><div id="frame"><div id="board"></div></div></div><div id="status" role="status"></div><div id="rack"></div>
+<div class="actions"><button onclick="shuffle()"><i>shuffle</i>Karıştır</button><button onclick="recall()"><i>undo</i>Geri al</button><button class="play" aria-label="Oyna" title="Oyna" onclick="play()"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l14-9Z"/></svg></button><button id="burger" aria-controls="drawer" aria-expanded="false" aria-label="Oyun menüsü" onclick="menu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>Menü</span></button></div></article>
+<aside class="right">
+<section class="history"><h3><i>clock</i>Son hamleler</h3><div id="moves"></div></section></aside>
+</main>
+<dialog></dialog><dialog id="drawer" aria-labelledby="panelTitle"></dialog><div id="toast" role="alert"></div>
+<script src="kaynak/oyun-1.js"></script>
+<script type="module">
+try {
+  const yanit = await fetch('kaynak/sozluk.bin');
+  if (!yanit.ok) throw Error('Sözlük yüklenemedi.');
+  const akis = yanit.body.pipeThrough(new DecompressionStream('gzip'));
+  window.sozVerileri = await new Response(akis).json();
+  const oyun = document.createElement('script');
+  oyun.src = 'kaynak/oyun-2.js';
+  document.body.appendChild(oyun);
+} catch (hata) {
+  console.error(hata);
+  const mesaj = document.createElement('button');
+  mesaj.textContent = 'Sözlük açılamadı. Tekrar dene';
+  mesaj.onclick = () => location.reload();
+  document.body.prepend(mesaj);
+}
+</script></html>
