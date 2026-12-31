@@ -314,3 +314,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   min-height:390px;
 }
 @media screen{#icerik:has(> .kitap-okuyucu) + .alt{display:none}}
+
+/* ISTAR */
+@media screen and (min-width:1051px){
+  .menu-dar .ota-ust .menu:has([data-istar-nav]) .menu-d {padding-inline:clamp(0px,1.2vw - 12px,8px)}
+}
+/* /ISTAR */

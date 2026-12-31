@@ -221,3 +221,16 @@ body:has(.oa-dialog[open]){overflow:hidden}
  .oa-adimlar::before{content:attr(data-sira);white-space:nowrap;font-size:.94rem;font-weight:500;font-variant-numeric:tabular-nums}
 }
 @media print{.oa-vitrin,.oa-izle{display:none!important}.oa-kartlar{display:grid;grid-template-columns:1fr 1fr}.oa-kart{break-inside:avoid}}
+
+/* ISTAR */
+@media screen and (min-width:1200px){
+  .oa-kartlar:has(>.oa-kart:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (min-width:1200px) and (max-width:1260px){
+  .oa-gecis{gap:2px}
+}
+.oa-ac[aria-label="Oyna — ISTAR"]{
+  background:#8d2438;color:#fff8ec;box-shadow:inset 0 0 0 2px #f2ddc5,0 3px 0 #501626,0 7px 14px #07304d4d
+}
+.oa-ac[aria-label="Oyna — ISTAR"]:hover{background:#a63244}
+/* /ISTAR */
