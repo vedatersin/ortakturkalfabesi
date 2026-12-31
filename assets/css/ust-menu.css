@@ -146,7 +146,8 @@ html { scroll-padding-top:calc(var(--ota-yukseklik) + 1rem) }
     background:#cde4e7; margin-bottom:1rem;
   }
   #cekmece .ota-secimler .cekmece-ana { min-width:0; background:white }
-  #cekmece .ota-secimler .cekmece-ana:first-child { grid-column:1/-1 }
+  #cekmece .ota-secimler .cekmece-ana:first-child,
+  #cekmece .ota-secimler .cekmece-ana:last-child:nth-child(even) { grid-column:1/-1 }
   #cekmece .ota-simge { width:17px; height:17px; flex:none }
   #cekmece .ota-secimler .cekmece-ana {
     display:flex; align-items:center; justify-content:center; min-height:50px;
