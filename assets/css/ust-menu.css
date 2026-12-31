@@ -1,5 +1,5 @@
 :root {
-  --ota-tam:clamp(70px,6.25vw,132px); --ota-yukseklik:var(--ota-tam);
+  --ota-tam:clamp(70px,6.25vw,132px); --ota-dar:clamp(52px,3.75vw,68px); --ota-yukseklik:var(--ota-tam);
   --ota-yazi:"OTA Poppins",var(--baslik);
   --ota-gok:#4CA8BF;
 }
@@ -40,6 +40,14 @@ html { scroll-padding-top:calc(var(--ota-yukseklik) + 1rem) }
   padding:0 .45vw; border:0; border-radius:0; color:#254852; white-space:nowrap;
 }
 .ota-ust .ana-bag { grid-template-columns:auto; width:auto; background:transparent; text-decoration:none }
+.ota-ust .takvim-kisa { display:none }
+@media (max-width:1250px) {
+  .ota-ust .takvim-uzun { display:none }
+  .ota-ust .takvim-kisa { display:inline }
+}
+.menu-dar .ota-ust .takvim-uzun { display:none }
+.menu-dar .ota-ust .takvim-kisa { display:inline }
+.alt-yollar h2+h2 { margin-top:.8rem }
 .ota-ust :is(.ana-bag,.menu-d):is(:hover,:focus-visible) {
   background:#f2fbfc; box-shadow:inset 0 -.28vw var(--turkuaz-koyu); color:var(--turkuaz-koyu);
 }
@@ -106,6 +114,7 @@ html { scroll-padding-top:calc(var(--ota-yukseklik) + 1rem) }
 .ota-ust .hamburger { display:none }
 @media (min-width:1051px) and (max-width:1140px) {
   .ota-ust .menu { padding-inline:.65vw }
+  .menu-dar .ota-ust .menu { letter-spacing:-.035em }
   .ota-ust :is(.ana-bag,.menu-d) { padding-inline:.14vw }
   .ota-ust .araclar { padding-right:1vw }
 }
@@ -164,7 +173,7 @@ html { scroll-padding-top:calc(var(--ota-yukseklik) + 1rem) }
 
 /* Menü daralırken sayfa içeriği ve kaydırma konumu sabit kalır. */
 @media screen {
-  html.menu-dar { --ota-yukseklik:clamp(52px,3.75vw,68px) }
+  html.menu-dar { --ota-yukseklik:var(--ota-dar) }
   .ota-ust { margin-bottom:calc(var(--ota-tam) - var(--ota-yukseklik)) }
   .menu-dar .ota-ust { --kanat:max(12%,142px) }
   .menu-dar .ota-marka { gap:8px; padding-left:clamp(8px,1vw,22px) }
@@ -172,7 +181,7 @@ html { scroll-padding-top:calc(var(--ota-yukseklik) + 1rem) }
   .menu-dar .ota-marka img { width:calc(var(--ota-yukseklik) * .67) }
   .menu-dar .ota-ust .menu-d {
     display:flex; align-items:center; justify-content:center;
-    gap:.42em; padding-inline:clamp(0px,2vw - 20px,12px);
+    gap:.35em; padding-inline:clamp(0px,1vw - 12px,9px);
   }
   .menu-dar .ota-ust .menu .ota-simge { width:1.3em; height:1.3em }
   .menu-dar .ota-ust .defter-dugme { height:44px }
@@ -193,7 +202,7 @@ html { scroll-padding-top:calc(var(--ota-yukseklik) + 1rem) }
   .menu-dar .ota-ust { --kanat:126px; --sag:57px }
   .menu-dar .ota-marka { gap:6px }
   .menu-dar .ota-marka strong { padding-left:6px }
-  .menu-dar .ota-ust .menu { letter-spacing:-.035em }
+  .ota-ust .menu { letter-spacing:-.035em; padding-inline:.55vw }
   .menu-dar .ota-ust .menu .ota-simge { width:14px; height:14px }
 }
 @media screen and (max-width:760px) {

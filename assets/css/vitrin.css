@@ -1,4 +1,4 @@
-/* Ortak kitap vitrini ve fotoğraflı takvim */
+/* Ortak kitap vitrini ve takvim */
 @font-face{font-family:"Alegreya SC";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/AlegreyaSC-Bold.woff2") format("woff2")}
 .vitrin-bas{text-align:center;margin:0 auto clamp(1.6rem,3vw,2.6rem);max-width:62rem}
 .vitrin-bas p{color:var(--soluk);font-size:1.1rem;margin:0}
@@ -90,7 +90,7 @@
 .vitrin-bilgi a:hover{text-decoration:underline}
 .vitrin-bilgi p{font-size:1rem;color:var(--soluk);margin:.25rem 0 0}
 
-/* Kartlar etkileşimsizdir. Yön tuşları sadece görünür aralığı değiştirir. */
+/* Ana sayfada yatay kaydırılan takvim yaprakları. */
 .takvim{
   --ara:clamp(1rem,1.7vw,1.65rem);--sutun:4;
   display:grid;gap:var(--ara);grid-template-columns:repeat(var(--sutun), minmax(0,1fr));
@@ -103,16 +103,6 @@
 .takvim-hazir{scrollbar-width:none}
 .takvim-hazir::-webkit-scrollbar{display:none}
 .takvim-serit .vitrin-gecis{margin-top:2rem}
-.gun{
-  scroll-snap-align:start;min-width:0;align-self:stretch;border:1px solid #bcd4d8;background:white;
-  padding:clamp(.72rem,1vw,1rem);padding-bottom:1.55rem;border-radius:1.2rem;
-}
-.gun img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 53%;border-radius:.8rem}
-#nevruz img{object-position:center 42%}
-.gun-t{display:flex;align-items:center;gap:.5rem;color:var(--turkuaz-koyu);font-weight:620;font-size:.96rem;line-height:1.35;margin:1.05rem 0 .68rem}
-.gun-t svg{width:1.12rem;flex:none}
-.gun :is(h2,h3){margin:0;font-size:clamp(1.18rem,1.38vw,1.36rem);line-height:1.24;letter-spacing:0;font-weight:690;text-wrap:pretty}
-.gun p{margin:.8rem 0 0;font-size:1rem;line-height:1.55}
 .takvim-kaynak{margin-bottom:2.5rem}
 .takvim-kaynak li{margin-block:.8rem}
 @media(max-width:66rem){
@@ -144,7 +134,6 @@
   .vitrin-hazir .vitrin-raf{display:grid;grid-template-columns:repeat(4,1fr);aspect-ratio:auto}
   .vitrin-hazir .vitrin-raf .vitrin-kitap{position:static;transform:none;display:block;visibility:visible;opacity:1;width:100%;break-inside:avoid}
   .takvim-kayar{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);overflow:visible}
-  .gun{break-inside:avoid}
 }
 
 /* Ana sayfada başlık ve motifler doğrudan kapak görselinde. */

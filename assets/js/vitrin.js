@@ -1,4 +1,4 @@
-/* Kitap vitrini ve fotoğraf takvimi. Hiçbir liste kendiliğinden ilerlemez. */
+/* Kitap vitrini ve takvim. Hiçbir liste kendiliğinden ilerlemez. */
 (() => {
   "use strict";
 
@@ -70,22 +70,31 @@
   document.querySelectorAll(".takvim-serit").forEach(alan => {
     const liste = alan.querySelector(".takvim-kayar");
     const gecis = alan.querySelector(".vitrin-gecis");
+    if (liste.children.length < 2) return;
     liste.classList.add("takvim-hazir");
     gecis.hidden = false;
     function kaydir(yon) {
-      const adim = liste.children[1].offsetLeft - liste.children[0].offsetLeft;
+      // Kesirli sütun genişliğini koru, son karta kadar yuvarlama hatası birikmesin.
+      const adim = liste.children[1].getBoundingClientRect().left - liste.children[0].getBoundingClientRect().left;
       const son = liste.scrollWidth - liste.clientWidth;
       const yeni = Math.round(liste.scrollLeft / adim) * adim + yon * adim;
       const yavas = !matchMedia("(prefers-reduced-motion: reduce)").matches;
       liste.scrollTo({left:yeni < -2 ? son : yeni > son + 2 ? 0 : yeni, behavior:yavas ? "smooth" : "instant"});
     }
     gecis.querySelectorAll("button").forEach(btn => {
+      btn.hidden = false;
       btn.addEventListener("click", () => kaydir(Number(btn.dataset.adim)));
     });
     liste.addEventListener("keydown", event => {
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
-      kaydir(event.key === "ArrowRight" ? 1 : -1);
+      const yon = event.key === "ArrowRight" ? 1 : -1;
+      const kartlar = [...liste.querySelectorAll("button")];
+      const sira = kartlar.indexOf(event.target);
+      if (sira < 0) return kaydir(yon);
+      const hedef = kartlar[(sira + yon + kartlar.length) % kartlar.length];
+      hedef.focus({preventScroll:true});
+      hedef.scrollIntoView({block:"nearest", inline:"nearest"});
     });
   });
 })();
