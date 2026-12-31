@@ -1,0 +1,216 @@
+/* The loom stays at its native aspect ratio. Its moving parts and pointer
+   coordinates share the same rectangle, even when the room is cropped. */
+@media (max-aspect-ratio: 11/10) {
+  #app {
+    --safe-top:max(10px, env(safe-area-inset-top));
+    --safe-bot:max(14px, env(safe-area-inset-bottom));
+    --topbar:calc(var(--safe-top) + 54px);
+    --frame-w:min(144vw, 139dvh);
+    --frame-h:calc(var(--frame-w) * 9 / 16);
+    --frame-y:calc((100dvh - var(--frame-h) + var(--topbar) - var(--safe-bot)) / 2);
+    --control-w:min(95vw, 795px);
+  }
+  #app::before {
+    background:linear-gradient(#160b09e6,#341e1166 50%,#170909dc),url(assets/loom.jpg) center / cover;
+    filter:blur(16px);
+  }
+  #stage {
+    position:absolute;
+    top:var(--frame-y);
+    left:50%;
+    transform:translateX(-50%);
+    width:var(--frame-w);
+    height:var(--frame-h);
+    box-shadow:0 2px 40px #160703bf;
+  }
+  #content {
+    inset:calc(-1 * var(--frame-y)) auto auto calc(50% - 50vw);
+    width:100vw;
+    height:100dvh;
+  }
+  #system {
+    top:var(--safe-top);
+    left:max(2.8vw,env(safe-area-inset-left));
+    right:max(2.8vw,env(safe-area-inset-right));
+    gap:clamp(5px,1.7vw,14px);
+  }
+  #system .platform { padding:.55em .85em; font-size:clamp(12px,3vw,15px); gap:.45em }
+  #system .disc { width:44px; height:44px; flex:none }
+  #notice { font-size:clamp(14px,2.4vw,18px); width:max-content; bottom:calc(9dvh + var(--safe-bot)) }
+
+  /* The first row is the chapter and its instructions. Wool and tools
+     have their own rows below the loom, clear of all interactive threads. */
+  #app:is([data-screen=story],[data-screen=free]) {
+    --head:clamp(101px,17dvh,160px);
+    --foot:clamp(141px,20dvh,194px);
+    --frame-w:min(142vw, (100dvh - var(--topbar) - var(--head) - var(--foot) - var(--safe-bot)) * 16 / 9);
+    --frame-y:calc((100dvh - var(--frame-h) + var(--topbar) + var(--head) - var(--foot) - var(--safe-bot)) / 2);
+    --line-h:clamp(47px,6.3dvh,66px);
+    --tool-h:clamp(50px,7dvh,64px);
+    --gap:clamp(6px,1.2dvh,17px);
+    --slot:calc(var(--control-w) / 3);
+  }
+  #app[data-screen=free] {
+    --head:clamp(66px,10dvh,112px);
+    --line-h:0px;
+    --slot:calc(var(--control-w) / 6);
+  }
+  #app:is([data-screen=story],[data-screen=free]) #content {
+    display:grid;
+    justify-content:center;
+    grid-template-columns:var(--control-w);
+    grid-template-rows:var(--topbar) calc(var(--frame-y) - var(--topbar) - var(--line-h)) var(--line-h) var(--frame-h) auto;
+  }
+  #app:is([data-screen=story],[data-screen=free]) .shelf {
+    position:static;
+    grid-column:1;
+    width:100%;
+    min-width:0;
+    gap:0;
+  }
+  #app:is([data-screen=story],[data-screen=free]) .shelf.left {
+    grid-row:5;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto auto;
+    align-content:center;
+    align-self:center;
+    width:100%;
+    height:calc(var(--foot) - var(--tool-h) - 2 * var(--gap));
+    margin-top:var(--gap);
+    margin-bottom:calc(var(--safe-bot) + var(--tool-h) + var(--gap));
+    padding:6px max(2vw,7px);
+    background:linear-gradient(90deg,#23120fe8,#402316ce,#23120fe8);
+    outline-offset:-5px;
+  }
+  .shelf.left h3, .swatchname { font:750 clamp(12px,2.8vw,15px)/1.3 Manrope; min-height:0; text-align:left }
+  .swatchname { grid-area:1/2; text-align:right; color:#f9ddb9 }
+  .shelf.left h3 { padding-left:6px }
+  .shelf.left .swatchname { padding-right:6px }
+  .wools { grid-area:2/1/3/3; grid-template-columns:repeat(8,minmax(0,1fr)); gap:0; justify-items:center; padding:4px 0 0 }
+  .swatch { width:min(10vw,6.1dvh,63px); height:min(10vw,6.1dvh,63px) }
+  .swatch::before { content:""; position:absolute; inset:-2px }
+  .swatch b { width:clamp(13px,3.6vw,18px); height:auto; aspect-ratio:1; font-size:clamp(9px,2.3vw,12px); bottom:-3%; right:-3% }
+  .swatch.want::after { inset:-3px }
+  #app:is([data-screen=story],[data-screen=free]) .shelf.right {
+    grid-row:2;
+    display:grid;
+    grid-template-columns:auto auto;
+    grid-auto-rows:auto;
+    align-content:center;
+    align-items:center;
+    justify-items:start;
+    column-gap:clamp(10px,3.4vw,32px);
+    margin:0 auto;
+    padding:0 1.6vw;
+    box-shadow:none;
+    background:none;
+    backdrop-filter:none;
+    outline:none;
+  }
+  .shelf.right .emblem { grid-area:1/1/4/2; width:clamp(56px,15vw,112px); height:clamp(40px,7dvh,75px) }
+  .shelf.right .tiny { grid-area:1/2; font-size:clamp(10px,2vw,13px) }
+  .shelf.right h3 { grid-area:2/2; font-size:clamp(20px,4.6vw,31px); text-align:left }
+  .shelf.right p { grid-area:3/2; width:auto; text-align:left; font-size:clamp(12px,2.3vw,17px); line-height:1.25; margin-top:.2em }
+  #prompt, #sub {
+    position:static;
+    grid-area:3/1;
+    width:100%;
+    text-align:center;
+    align-items:center;
+    justify-content:center;
+    font-size:clamp(13px,2.65vw,17px);
+    align-self:center;
+    justify-self:center;
+  }
+  #prompt .line { padding:.5em .85em; gap:.6em; min-height:41px; font-size:inherit }
+  #sub { grid-row:2; line-height:1.32 }
+  #sub button { padding:.45em .6em; font-size:inherit }
+  #app[data-screen=story] #content:has(#sub:not(:empty)) .shelf.right > :not(.tool) { visibility:hidden }
+  #app[data-screen=free] .shelf.right { justify-content:space-between }
+  #app[data-screen=free] .shelf.right h3 { grid-area:1/1; font-size:clamp(17px,4.6vw,28px) }
+  .motifpick { grid-area:1/2; width:auto; gap:clamp(4px,1.25vw,12px); flex-wrap:nowrap }
+  .motifpick button { width:clamp(41px,11vw,64px); height:clamp(41px,11vw,62px); padding:5px; box-shadow:inset 0 0 0 1px #ffe7cf4f }
+  .motifpick svg { width:92%; height:92% }
+  .shelf.right .tool {
+    position:absolute;
+    top:calc(var(--frame-y) + var(--frame-h) + (100dvh - var(--frame-y) - var(--frame-h) - var(--safe-bot) + var(--foot)) / 2 - var(--tool-h));
+    left:calc((100vw + var(--control-w)) / 2 - var(--slot) * var(--cell) + 2.5px);
+    width:calc(var(--slot) - 5px);
+    height:var(--tool-h);
+    --cell:1;
+    flex-direction:column;
+    justify-content:center;
+    gap:3px;
+    font-size:clamp(12px,2.75vw,16px);
+    line-height:1.08;
+    padding:3px;
+    background:#321c14e8;
+    box-shadow:inset 0 0 0 1px #f2d5af49,0 4px 11px #19080655;
+  }
+  .shelf.right .tool:nth-last-child(2) { --cell:2 }
+  .shelf.right .tool:nth-last-child(3) { --cell:3 }
+  .shelf.right .tool:nth-last-child(4) { --cell:4 }
+  .shelf.right .tool:nth-last-child(5) { --cell:5 }
+  .shelf.right .tool:nth-last-child(6) { --cell:6 }
+  .shelf.right .tool.strong { background:linear-gradient(#922d2a,#681a1d) }
+  .shelf.right .tool[aria-pressed=true] { background:#245253; box-shadow:inset 0 0 0 1px #e3c5a4 }
+  .shelf.right .tool svg { width:clamp(18px,4.7vw,24px); height:clamp(18px,4.7vw,24px) }
+  #app[data-screen=free] .tool { font-size:clamp(10.5px,2.66vw,15px) }
+
+  /* Questions retain the illustration. The choices sit below its focal area. */
+  #app:is([data-screen=ram],[data-screen=end]) {
+    --frame-w:min(137vw,118dvh,(100dvh - var(--topbar) - var(--safe-bot) - 108px) * 16 / 9);
+    --frame-y:min((100dvh - var(--frame-h) + var(--topbar) - var(--safe-bot) - 10dvh) / 2,100dvh - var(--safe-bot) - var(--frame-h) * .84 - 165px);
+  }
+  .question { width:96%; left:2%; bottom:auto; top:calc(var(--frame-y) + var(--frame-h) * .84); gap:clamp(10px,2dvh,26px) }
+  .question h2 { font-size:clamp(20px,4.8vw,32px); padding:.48em .74em }
+  #app[data-screen=end] .actions {
+    display:grid;
+    width:min(92vw,560px);
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+  #app[data-screen=end] .leather { padding:.8em .4em; font-size:clamp(13px,3.45vw,18px); gap:.5em; min-height:45px }
+  #app[data-screen=end] .leather:last-child { grid-column:auto }
+  .patches { gap:2.4vw }
+  .patch canvas { width:min(29vw,227px); height:auto; aspect-ratio:15/8.2 }
+  .patch b { width:clamp(19px,4.9vw,28px); font-size:clamp(12px,2.4vw,17px) }
+  #overlay { padding:max(12px,env(safe-area-inset-top)) 12px var(--safe-bot); align-items:safe center }
+  .sheet { width:min(94vw,635px); gap:clamp(11px,1.85dvh,23px); padding:clamp(19px,5.6vw,45px) }
+  .sheet h2 { font-size:clamp(24px,5.8vw,40px) }
+  .sheet p { font-size:clamp(14px,3.65vw,18px); line-height:1.45 }
+  .sheet .tiny { font-size:clamp(11px,2.7vw,14px) }
+  .sheet input { max-width:100%; min-width:0; font-size:clamp(22px,5.4vw,28px) }
+  .sheet .actions { gap:10px; width:100% }
+  .sheet .actions .leather { font-size:clamp(14px,3.4vw,17px); padding:.95em 1.2em }
+  .sheet .puzzle { max-width:100%; max-height:31dvh }
+  .sheet.result { grid-template-columns:minmax(0,1fr); width:min(94vw,620px) }
+  .sheet.result > div { width:100%; gap:clamp(8px,1.2dvh,16px) }
+  .sheet.result .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:8px }
+  .result .actions button { width:100%; min-height:48px; height:100%; padding:.76em .7em }
+  .result .actions button:only-child, .result .actions button:last-child:nth-child(odd) { grid-column:1/-1 }
+  .sheet.result #preview { max-height:38dvh; max-width:100%; object-fit:contain }
+  #player { background:linear-gradient(#160c09,#2a160f 54%,#150b08) }
+  #film { width:100%; height:min(56.25vw,65dvh); inset:calc(48% - min(28.125vw,32.5dvh)) 0 auto }
+  #filmSub { width:min(92vw,670px); top:calc(48% + min(28.125vw,32.5dvh) + 2.5dvh); bottom:auto; font-size:clamp(15px,3.55vw,20px); line-height:1.65 }
+  #filmSub span { background:none; padding:0 }
+}
+@media (max-aspect-ratio:11/10) and (max-height:750px) {
+  #app[data-screen=story] .shelf.right .tiny { display:none }
+  #app[data-screen=story] .shelf.right p { font-size:11.5px }
+  #app[data-screen=story] .shelf.right h3 { font-size:18px }
+  #app[data-screen=story] #sub button { font-size:12.5px; padding:.22em .5em }
+  #app[data-screen=story] #sub { line-height:1.25 }
+  .question { gap:10px }
+  .question h2 { font-size:clamp(19px,4.3vw,25px) }
+  #app[data-screen=end] .leather { min-height:44px; padding-block:.58em }
+  .sheet.result #preview { max-height:32dvh }
+  .sheet .actions .leather { padding:.75em 1em }
+  .sheet.result .actions .leather { padding:.65em .5em }
+}
+@media (max-aspect-ratio:11/10) and (max-width:364px) {
+  #system .disc { min-width:40px; width:40px; min-height:40px; height:40px }
+  #system .platform { padding-inline:.7em; min-height:40px; font-size:11px }
+  .sheet .actions .leather { font-size:13px }
+}

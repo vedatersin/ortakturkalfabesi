@@ -1,0 +1,38 @@
+.patch.hint {
+  rotate:0deg;
+  outline:2px dashed var(--milk);
+  outline-offset:4px;
+  box-shadow:0 0 0 7px #391809e0,0 6px 16px #1c0707;
+}
+.patches:has(.hint) .patch:not(.hint){filter:brightness(.65)}
+#app[data-screen=ram] .question h2{ text-wrap:balance }
+
+/* Artwork and label share a single tap target and keyboard stop. */
+.sheet:has(.puzzleAction){width:min(94vw,468px)}
+.sheet .puzzleAction {
+  display:grid;
+  justify-items:center;
+  gap:clamp(10px,2dvh,20px);
+  width:100%;
+  border-radius:6px;
+  font-size:clamp(15px,1.2vw,18px);
+}
+.sheet .puzzleAction:focus-visible{outline:none}
+.sheet .puzzleAction:focus-visible span{outline:3px double var(--milk);outline-offset:4px}
+.sheet .puzzleAction .puzzle {
+  width:min(250px,65vw);
+  height:min(224px,31dvh);
+  filter:drop-shadow(0 5px 4px #15090478);
+}
+.puzzleAction .leather{font-size:inherit;min-width:min(228px,72vw);padding:1em}
+.puzzleAction #turn{transition:transform .44s cubic-bezier(.25,.8,.35,1.25)}
+.puzzleAction:disabled{opacity:1}
+.puzzleAction:disabled .leather{background:linear-gradient(#255152,#153338)}
+.braidHint{animation:showBraidHint .4s ease-out}
+@keyframes showBraidHint{0%,60%{opacity:0}100%{opacity:1}}
+@media(max-height:460px) and (orientation:landscape){
+  .sheet:has(.puzzleAction){padding:16px 28px;gap:6px}
+  .sheet .puzzleAction{gap:6px}
+  .sheet .puzzleAction .puzzle{height:clamp(74px,calc(100dvh - 212px),162px)}
+  .puzzleAction .leather{padding:.65em 1em}
+}

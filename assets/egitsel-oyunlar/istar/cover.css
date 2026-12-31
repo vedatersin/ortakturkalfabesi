@@ -1,0 +1,160 @@
+/* The crossbeam and wordmark are one piece of the illustration.
+   The controls fit between the uprights, above the woven star. */
+#app[data-screen=home]{
+  --cream:#fff1d6;
+  --unit:min(1.12vw, 1.77683dvh);
+  --warp:calc(var(--unit) * 34);
+  --thread:repeating-linear-gradient(2deg, #3e110432 0 1px, #ffe4b614 1px 2px, transparent 2px 3px),
+           repeating-linear-gradient(92deg, transparent 0 2px, #160f061e 2px 3px);
+  background:#0c2329;
+}
+#app[data-screen=home]::before{
+  inset:-10%;background:url(assets/istar-tezgah.webp?v=7) center / cover;
+  filter:blur(32px) brightness(.42);
+}
+#app[data-screen=home] :is(.room,.shade){display:none}
+#app[data-screen=home] #stage,#app[data-screen=home] #content{
+  position:absolute;inset:0;transform:none;width:100%;height:100%;box-shadow:none;
+}
+#app[data-screen=home] #stage{aspect-ratio:auto}
+#app[data-screen=home] #dust{z-index:4;opacity:.46}
+.coverScene{
+  width:calc(100 * var(--unit));aspect-ratio:1672/941;
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 34px #10080088;
+}
+.coverScene picture,.coverScene img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.coverScene .inscription{
+  position:absolute;inset:5% 26% auto;width:48%;height:18%;
+}
+.inscription button{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:help}
+.inscription button:focus-visible{outline-color:#ffe9c3;border-radius:4px}
+.inscription span{
+  position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;
+}
+#app[data-screen=home] #system{gap:clamp(4px,.65vw,11px)}
+#app[data-screen=home] #system :is(.disc,.platform){
+  color:var(--cream);background:#19140ed9;
+  box-shadow:0 2px 5px #170a0655,inset 0 0 0 1px #f7e3c458;
+}
+#app[data-screen=home] #system :is(.disc,.platform):hover{background:#13343b}
+#app[data-screen=home] #sub{
+  inset:auto 10% 6%;width:80%;font:650 clamp(13px,1.3vw,22px)/1.42 Manrope,sans-serif;
+}
+#app[data-screen=home] #sub button,#app[data-screen=home] #notice{
+  background:#10262aee;border:1px solid #f8d3a289;padding:.59em 1.15em;
+}
+#app[data-screen=home] #notice{bottom:8%;text-align:center;font-size:clamp(14px,1.3vw,22px)}
+.coverMenu{
+  position:absolute;top:calc(50% - 1.55 * var(--unit));left:calc(50% + .46 * var(--unit));
+  width:var(--warp);transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;gap:calc(1.05 * var(--unit));align-items:center;
+  color:var(--cream);white-space:nowrap;font-size:var(--unit);
+}
+.coverMenu button{font-family:Manrope,sans-serif;font-weight:700;text-shadow:0 1px 3px #291005}
+.coverMenu :is(.start,.hmenu,.replay){filter:drop-shadow(0 4px 3px #200c078f);position:relative}
+.coverMenu button:focus-visible{outline:3px solid #fff8e9;outline-offset:2px}
+/* The skein rests against a band of madder-red weft. */
+.coverMenu .start{
+  --ball:max(44px,6.55em);
+  height:var(--ball);width:95%;
+  display:flex;align-items:center;justify-content:space-between;
+  isolation:isolate;padding:0 2.75em 0 0;
+}
+.coverMenu .start::before,.coverMenu .start::after{content:'';position:absolute;z-index:-1}
+.coverMenu .start::before{
+  inset:5% 0 5% 8%;
+  background:var(--thread),linear-gradient(108deg,#63141e,#a6272c 35%,#9b2222 78%,#761519);
+  clip-path:polygon(0 0,100% 0,98% 18%,100% 28%,96% 50%,100% 72%,98% 82%,100% 100%,0 100%);
+  box-shadow:inset 0 2px #ef9d7385,inset 0 -3px 3px #460611;
+}
+.coverMenu .start::after{inset:14% 5% 14% 12%;border-block:1.5px dashed #ffcb9ba3}
+.coverMenu .start canvas{
+  width:var(--ball);height:var(--ball);flex:none;display:block;
+  filter:drop-shadow(2px 3px 3px #370406bb);transition:rotate .46s;
+}
+.coverMenu .start span{font:600 max(16px,2.08em)/1 Fraunces,serif;text-shadow:0 2px 4px #460512}
+.coverMenu .start[data-act=continue] span{font-size:max(14px,1.91em)}
+.coverMenu .start svg{width:max(12px,1.42em);height:auto;fill:currentColor;stroke-width:1.3}
+.coverMenu .start:is(:hover,:focus-visible){filter:brightness(1.12) drop-shadow(0 4px 4px #250b06b0)}
+.coverMenu .start:is(:hover,:focus-visible) canvas{rotate:-29deg}
+.coverMenu .hmenu,.coverMenu .replay{
+  width:100%;display:flex;align-items:stretch;
+  background:var(--thread),linear-gradient(115deg,#143841,#1d4a50 39%,#12343c);
+  outline:1px dashed #ffe2ac88;outline-offset:-5px;
+  border-radius:3px;box-shadow:inset 0 1px 1px #fad4999c,inset 0 -2px #0b2228;
+}
+.coverMenu .hmenu button,.coverMenu .replay button{
+  display:flex;align-items:center;justify-content:center;gap:.56em;
+  flex:1;min-height:max(40px,3.44em);
+  font-size:max(12px,1.26em);text-shadow:0 1px 2px #0008;
+}
+.coverMenu :is(.hmenu,.replay) button+button{border-left:1px solid #fcebc052}
+.coverMenu :is(.hmenu,.replay) button:is(:hover,:focus-visible){background:#ffe0b51a;translate:none}
+.coverMenu .hmenu svg,.coverMenu .replay svg{color:#f8d8ae;stroke-width:1.7}
+.coverMenu .replay{
+  width:83%;background:var(--thread),linear-gradient(105deg,#462312,#6a361e 54%,#452214);
+  box-shadow:inset 0 1px 1px #fbd4999c,inset 0 -2px #311505;
+}
+.coverMenu .replay button{min-height:max(36px,3.04em);font-size:max(11px,1.09em)}
+.coverMenu .replay svg{width:1.16em;height:1.16em}
+@media (prefers-reduced-motion:no-preference){
+  .coverMenu .start canvas{animation:rollIn .87s cubic-bezier(.26,.8,.4,1) both}
+  @keyframes rollIn{from{transform:translateX(-70%) rotate(-85deg);opacity:0}65%{opacity:1}82%{transform:translateX(5%) rotate(4deg)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.coverMenu .start canvas{transition:none}}
+/* Narrow, horizontal screens still keep the title and the kilim exposed. */
+@media (min-aspect-ratio:6/5) and ((max-height:520px) or (max-width:850px)){
+  #app[data-screen=home]{--warp:calc(38 * var(--unit))}
+  #app[data-screen=home] #system{inset:6px 1.3vw auto}
+  #app[data-screen=home] #system .platform{font-size:11px;min-height:35px;padding-inline:.7em;gap:5px}
+  #app[data-screen=home] #system .disc{min-height:34px;min-width:34px;width:34px;height:34px}
+  .coverMenu{gap:max(5px,1em)}
+  .coverMenu .start{--ball:max(40px,6.9em);padding-right:2.15em}
+  .coverMenu .start span{font-size:max(14px,2.32em)}
+  .coverMenu .start[data-act=continue] span{font-size:max(12px,2.13em)}
+  .coverMenu .hmenu button,.coverMenu .replay button{min-height:max(33px,3.15em);font-size:max(10px,1.52em);gap:.32em}
+  .coverMenu .replay{width:90%}
+}
+@media (min-aspect-ratio:6/5) and ((max-height:360px) or (max-width:650px)){
+  .coverMenu .hmenu svg,.coverMenu .replay svg{display:none}
+}
+/* On portrait screens the actions sit beneath the foot beam. */
+@media (aspect-ratio < 6/5){
+  #app[data-screen=home]{
+    --cap:max(57px,calc(env(safe-area-inset-top) + 52px));
+    --foot:max(10px,env(safe-area-inset-bottom));
+    --unit:min(2.5vw,1.58dvh,17px);
+    --warp:min(91vw, calc(36 * var(--unit)), 620px);
+    --hero:calc(100dvh - var(--cap) - var(--foot) - max(150px,17 * var(--unit)));
+  }
+  #app[data-screen=home] #content:has(.replay){
+    --hero:calc(100dvh - var(--cap) - var(--foot) - max(174px,19.5 * var(--unit)));
+  }
+  #app[data-screen=home]::before{
+    inset:0;filter:none;background:repeating-linear-gradient(89deg,#19435317 0 1px,transparent 1px 4px),
+      repeating-linear-gradient(7deg,#00121a44 0 1px,transparent 1px 3px),radial-gradient(ellipse at 55% 30%,#213f42,#071922 86%);
+  }
+  #app[data-screen=home] #system{top:max(6px,env(safe-area-inset-top))}
+  #app[data-screen=home] #system .disc{width:40px;height:40px;min-width:40px;min-height:40px}
+  #app[data-screen=home] #system .platform{font-size:12px}
+  #app[data-screen=home] #content{
+    padding:var(--cap) 0 var(--foot);
+    display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+  }
+  .coverScene,.coverMenu{position:relative;inset:auto;transform:none;flex:none}
+  .coverScene{width:min(108vw,calc(var(--hero) * 1.77683))}
+  .coverMenu{gap:max(7px,.95em);margin:1em 0}
+  .coverMenu .start{--ball:max(50px,6em)}
+  .coverMenu .start span{font-size:max(18px,2.13em)}
+  .coverMenu .start[data-act=continue] span{font-size:max(16px,1.9em)}
+  .coverMenu .hmenu button,.coverMenu .replay button{font-size:max(13px,1.4em);min-height:max(43px,3.2em)}
+  .coverMenu .replay{width:89%}
+  #app[data-screen=home] #sub{inset:31% 3% auto;width:94%;font-size:clamp(13px,3vw,18px)}
+  #app[data-screen=home] #notice{inset:42% auto auto 50%;width:max-content}
+}
+@media (max-aspect-ratio:4/5){
+  .coverScene{width:min(101vw,calc(var(--hero) * .80028));aspect-ratio:1122/1402}
+  .coverScene .inscription{inset:4% 17% auto;width:66%;height:13%}
+  #app[data-screen=home] #sub{top:46%}
+}

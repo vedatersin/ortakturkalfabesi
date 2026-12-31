@@ -1,0 +1,116 @@
+#app[data-screen=loom] #stage{display:none}
+#studio{position:absolute;inset:0;background:#1d100b;isolation:isolate;overflow:hidden}
+#world{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none;touch-action:none;cursor:grab}
+#world:active{cursor:grabbing}
+#studio:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#12070400 53%,#19040040 82%,#100400aa 112%),linear-gradient(to top,#1c0a0394,transparent 12%,transparent 87%,#12080577)}
+#loomHud{position:absolute;inset:0;pointer-events:none;z-index:3;--leather:linear-gradient(115deg,#301a10f5,#23130ff2);--ivory:#fff2d7;--edge:#f9dbab57;color:var(--ivory)}
+#loomHud button{pointer-events:auto}
+#loomHud .loomTitle,.skeins,.cameraTools,.loomTools,.cue{position:absolute;display:flex;align-items:center;background:var(--leather);box-shadow:inset 0 0 0 1px var(--edge),0 6px 12px #17040150;border-radius:10px}
+#loomHud .loomTitle{top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:10px 21px 12px;gap:20px;white-space:nowrap;overflow:hidden}
+#loomChapter{font:600 clamp(18px,1.55vw,26px)/1.2 Fraunces}
+#loomRows{color:#e7c7a5;font-size:clamp(12px,1.05vw,18px);font-weight:700}
+.loomTitle i{position:absolute;bottom:0;left:0;right:0;height:4px;background:#aa8c7833}
+.loomTitle em{height:100%;display:block;background:#d7835f}
+.skeins,.cameraTools,.loomTools{top:50%;transform:translateY(-50%);flex-direction:column;gap:clamp(5px,1.2vh,14px);padding:clamp(10px,1vw,22px);outline:1px dashed #ffdab83d;outline-offset:-6px}
+.skeins{left:1.55vw;min-width:10.8vw}
+.skeins h3{font:600 clamp(15px,1.32vw,23px) Fraunces;margin:4px 0;text-align:center}
+.skeinGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:min(1.75vh,1.1vw) min(1.4vh,1vw);margin:.32em 0}
+.thread-ball{display:block;position:relative;border-radius:50%;width:clamp(32px,min(3.8vw,8.5vh),78px);aspect-ratio:1}
+.thread-ball canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 2px #120908bd)}
+.thread-ball b{position:absolute;right:-5%;bottom:-6%;display:grid;place-items:center;min-width:1.57em;aspect-ratio:1;border-radius:50%;background:#281306;border:1px solid #fff4d6a6;font:700 clamp(10px,.76vw,15px) Manrope}
+.thread-ball.want,.thread-ball[aria-pressed=true]{outline:2px dashed #fff2d7;outline-offset:3px}
+.thread-ball[aria-pressed=true]{outline-style:solid}
+#hue{font-size:clamp(11px,1.05vw,16px);font-weight:700;margin:4px auto;color:#f3d2ad;text-align:center}
+.cameraTools,.loomTools{right:1.6vw;padding:9px;gap:3px;width:clamp(76px,6.4vw,122px)}
+.cameraTools{top:auto;bottom:calc(50% + min(5vh,40px));transform:none}
+.loomTools{top:calc(50% - min(3vh,22px));transform:none}
+.loom-action{min-height:clamp(36px,7.2vh,75px);width:100%;display:flex;align-items:center;gap:.3em;justify-content:center;flex-direction:column;font:650 clamp(11px,.88vw,17px) Manrope;border-radius:6px}
+.loom-action svg{width:1.94em;height:1.94em}
+.loom-action[aria-pressed=true],.loom-action:hover{background:#6a3627}
+#studio[data-view=look] .skeins,#studio[data-view=look] .loomTools,#studio[data-view=done] .skeins{display:none}
+#studio[data-view=look] .cameraTools{top:50%;transform:translateY(-50%);bottom:auto}
+.cue{left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));gap:12px;padding:6px 18px 6px 10px;text-align:center;max-width:72%;width:max-content;font:650 clamp(14px,1.15vw,21px)/1.3 Manrope}
+.cue button{display:flex;gap:7px;justify-content:center;align-items:center;min-height:38px;min-width:38px;border-radius:6px}
+.cue button:hover{background:#63392d}
+.press{font:750 1em Manrope;background:#842931;padding:0 .86em;white-space:nowrap}
+#studio #sub{position:absolute;bottom:calc(78px + env(safe-area-inset-bottom));font:500 clamp(13px,1.15vw,20px)/1.4 Manrope;width:54%;left:23%}
+#studio #sub button{padding:.42em .84em;max-width:100%;font-size:inherit}
+#studio #sub:empty{display:none}
+#studio[data-phase=beat] #sub{bottom:auto;top:12%}
+#studio #sub,#studio #sub button{pointer-events:none}
+#pinStart,#pinEnd,#pinBeat{position:absolute;display:grid;place-items:center;width:38px;height:38px;transform:translate(-50%,-50%);z-index:2;pointer-events:none;color:#fff7d7}
+#pinStart:before,#pinEnd:before,#pinBeat:before{content:'';position:absolute;box-sizing:border-box;width:19px;height:19px;border-radius:50%;border:3px solid #fff8e4;background:#722227cf;box-shadow:0 1px 7px 2px #2c0904db,0 0 0 4px #ffefd224}
+#pinEnd:before{height:22px;width:22px;outline:1px dashed #ffe7c3;outline-offset:4px}
+#pinStart{color:transparent}
+#pinStart:before,#pinBeat:before{width:38px;height:38px;border:1px solid #ffe7d0;background:#29160cee;bottom:calc(100% + 8px);content:'→';color:#fff5da;display:grid;place-items:center;font:700 22px Manrope}
+#pinStart[data-dir=left]:before{content:'←'}
+#pinBeat:before{content:'↓';bottom:-24px;left:calc(50% + min(6.7vw,110px))}
+#pinStart.low:before{top:calc(100% + 10px)}
+#loomLoad{z-index:4;position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:1em;background:radial-gradient(ellipse at 50% 32%,#47231a,#170f0c);text-align:center;font:600 clamp(21px,2vw,30px) Fraunces;padding:9vw}
+#studio[data-ready=true] #loomLoad{display:none}
+#sampleRug{width:min(380px,73vw);max-height:37dvh;object-fit:contain}
+.tips{font-size:clamp(14px,1.18vw,18px);line-height:1.44;text-align:left;padding-left:1.25em;margin:0}.tips li+li{margin-top:.5em}
+#app[data-screen=loom] #notice{bottom:17%;width:max-content;max-width:70%}
+@media(min-aspect-ratio:11/10) and (max-height:590px){
+ .cameraTools,.loomTools{gap:2px;width:67px;right:1vw;padding:5px;outline:none}
+ .cameraTools{bottom:calc(50% + 11px)}.loomTools{top:calc(50% - 3px)}
+ .loom-action{min-height:clamp(29px,8.4dvh,46px);height:8.4dvh;gap:1px;font-size:10px}
+ .loom-action svg{width:17px;height:17px}
+ .thread-ball{width:clamp(25px,min(4.6vw,8.45vh),47px)}
+ .skeins{padding:8px;left:1vw;gap:2px}
+ .skeins h3{font-size:13px}#hue{font-size:10px}
+ #loomHud .loomTitle{top:4px;padding:6px 13px 9px}
+ #loomChapter{font-size:15px}
+ .cue{bottom:3px;padding:3px 9px;font-size:13px}.cue button{min-height:29px}
+ #studio #sub{bottom:42px;font-size:12px}
+ #pinStart:before,#pinBeat:before{width:29px;height:29px;font-size:16px;bottom:90%}
+}
+@media(max-aspect-ratio:11/10){
+ #studio{--bookTop:calc(max(12px,env(safe-area-inset-top)) + 53px);--bookBottom:calc(max(12px,env(safe-area-inset-bottom)) + 130px)}
+ #world{top:var(--bookTop);height:calc(100% - var(--bookTop) - var(--bookBottom))}
+ #studio:after{display:none}
+ #studio #loomHud{background:transparent}
+ #loomHud .loomTitle{top:max(10px,env(safe-area-inset-top));padding:6px 8px 8px;gap:1px;flex-direction:column;background:none;box-shadow:none}
+ #loomChapter{font-size:16px}#loomRows{font-size:11px}
+ #app[data-screen=loom] #system{top:max(10px,env(safe-area-inset-top));gap:4px}
+ #app[data-screen=loom] #system .disc{min-width:37px;width:37px;height:37px}
+ #app[data-screen=loom] #system .platform{padding:.45em .75em;min-height:38px}
+ .cameraTools,.loomTools,.skeins{flex-direction:row;outline:0;transform:none;top:auto;padding:4px;gap:0;bottom:max(8px,env(safe-area-inset-bottom))}
+ .cameraTools{right:1.5%;width:41%}.loomTools{left:1.5%;width:54%}
+ .loom-action{gap:3px;min-height:46px;font-size:clamp(9px,2.4vw,13px)}
+ .loom-action svg{width:1.86em;height:1.86em}
+ .skeins{left:0;right:0;justify-content:center;padding:0;gap:0;background:none;box-shadow:none;bottom:calc(64px + env(safe-area-inset-bottom))}
+ .skeins h3,#hue,.thread-ball b{display:none}
+ .skeinGrid{display:flex;justify-content:space-evenly;width:100%;max-width:680px}
+ .thread-ball{width:min(10vw,54px)}
+ .cue{font-size:clamp(12px,3vw,16px);padding:4px 8px 4px 4px;max-width:97%;gap:5px;bottom:calc(var(--bookBottom) - 14px)}
+ .cue button{min-height:31px;min-width:30px}.cue button svg{width:1.17em}
+ #studio #sub,#studio[data-phase=beat] #sub{font-size:clamp(12px,3vw,17px);left:5%;width:90%;top:calc(var(--bookTop) + 1px);bottom:auto}
+ #studio[data-view=look] .cameraTools{left:15%;width:70%;top:auto;bottom:5%;transform:none}
+ #pinStart:before,#pinBeat:before{width:26px;height:26px;font-size:15px;bottom:90%}
+ #pinEnd:before{width:15px;height:15px}
+ #studio[data-view=look] .cue{bottom:calc(5% + 65px)}
+ #app[data-screen=loom] #notice{bottom:24%}
+ #app[data-screen=free] .shelf.right .tool{font-size:clamp(9px,2.3vw,13px)}
+}
+
+
+@media(min-aspect-ratio:11/10){
+ #studio[data-zone=lower] #sub{bottom:auto;top:12%}
+ #studio[data-zone=upper] #sub{top:auto;bottom:max(65px,11%)}
+}
+@media(min-aspect-ratio:11/10) and (max-height:480px){
+ #studio[data-zone=upper] #sub{bottom:11%}
+}
+@media(min-aspect-ratio:11/10){
+ #studio[data-zone=upper][data-phase=beat] .loomTitle{left:clamp(112px,10.3vw,164px);transform:none}
+ #studio[data-zone=upper][data-phase=beat] #pinBeat:before{bottom:-25px}
+}
+@media(min-aspect-ratio:11/10) and (max-width:670px){
+ #studio[data-zone=upper][data-phase=beat] .loomTitle{left:106px;font-size:12px;gap:6px;padding:6px 8px 10px}
+ #studio[data-zone=upper][data-phase=beat] #loomChapter{font-size:14px}
+}
+
+#rowPattern{position:absolute;width:100%;height:11px;left:0;bottom:6px}
+#loomHud .loomTitle:has(#rowPattern:not([hidden])){padding-bottom:19px;min-width:min(31vw,410px);justify-content:space-between}
+@media(max-aspect-ratio:11/10){#loomHud .loomTitle:has(#rowPattern:not([hidden])){min-width:33vw;padding-bottom:17px;top:2px}}
