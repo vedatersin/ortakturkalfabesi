@@ -3,6 +3,33 @@
   const root = document.querySelector('.vm');
   const find = selector => root.querySelector(selector);
   const box = find('.vm-cinema');
+  const library = find('.vm-library');
+  const filters = find('.vm-filters');
+  const groups = [...library.querySelectorAll('.vm-shelf')];
+  const cards = [...library.querySelectorAll('[data-video]')];
+  const first = find('.vm-first');
+
+  function filter(id) {
+    library.classList.toggle('is-filtered',id !== 'all');
+    for (const shelf of groups) shelf.hidden = id !== 'all' && shelf.id !== id;
+    for (const tab of filters.querySelectorAll('button')) {
+      tab.setAttribute('aria-pressed', String(tab.dataset.filter === id));
+    }
+    const total = cards.filter(card => !card.closest('[hidden]')).length;
+    find('#vm-results').textContent = total + ' video gösteriliyor.';
+  }
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('[data-filter]');
+    if (button) filter(button.dataset.filter);
+  });
+  filters.hidden = false;
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('.vm-shelf[hidden]')) {
+      filter('all');
+      target.scrollIntoView();
+    }
+  });
   if (!box?.showModal) return;
 
   const media = find('.vm-media');
@@ -11,9 +38,8 @@
   const auto = find('#vm-next');
   const go = find('.vm-go');
   const tally = find('.vm-tally');
-  const cards = Array.from(root.querySelectorAll('[data-video]'));
-  const items = cards.map((card, index) => {
-    const film = card.hasAttribute('data-track');
+  const items = cards.map(card => {
+    const film = !card.classList.contains('vm-lesson');
     const title = card.querySelector('strong').textContent;
     const sub = card.querySelector('small').textContent;
     const letter = card.querySelector('.vm-char')?.textContent;
@@ -22,25 +48,39 @@
     button.title = letter ? letter + ' · ' + title : title;
     button.setAttribute('aria-label', button.title);
     if (letter) {
-      button.classList.add(...Array.from(card.classList).filter(name=>name!=='vm-stamp'));
+      button.classList.add(...Array.from(card.classList).filter(name=>!['vm-lesson','vm-card'].includes(name)));
       button.textContent = letter;
     } else {
       const image = card.querySelector('img').cloneNode();
       image.alt = '';
+      image.loading = 'lazy';
       button.append(image);
     }
-    button.addEventListener('click', () => show(index));
+    button.addEventListener('click', () => show(queue.indexOf(entry)));
     stops.append(button);
+    const entry = {card, button, film, title, sub, letter, id:card.dataset.video};
     card.setAttribute('aria-haspopup','dialog');
     card.addEventListener('click', event => {
       if (event.metaKey || event.shiftKey || event.altKey || event.ctrlKey || event.button) return;
       event.preventDefault();
-      show(index);
+      start(entry,items.filter(item=>!item.card.closest('[hidden]')));
     });
-    return {card, button, film, title, sub, letter, id:card.dataset.video};
+    return entry;
   });
 
+  let queue = items;
   let current = -1;
+  function start(entry,list) {
+    queue = list;
+    items.forEach(item => { item.button.hidden = !queue.includes(item); });
+    show(queue.indexOf(entry));
+  }
+  first.setAttribute('aria-haspopup','dialog');
+  first.addEventListener('click', event => {
+    if (event.metaKey || event.shiftKey || event.altKey || event.ctrlKey || event.button) return;
+    event.preventDefault();
+    start(items[0], items.filter(item => item.card.closest('#cizgi')));
+  });
   let pendingNext = 0;
   let flight;
   let trackChanges;
@@ -63,8 +103,8 @@
     });
     tally.hidden = !seen.size;
     tally.textContent = seen.size === items.length
-      ? 'Yedi videoyu da izledin. Mektup yerine ulaştı!'
-      : '7 videodan ' + seen.size + ' tanesini izledin.';
+      ? 'Tüm videoları izledin!'
+      : items.length + ' videodan ' + seen.size + ' tanesini izledin.';
   }
   markSeen();
 
@@ -97,7 +137,7 @@
   function schedule() {
     clearTimeout(pendingNext);
     end.classList.remove('vm-counting');
-    if (end.hidden || !auto.checked || !box.open || document.hidden || current >= items.length-1) return;
+    if (end.hidden || !auto.checked || !box.open || document.hidden || current >= queue.length-1) return;
     end.classList.add('vm-counting');
     pendingNext = setTimeout(() => show(current+1), 5000);
   }
@@ -105,16 +145,16 @@
   document.addEventListener('visibilitychange',schedule);
 
   function finish(entry) {
-    if (!box.open || items[current] !== entry || !end.hidden) return;
+    if (!box.open || queue[current] !== entry || !end.hidden) return;
     seen.add(entry.id);
     remember();
     markSeen();
     if (document.fullscreenElement) document.exitFullscreen?.().catch(()=>{});
-    const next = items[current+1];
-    end.querySelector('small').textContent = next ? 'Sıradaki video' : 'Mektup yerine ulaştı';
+    const next = queue[current+1];
+    end.querySelector('small').textContent = next ? 'Sıradaki video' : 'İzleme tamamlandı';
     end.querySelector('h3').textContent = next
         ? (next.letter ? next.letter+' · ' : '') + next.title
-        : (seen.size===items.length ? 'Yedi videoyu da izledin!' : 'Son mektubu açtın!');
+        : (seen.size===items.length ? 'Tüm videoları izledin!' : 'Tebrikler!');
     go.textContent = next ? 'Sıradakini izle' : 'Videolara dön';
     end.hidden = false;
     media.inert = true;
@@ -126,7 +166,12 @@
     clearTimeout(pendingNext);
     trackChanges?.disconnect();
     trackChanges = null;
-    media.querySelector('video')?.pause();
+    const player = media.querySelector('video');
+    if (player) {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    }
     media.replaceChildren(); // Discard the lesson's audio context along with its iframe.
     release?.();
     release = null;
@@ -151,12 +196,15 @@
     video.controls = video.playsInline = true;
     video.setAttribute('aria-label',entry.title);
     video.src = entry.card.href;
-    const track = document.createElement('track');
-    track.kind = 'captions';
-    track.srclang = 'tr';
-    track.label = 'Türkçe';
-    track.src = entry.card.dataset.track;
-    video.append(track);
+    let track;
+    if (entry.card.dataset.track) {
+      track = document.createElement('track');
+      track.kind = 'captions';
+      track.srclang = 'tr';
+      track.label = 'Türkçe';
+      track.src = entry.card.dataset.track;
+      video.append(track);
+    }
     media.append(video);
     video.addEventListener('ended',()=>finish(entry));
     video.addEventListener('error',()=>{ if(video.isConnected) failed(entry); });
@@ -164,19 +212,21 @@
     // Only in that case, use a seekable copy of the same video and preserve captions.
     const canSeekToEnd=()=>video.seekable.length && video.seekable.end(video.seekable.length-1)>=video.duration-.1;
     video.addEventListener('loadedmetadata',async()=>{
-      if (location.protocol === 'file:' || canSeekToEnd()) return;
+      if (!video.isConnected || location.protocol === 'file:' || canSeekToEnd()) return;
       try {
-        const response = await fetch(video.src,{cache:'force-cache'});
+        const copy = new AbortController();
+        release = () => copy.abort();
+        const response = await fetch(video.src,{cache:'force-cache',signal:copy.signal});
         if (response.status!==200 || !response.headers.get('content-type')?.startsWith('video/mp4')) return;
         const blob=await response.blob();
         if (!video.isConnected || !blob.size || video.ended || canSeekToEnd()) return;
         const playing=!video.paused;
-        const pos=video.currentTime, speed=video.playbackRate, captions=track.track.mode;
+        const pos=video.currentTime, speed=video.playbackRate, captions=track?.track.mode;
         const url=URL.createObjectURL(blob);
         release=()=>URL.revokeObjectURL(url);
         video.src=url;
         video.currentTime=pos;
-        video.addEventListener('loadedmetadata',()=>{video.playbackRate=speed;track.track.mode=captions;},{once:true});
+        video.addEventListener('loadedmetadata',()=>{video.playbackRate=speed; if (track) track.track.mode=captions;},{once:true});
         if (playing) video.play().catch(()=>{});
       } catch { /* Leave the original stream playing if the copy is unavailable. */ }
     },{once:true});
@@ -212,28 +262,39 @@
   }
 
   function show(index) {
-    const entry=items[index];
+    const entry=queue[index];
     if (!entry) return;
-    const origin = box.open ? items[current].button : entry.card;
+    const origin = box.open ? queue[current].button : document.activeElement === first ? first : entry.card;
     const from=origin.getBoundingClientRect();
     empty();
     current=index;
     find('#vm-title').textContent=entry.letter ? entry.letter+' · '+entry.title : entry.title;
-    find('#vm-meta').textContent=(index+1)+' / '+items.length+' · '+entry.sub;
-    items.forEach(({button},i)=>{
+    find('#vm-meta').textContent=(index+1)+' / '+queue.length+' · '+entry.sub;
+    queue.forEach(({button},i)=>{
       if(i===index) button.setAttribute('aria-current','step');
       else button.removeAttribute('aria-current');
     });
     if (!box.open) box.showModal();
     box.scrollTop=0;
+    const target = entry.button.getBoundingClientRect();
+    const row = stops.getBoundingClientRect();
+    if (target.left < row.left || target.right > row.right) {
+      stops.scrollLeft += target.left - row.left - (row.width - target.width) / 2;
+    }
     if (entry.film) openFilm(entry);
     else openLesson(entry);
-    if (origin!==entry.button) fly(from,entry.button);
+    if (origin!==entry.button && from.width > 0) fly(from,entry.button);
   }
 
+  box.addEventListener('click',event=>{
+    if(event.target!==box) return;
+    const area=box.getBoundingClientRect();
+    if(event.clientX < area.left || event.clientX > area.right ||
+       event.clientY < area.top || event.clientY > area.bottom) box.close();
+  });
   find('.vm-close').onclick=()=>box.close();
   find('.vm-replay').onclick=()=>show(current);
-  go.onclick=()=>current<items.length-1 ? show(current+1) : box.close();
+  go.onclick=()=>current<queue.length-1 ? show(current+1) : box.close();
   // Dispose the lesson before the next paint, including native Escape and backdrop closes.
   new MutationObserver(()=>{
     if (box.open) return;

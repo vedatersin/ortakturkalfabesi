@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Videolar | Ortak Türk Alfabesi</title>
-<meta name="description" content="Dede Korkut’un çağrısını dinle, Ada’nın mavi zarfını aç. Ə, X, Q, Ñ ve Ū harflerini beş etkileşimli videoyla keşfet.">
+<meta name="description" content="Harflerin Yolculuğu çizgi filmlerini izle. Dede Korkut’la Ə, X, Q, Ñ ve Ū harflerinin ad alma hikâyelerini dinle, etkileşimli videolarda harfleri bul.">
+<meta property="og:image" content="https://vedatersin.github.io/ortakturkalfabesi/assets/film/dede-korkut/yolculuk.webp">
+<link rel="preload" href="../assets/film/dede-korkut/yolculuk.webp" as="image">
 <link rel="icon" href="../assets/img/brand/sekme.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/commissioner-latin-flar-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/bootstrap.min.css">
@@ -12,7 +14,7 @@
 <link rel="stylesheet" href="../assets/css/platform.css?v=123">
 <link rel="stylesheet" href="../assets/css/ust-menu.css?v=96">
 <link rel="stylesheet" href="../assets/css/ic-sayfa.css?v=87">
-<link rel="stylesheet" href="../assets/css/video-mektuplari.css?v=113">
+<link rel="stylesheet" href="../assets/css/video-mektuplari.css?v=124">
 
 </head>
 <body data-kok="../">
@@ -83,96 +85,156 @@
       <use href="#vm-star" transform="translate(58 44)" fill="#002e6c" opacity=".55"/>
       <use href="#vm-star" transform="translate(58 42)" fill="url(#vm-gold)" stroke="#f5b31a" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="vm-start" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M6 4.4c0-1.36 1.45-2.1 2.6-1.41l12.1 7.45a1.84 1.84 0 0 1 0 3.12L8.6 21.01C7.45 21.7 6 20.96 6 19.6Z"/>
+    </symbol>
+    <symbol id="vm-sun" viewBox="0 0 40 40">
+      <path fill="none" stroke="currentColor" stroke-width="2" d="m20 2 5.27 5.27h7.46v7.46L38 20l-5.27 5.27v7.46h-7.46L20 38l-5.27-5.27H7.27v-7.46L2 20l5.27-5.27V7.27h7.46Z"/>
+      <path fill="currentColor" d="m20 8 3 7 5.5-3.5L25 17l7 3-7 3 3.5 5.5L23 25l-3 7-3-7-5.5 3.5L15 23l-7-3 7-3-3.5-5.5L17 15Z"/>
+    </symbol>
   </defs>
 </svg>
-<section class="vm-sky" aria-labelledby="vm-h1">
-  <div class="vm-hills" aria-hidden="true"></div>
+<section class="vm-hero" aria-labelledby="vm-h1">
+  <img class="vm-art" src="../assets/film/dede-korkut/yolculuk.webp" width="1600" height="900" fetchpriority="high" alt="Bozkırda bir kız çocuğu taya sarılıyor. Dede Korkut elinde kopuzuyla onlara bakıyor.">
+  <svg class="vm-sky" aria-hidden="true" width="100%" height="100%">
+    <defs>
+      <pattern id="vm-pattern" width="104" height="104" patternUnits="userSpaceOnUse">
+        <path fill="none" stroke="currentColor" stroke-width="1.3" d="M52 0 26 26 0 52l26 26 26 26 26-26 26-26-26-26ZM15 15h74v74H15ZM0 0l15 15M89 15l15-15M0 104l15-15M89 89l15 15"/>
+        <use href="#vm-sun" x="28" y="28" width="48" height="48"/>
+      </pattern>
+    </defs>
+    <rect fill="url(#vm-pattern)" width="100%" height="100%"/>
+  </svg>
   <div class="kap">
-    <nav class="sayfa-yolu" aria-label="Sayfa yolu"><ol class="iz"><li><a href="../index.html">Ana sayfa</a></li><li aria-current="page">Videolar</li></ol></nav>
-    <header class="vm-heading">
-      <h1 id="vm-h1">Harflerin <span>Yolculuğu</span></h1>
-      <p>Dede Korkut’la yola çık, Ada’nın mavi zarfındaki beş harfi keşfet.</p>
-      <svg class="vm-seal" viewBox="0 0 202 110" aria-hidden="true">
-        <defs><path id="seal-ring" d="M17 55a38 38 0 1 1 76 0 38 38 0 1 1-76 0"/></defs>
-        <g fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="55" cy="55" r="51"/><circle cx="55" cy="55" r="46" stroke-width="1.4"/><circle cx="55" cy="55" r="31" stroke-width="2"/>
-        <path d="M94 38c40-28 62 30 105 1M94 51c40-28 62 30 105 1M94 64c40-28 62 30 105 1M94 77c40-28 62 30 105 1"/></g>
-        <text fill="currentColor" font-weight="760" font-size="10" letter-spacing=".7"><textPath href="#seal-ring" textLength="109" lengthAdjust="spacingAndGlyphs" startOffset="25%" text-anchor="middle">ORTAK TÜRK ALFABESİ</textPath></text>
-        <use href="#vm-star" fill="currentColor" transform="translate(55 54) scale(1.35)"/>
-        <path d="M32 86q24 14 46 0" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray=".6 7.2"/>
-      </svg>
-    </header>
-    <div class="vm-films">
-      <a class="vm-film" data-video="tanitim" id="tanitim" href="../assets/film/tanitim.mp4?v=meb-1445f1d3" data-track="../assets/film/tanitim.tr.vtt?v=rowan-85" aria-label="Dede Korkut’un Çağrısı, Tanıtım filmi · 3:04 · Videoyu aç">
-  <span class="vm-photo">
-    <img src="../assets/film/tanitim-dua.webp?v=bozkir-84" alt="Bengü taşın önünde Dede Korkut." width="1280" height="720" fetchpriority="high">
-    <span class="vm-duration">3:04</span>
-    <span class="vm-caption"><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.4c0-1.36 1.45-2.1 2.6-1.41l12.1 7.45a1.84 1.84 0 0 1 0 3.12L8.6 21.01C7.45 21.7 6 20.96 6 19.6Z"/></svg></span><span><small>Tanıtım filmi</small><strong>Dede Korkut’un Çağrısı</strong></span></span>
-  </span>
-</a>
-      <div class="vm-air" aria-hidden="true">
-        <svg viewBox="0 0 200 220" class="vm-route"><path d="M-5 134C42 137 93 83 55 75C15 67 45 177 134 125S181 72 208 71"/></svg>
-        <svg viewBox="0 0 116 86" class="vm-letter"><use href="#vm-envelope"/></svg>
-      </div>
-      <a class="vm-film" data-video="mavi-zarf" id="mavi-zarf" href="../assets/film/ortak-alfabe-nedir.mp4?v=meb-cb5fc3ce" data-track="../assets/film/ortak-alfabe-nedir.tr.vtt" aria-label="Mavi Zarfın Sırrı, Ortak Türk Alfabesi nedir? · 1:34 · Videoyu aç">
-  <span class="vm-photo">
-    <img src="../assets/film/harfler/ada.webp" alt="Ada, yıldızlı mavi zarfa bakıyor." width="1280" height="720" fetchpriority="high">
-    <span class="vm-duration">1:34</span>
-    <span class="vm-caption"><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.4c0-1.36 1.45-2.1 2.6-1.41l12.1 7.45a1.84 1.84 0 0 1 0 3.12L8.6 21.01C7.45 21.7 6 20.96 6 19.6Z"/></svg></span><span><small>Ortak Türk Alfabesi nedir?</small><strong>Mavi Zarfın Sırrı</strong></span></span>
-  </span>
-</a>
+    <p class="vm-kicker"><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#vm-sun"/></svg>Dede Korkut Çizgi Filmleri</p>
+    <h1 id="vm-h1">Harflerin <span>Yolculuğu</span></h1>
+    <p class="vm-summary">Ə, X, Q, Ñ ve Ū harflerinin ad alma hikâyelerini Dede Korkut’tan dinle.</p>
+    <div class="vm-actions">
+      <a class="vm-first" href="../assets/film/dede-korkut/acik-e-adini-aliyor.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg><span>İlk bölümü izle</span></a>
+      <span class="vm-info">5 bölüm <b aria-hidden="true"></b> 12 dk 55 sn</span>
     </div>
   </div>
 </section>
-<section class="vm-post kap" id="harfler" aria-labelledby="vm-h2">
-  <h2 id="vm-h2">Etkileşimli Harf Videoları</h2>
-  <p class="vm-lead">Bir harf seç, cümleyi dinle ve o harfi sözcüklerin içinde bul.</p>
-  <ol class="vm-stamps">
-<li>
-  <a class="vm-stamp vm-mercan" data-video="acik-e" href="../assets/film/harfler/acik-e.html" id="acik-e" aria-label="Ə, Açık e, Azerbaycan Türkçesi · Etkileşimli videoyu aç">
-    <span class="vm-paper">
-      <span class="vm-frame"><img src="../assets/film/harfler/acik-e.webp" width="600" height="338" alt="Anne ve oğlu avluda konuşuyor."><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.4c0-1.36 1.45-2.1 2.6-1.41l12.1 7.45a1.84 1.84 0 0 1 0 3.12L8.6 21.01C7.45 21.7 6 20.96 6 19.6Z"/></svg></span></span>
-      <span class="vm-label"><span class="vm-char">Ə</span><span><strong>Açık e</strong><small>Azerbaycan Türkçesi</small></span></span>
-    </span>
-  </a>
-</li>
-<li>
-  <a class="vm-stamp vm-mor" data-video="capraz-x" href="../assets/film/harfler/capraz-x.html" id="capraz-x" aria-label="X, Çapraz x, Kırgız Türkçesi · Etkileşimli videoyu aç">
-    <span class="vm-paper">
-      <span class="vm-frame"><img src="../assets/film/harfler/capraz-x.webp" width="600" height="338" alt="İki arkadaş sınıfta konuşuyor."><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.4c0-1.36 1.45-2.1 2.6-1.41l12.1 7.45a1.84 1.84 0 0 1 0 3.12L8.6 21.01C7.45 21.7 6 20.96 6 19.6Z"/></svg></span></span>
-      <span class="vm-label"><span class="vm-char">X</span><span><strong>Çapraz x</strong><small>Kırgız Türkçesi</small></span></span>
-    </span>
-  </a>
-</li>
-<li>
-  <a class="vm-stamp vm-kobalt" data-video="kuyruklu-q" href="../assets/film/harfler/kuyruklu-q.html" id="kuyruklu-q" aria-label="Q, Kuyruklu q, Özbek Türkçesi · Etkileşimli videoyu aç">
-    <span class="vm-paper">
-      <span class="vm-frame"><img src="../assets/film/harfler/kuyruklu-q.webp" width="600" height="338" alt="Ailesiyle birlikte yürüyen bir çocuk."><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.4c0-1.36 1.45-2.1 2.6-1.41l12.1 7.45a1.84 1.84 0 0 1 0 3.12L8.6 21.01C7.45 21.7 6 20.96 6 19.6Z"/></svg></span></span>
-      <span class="vm-label"><span class="vm-char">Q</span><span><strong>Kuyruklu q</strong><small>Özbek Türkçesi</small></span></span>
-    </span>
-  </a>
-</li>
-<li>
-  <a class="vm-stamp vm-zumrut" data-video="geniz-n" href="../assets/film/harfler/geniz-n.html" id="geniz-n" aria-label="Ñ, Geniz n’si, Kazak Türkçesi · Etkileşimli videoyu aç">
-    <span class="vm-paper">
-      <span class="vm-frame"><img src="../assets/film/harfler/geniz-n.webp" width="600" height="338" alt="İki arkadaş meydanda karşılaşıyor."><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.4c0-1.36 1.45-2.1 2.6-1.41l12.1 7.45a1.84 1.84 0 0 1 0 3.12L8.6 21.01C7.45 21.7 6 20.96 6 19.6Z"/></svg></span></span>
-      <span class="vm-label"><span class="vm-char">Ñ</span><span><strong>Geniz n’si</strong><small>Kazak Türkçesi</small></span></span>
-    </span>
-  </a>
-</li>
-<li>
-  <a class="vm-stamp vm-altin" data-video="kisa-u" href="../assets/film/harfler/kisa-u.html" id="kisa-u" aria-label="Ū, Kısa u, Kazak Türkçesi · Etkileşimli videoyu aç">
-    <span class="vm-paper">
-      <span class="vm-frame"><img src="../assets/film/harfler/kisa-u.webp" width="600" height="338" alt="Dede, otağın önünde çocuklara bir hikâye anlatıyor."><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.4c0-1.36 1.45-2.1 2.6-1.41l12.1 7.45a1.84 1.84 0 0 1 0 3.12L8.6 21.01C7.45 21.7 6 20.96 6 19.6Z"/></svg></span></span>
-      <span class="vm-label"><span class="vm-char">Ū</span><span><strong>Kısa u</strong><small>Kazak Türkçesi</small></span></span>
-    </span>
-  </a>
-</li>
-  </ol>
+<div class="vm-library kap">
+  <header class="vm-head">
+    <h2 id="vm-heading">Videolar</h2>
+    <div class="vm-filters" role="group" aria-label="Videoları filtrele" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Tümü</button>
+      <button type="button" data-filter="cizgi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5-1-4L2 7l1 4v9q0 1 1 1h16q1 0 1-1v-9H3Zm3-5 4 3M13 4l4 3"/></svg>Çizgi Filmler</button>
+      <button type="button" data-filter="harfler" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 10 11 4-5 2-2 5-4-11ZM4 4l2 2m4-4v3m-8 5h3m12-6-2 2M4 17l2-2"/></svg>Etkileşimli Videolar</button>
+      <button type="button" data-filter="filmler" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>Tanıtım Filmleri</button>
+    </div>
+    <span class="gizli" role="status" id="vm-results"></span>
+  </header>
+  <section id="cizgi" class="vm-shelf" aria-label="Harflerin Yolculuğu çizgi filmleri">
+    <ol class="vm-cards">
+      <li>
+        <a class="vm-card vm-mercan" id="acik-e-adini-aliyor" data-video="acik-e-adini-aliyor" href="../assets/film/dede-korkut/acik-e-adini-aliyor.mp4" aria-label="1. Bölüm, Ə Adını Alıyor, 2 dakika 35 saniye">
+          <span class="vm-photo">
+            <img src="../assets/film/dede-korkut/acik-e.webp" width="800" height="450" alt="Çiçekli çayırda koşan tay ve Ə harfi.">
+            <span class="vm-duration">2:35</span>
+          </span>
+          <span class="vm-caption"><span><small>1. Bölüm</small><strong>Ə Adını Alıyor</strong></span><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="vm-card vm-mor" id="capraz-x-adini-aliyor" data-video="capraz-x-adini-aliyor" href="../assets/film/dede-korkut/capraz-x-adini-aliyor.mp4" aria-label="2. Bölüm, X Adını Alıyor, 2 dakika 35 saniye">
+          <span class="vm-photo">
+            <img src="../assets/film/dede-korkut/capraz-x.webp" width="800" height="450" alt="Gün batımında deve yavrusu ve X harfi.">
+            <span class="vm-duration">2:35</span>
+          </span>
+          <span class="vm-caption"><span><small>2. Bölüm</small><strong>X Adını Alıyor</strong></span><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="vm-card vm-kobalt" id="kuyruklu-q-adini-aliyor" data-video="kuyruklu-q-adini-aliyor" href="../assets/film/dede-korkut/kuyruklu-q-adini-aliyor.mp4" aria-label="3. Bölüm, Q Adını Alıyor, 2 dakika 35 saniye">
+          <span class="vm-photo">
+            <img src="../assets/film/dede-korkut/kuyruklu-q.webp" width="800" height="450" alt="Ay ışığında kara kuzu ve Q harfi.">
+            <span class="vm-duration">2:35</span>
+          </span>
+          <span class="vm-caption"><span><small>3. Bölüm</small><strong>Q Adını Alıyor</strong></span><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="vm-card vm-zumrut" id="geniz-n-adini-aliyor" data-video="geniz-n-adini-aliyor" href="../assets/film/dede-korkut/geniz-n-adini-aliyor.mp4" aria-label="4. Bölüm, Ñ Adını Alıyor, 2 dakika 35 saniye">
+          <span class="vm-photo">
+            <img src="../assets/film/dede-korkut/geniz-n.webp" width="800" height="450" alt="Gün doğumunda kanat çırpan horoz ve Ñ harfi.">
+            <span class="vm-duration">2:35</span>
+          </span>
+          <span class="vm-caption"><span><small>4. Bölüm</small><strong>Ñ Adını Alıyor</strong></span><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="vm-card vm-altin" id="kisa-u-adini-aliyor" data-video="kisa-u-adini-aliyor" href="../assets/film/dede-korkut/kisa-u-adini-aliyor.mp4" aria-label="5. Bölüm, Ū Adını Alıyor, 2 dakika 35 saniye">
+          <span class="vm-photo">
+            <img src="../assets/film/dede-korkut/kisa-u.webp" width="800" height="450" alt="Bozkırda zıplayan oğlak ve Ū harfi.">
+            <span class="vm-duration">2:35</span>
+          </span>
+          <span class="vm-caption"><span><small>5. Bölüm</small><strong>Ū Adını Alıyor</strong></span><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span></span>
+        </a>
+      </li>
+    </ol>
+  </section>
+  <section class="vm-shelf" id="harfler" aria-labelledby="vm-h2">
+    <h3 id="vm-h2">Etkileşimli Harf Videoları</h3>
+    <p>Bir harf seç, cümleyi dinle ve o harfi sözcüklerin içinde bul.</p>
+    <ol class="vm-cards">
+      <li>
+        <a class="vm-card vm-lesson vm-mercan" data-video="acik-e" href="../assets/film/harfler/acik-e.html" id="acik-e" aria-label="Ə, Açık e, Azerbaycan Türkçesi · Etkileşimli videoyu aç">
+          <span class="vm-photo"><img loading="lazy" src="../assets/film/harfler/acik-e.webp" width="600" height="338" alt="Anne ve oğlu avluda konuşuyor."><span class="vm-char">Ə</span></span>
+          <span class="vm-caption"><span><strong>Açık e</strong><small>Azerbaycan Türkçesi</small></span><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="vm-card vm-lesson vm-mor" data-video="capraz-x" href="../assets/film/harfler/capraz-x.html" id="capraz-x" aria-label="X, Çapraz x, Kırgız Türkçesi · Etkileşimli videoyu aç">
+          <span class="vm-photo"><img loading="lazy" src="../assets/film/harfler/capraz-x.webp" width="600" height="338" alt="İki arkadaş sınıfta konuşuyor."><span class="vm-char">X</span></span>
+          <span class="vm-caption"><span><strong>Çapraz x</strong><small>Kırgız Türkçesi</small></span><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="vm-card vm-lesson vm-kobalt" data-video="kuyruklu-q" href="../assets/film/harfler/kuyruklu-q.html" id="kuyruklu-q" aria-label="Q, Kuyruklu q, Özbek Türkçesi · Etkileşimli videoyu aç">
+          <span class="vm-photo"><img loading="lazy" src="../assets/film/harfler/kuyruklu-q.webp" width="600" height="338" alt="Ailesiyle birlikte yürüyen bir çocuk."><span class="vm-char">Q</span></span>
+          <span class="vm-caption"><span><strong>Kuyruklu q</strong><small>Özbek Türkçesi</small></span><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="vm-card vm-lesson vm-zumrut" data-video="geniz-n" href="../assets/film/harfler/geniz-n.html" id="geniz-n" aria-label="Ñ, Geniz n’si, Kazak Türkçesi · Etkileşimli videoyu aç">
+          <span class="vm-photo"><img loading="lazy" src="../assets/film/harfler/geniz-n.webp" width="600" height="338" alt="İki arkadaş meydanda karşılaşıyor."><span class="vm-char">Ñ</span></span>
+          <span class="vm-caption"><span><strong>Geniz n’si</strong><small>Kazak Türkçesi</small></span><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="vm-card vm-lesson vm-altin" data-video="kisa-u" href="../assets/film/harfler/kisa-u.html" id="kisa-u" aria-label="Ū, Kısa u, Kazak Türkçesi · Etkileşimli videoyu aç">
+          <span class="vm-photo"><img loading="lazy" src="../assets/film/harfler/kisa-u.webp" width="600" height="338" alt="Dede, otağın önünde çocuklara bir hikâye anlatıyor."><span class="vm-char">Ū</span></span>
+          <span class="vm-caption"><span><strong>Kısa u</strong><small>Kazak Türkçesi</small></span><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span></span>
+        </a>
+      </li>
+    </ol>
+  </section>
+  <section class="vm-shelf" id="filmler" aria-labelledby="vm-h3">
+    <h3 id="vm-h3">Tanıtım Filmleri</h3>
+    <div class="vm-films">
+      <a class="vm-film" data-video="tanitim" id="tanitim" href="../assets/film/tanitim.mp4?v=meb-1445f1d3" data-track="../assets/film/tanitim.tr.vtt?v=rowan-85" aria-label="Dede Korkut’un Çağrısı, Tanıtım filmi · 3:04 · Videoyu aç">
+  <span class="vm-photo">
+    <img src="../assets/film/tanitim-dua.webp?v=bozkir-84" alt="Bengü taşın önünde Dede Korkut." width="1280" height="720" loading="lazy">
+    <span class="vm-duration">3:04</span>
+    <span class="vm-caption"><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span><span><small>Tanıtım filmi</small><strong>Dede Korkut’un Çağrısı</strong></span></span>
+  </span>
+</a>
+      <a class="vm-film" data-video="mavi-zarf" id="mavi-zarf" href="../assets/film/ortak-alfabe-nedir.mp4?v=meb-cb5fc3ce" data-track="../assets/film/ortak-alfabe-nedir.tr.vtt" aria-label="Mavi Zarfın Sırrı, Ortak Türk Alfabesi nedir? · 1:34 · Videoyu aç">
+  <span class="vm-photo">
+    <img src="../assets/film/harfler/ada.webp" alt="Ada, yıldızlı mavi zarfa bakıyor." width="1280" height="720" loading="lazy">
+    <span class="vm-duration">1:34</span>
+    <span class="vm-caption"><span class="vm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#vm-start"/></svg></span><span><small>Ortak Türk Alfabesi nedir?</small><strong>Mavi Zarfın Sırrı</strong></span></span>
+  </span>
+</a>
+    </div>
+  </section>
   <p class="vm-tally" hidden></p>
-</section>
+</div>
 <dialog class="vm-cinema" aria-labelledby="vm-title">
   <header class="vm-bar">
-    <svg width="46" height="36" viewBox="0 0 116 86" aria-hidden="true"><use href="#vm-envelope"/></svg>
+    <svg class="vm-letter" width="46" height="36" viewBox="0 0 116 86" aria-hidden="true"><use href="#vm-envelope"/></svg>
     <div><small id="vm-meta"></small><h2 id="vm-title"></h2></div>
     <button class="vm-close" aria-label="Videoyu kapat" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
   </header>
@@ -199,6 +261,6 @@
 </nav></div><div class="kap alt-son"><span>T.C. Millî Eğitim Bakanlığı<br>Temel Eğitim Genel Müdürlüğü</span></div></footer>
 <script src="../vendor/jquery.min.js"></script>
 <script src="../assets/js/platform.js?v=123"></script>
-<script src="../assets/js/video-mektuplari.js?v=115"></script>
+<script src="../assets/js/video-mektuplari.js?v=124"></script>
 </body>
 </html>
