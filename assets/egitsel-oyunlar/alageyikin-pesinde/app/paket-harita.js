@@ -29,14 +29,14 @@ window.OYUN_PAKET = {};
    return dosyalar.get(ad);
  };
  window.oyunuAc = async () => {
-    const [oyun] = await Promise.all([oku('app/oyun.bin').then(r => r.text()), window.paketYukle('ortak')]);
+    const [oyun] = await Promise.all([oku('app/oyun.bin?v=' + window.OYUN_SURUM).then(r => r.text()), window.paketYukle('ortak')]);
     const kod = document.createElement('script');
     kod.textContent = oyun;
     document.body.appendChild(kod);
     kod.remove();
     if (window.OYUN) {
        const ek = document.createElement('script');
-       ek.src = 'app/ek-hareketler.js';
+       ek.src = 'app/ek-hareketler.js?v=' + window.OYUN_SURUM;
        document.body.appendChild(ek);
     }
  };
