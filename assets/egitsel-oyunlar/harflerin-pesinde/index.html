@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#075a70"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no"><link href="data:," rel="icon"><title>Harflerin Peşinde</title>
 <link rel="preload" as="fetch" href="../alageyikin-pesinde/app/paket-ortak.bin?v=91" crossorigin>
-<link rel="preload" as="fetch" href="oyun.bin?v=113" crossorigin>
+<link rel="preload" as="fetch" href="oyun.bin?v=hp-128" crossorigin>
 <style>* {
   box-sizing: border-box;
   user-select: none;
@@ -2366,8 +2366,24 @@ section:not(.challenge) > article.book {
   color: #fff;
   box-shadow: 0 6px 14px #06232866;
 }
+.hp-solo { position:fixed; z-index:15; right:8px; top:max(80px,12vh); --cap:38px }
+.challenge .askTop { gap:.3em; flex-wrap:wrap }
+.challenge .askTop .listen {
+  display:inline-flex; align-items:center; gap:.36em; flex:none;
+  padding:.38em .72em; margin:0; min-height:2.35em; font:inherit; font-size:.87em;
+  color:var(--deep); background:#e4f4f2; border:1.5px solid #8fbfbe; border-radius:99px; box-shadow:none
+}
+.challenge .askTop .listen:disabled { opacity:1; background:#eeeee8; color:#5d6a70; border-color:#c2cbc9; cursor:default; filter:none }
+.challenge .askTop .listen svg { width:1.18em; height:1.18em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round;stroke-linejoin:round }
+.challenge .askTop .listen:not(:disabled):is(:hover,:focus-visible) { background:var(--deep); color:white }
+@media(max-width:390px) {
+  .challenge .askTop { font-size:.88em }
+  .challenge .steps { gap:.38em }
+  .challenge .askTop .listen { padding-inline:.54em }
+}
+
 </style><body><canvas id="world"></canvas><div id="ui"><p class="loading">Harflerin Peşinde açılıyor…</p></div><div id="toast"></div><script>(async () => {
-  const yanit = await fetch('oyun.bin?v=113');
+  const yanit = await fetch('oyun.bin?v=hp-128');
   if (!yanit.ok) throw Error('Oyun paketi yüklenemedi.');
   const akis = yanit.body.pipeThrough(new DecompressionStream('gzip'));
   const kod = document.createElement('script');
