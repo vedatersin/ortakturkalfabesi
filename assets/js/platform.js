@@ -66,29 +66,6 @@
     }
   });
 
-  /* Süzgeçler */
-  $(".suzgec").each(function () {
-    var $f = $(this), $h = $("#" + $f.data("hedef")), $bos = $h.next(".bos");
-    function uygula() {
-      var say = 0;
-      $h.find("[data-oge]").each(function () {
-        var $o = $(this), gor = true;
-        $f.find("[data-alan]").each(function () {
-          var a = $(this).data("alan"), v = kucuk($.trim($(this).val() || ""));
-          if (!v) return;
-          var hedef = a === "ara" ? kucuk($o.text()) : kucuk(String($o.data(a) || ""));
-          if (hedef.indexOf(v) < 0) gor = false;
-        });
-        this.hidden = !gor; if (gor) say++;
-      });
-      $bos.prop("hidden", say > 0);
-    }
-    $f.on("input change", "[data-alan]", uygula).on("click", "[data-temizle]", function () { $f.find("[data-alan]").val(""); uygula(); });
-    var p = new URLSearchParams(location.search);
-    $f.find("[data-alan]").each(function () { var v = p.get($(this).data("alan")); if (v) $(this).val(v); });
-    uygula();
-  });
-
   /* ---------- keşif defteri ---------- */
   function defter() { return oku("oh_defter", []); }
   function defterSayi() {
@@ -119,35 +96,5 @@
     })
     .on("click", "[data-yazdir]", function () { window.print(); });
   defterSayi(); defterCiz();
-
-  /* ---------- tek soruluk alıştırmalar ---------- */
-  $(document).on("click", "[data-oyun='soru'] .secenek", function () {
-    var $s = $(this), dogru = String($s.data("dogru")) === "1";
-    $s.siblings().removeClass("dogru yanlis"); $s.addClass(dogru ? "dogru" : "yanlis");
-    $s.closest("[data-oyun]").find(".geri").text($s.data("geri"));
-  });
-
-  /* ---------- iki yazımlı okuyucu ---------- */
-  $("#okur").each(function () {
-    var V = JSON.parse($("#okurVeri").text()), dil = "kk", yazi = "iki", boy = 2;
-    function ciz() {
-      var v = V[dil], tr = dil === "tr";
-      $("#okurBaslik").html(tr ? kacis(v.baslik) : kacis(v.baslik) + (yazi !== "u" && v.ota_baslik ? '<br><span style="color:var(--turkuaz-koyu)">' + vurgula(v.ota_baslik.replace(/^\d+\.\s*/, "")) + "</span>" : ""));
-      $("#okurMetin").attr("class", "okur-metin b" + boy).html($.map(v.paragraf, function (p, i) {
-        var ic = "";
-        if (tr || yazi === "u") ic = '<p class="okuma" lang="' + dil + '">' + kacis(p.u) + "</p>";
-        else if (yazi === "o") ic = '<p class="okuma ota">' + vurgula(p.o) + "</p>";
-        else ic = '<p class="okuma" lang="' + dil + '">' + kacis(p.u) + '</p><p class="okuma ota">' + vurgula(p.o) + "</p>";
-        return '<div class="par"><span class="par-no">' + (i + 1) + '</span><div class="par-ic' + (!tr && yazi === "iki" ? " cift" : "") + '">' + ic + "</div></div>";
-      }).join(""));
-      $("[data-okur-dil]").each(function () { $(this).attr("aria-pressed", String($(this).data("okur-dil") === dil)); });
-      $("[data-okur-yazi]").each(function () { $(this).attr("aria-pressed", String($(this).data("okur-yazi") === yazi)).prop("disabled", tr); });
-    }
-    $(document).on("click", "[data-okur-dil]", function () { dil = $(this).data("okur-dil"); ciz(); })
-      .on("click", "[data-okur-yazi]", function () { yazi = $(this).data("okur-yazi"); ciz(); })
-      .on("click", "[data-okur-boy]", function () { boy = Math.max(1, Math.min(3, boy + (+$(this).data("okur-boy")))); ciz(); });
-    var p = new URLSearchParams(location.search).get("dil"); if (p && V[p]) dil = p;
-    ciz();
-  });
 
 })(jQuery);

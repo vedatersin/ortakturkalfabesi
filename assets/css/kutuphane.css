@@ -13,7 +13,7 @@
 .kutuphane button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 .kutuphane :is(a,button):focus-visible{outline:3px solid #075976;outline-offset:4px}
 .kutuphane :is(a,button){-webkit-tap-highlight-color:transparent}
-.kutuphane :is(#sesli-kitaplar,#raf-baslik,#kolonlar,#ayraclar){scroll-margin-block-start:2.5rem}
+.kutuphane :is(#sesli-kitaplar,#raf-baslik,#ayraclar){scroll-margin-block-start:2.5rem}
 .dk-oba{
  position:relative;isolation:isolate;padding:1.1rem 0 clamp(2rem,4vw,3.75rem);
  background:linear-gradient(#def7fa,#ebfafa 43%,#fff9ec 85%,#fff)
@@ -118,14 +118,6 @@
 .raf-ayrac[aria-pressed=true]{background:var(--cini);border-color:white;color:white}
 .raf-ayrac[aria-pressed=true] svg{fill:currentColor}
 .raf-ayrac:hover{box-shadow:0 0 0 2px var(--cini),0 4px 8px #003a4330}
-.dk-kaynak{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);border-top:1px solid #d0e7e8;padding:2rem 0 3.5rem}
-.dk-kaynak h2{font-size:clamp(1.29rem,2.1vw,1.7rem);line-height:1.23;letter-spacing:-.015em;display:flex;align-items:center;gap:.45em}
-.dk-kaynak h2 svg{color:var(--cini)}
-.dk-kaynak ul{list-style:none;padding:0;margin:0}
-.dk-kaynak li{border-bottom:1px solid #e0edee}
-.dk-kaynak a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;color:#275360;text-decoration:none;font-weight:500}
-.dk-kaynak a svg{width:1em;stroke-width:1.9;color:var(--cini)}
-.dk-kaynak a:hover{text-decoration:underline;text-underline-offset:3px;color:var(--cini)}
 @media(prefers-reduced-motion:no-preference){
  .dk-acik,.raf-cilt,.raf-ayrac{transition:translate .2s}
  @media(hover:hover){.dk-acik:hover,.raf-kart:has(a:hover) :is(.raf-cilt,.raf-ayrac){translate:0 -4px}}
@@ -165,7 +157,6 @@
  .dk-raf-bas{flex-direction:column;gap:.92rem}
  .dk-sec button{font-size:.94rem;padding:.44rem .82rem}
  .raf-liste{--n:3}
- .dk-kaynak{grid-template-columns:1fr;gap:2rem;padding-bottom:2.8rem}
 }
 @media(max-width:520px){
  .kutuphane .kap{width:calc(100% - 2rem)}
@@ -188,7 +179,7 @@
  .dk-sec button{font-size:.86rem;padding-inline:.55rem}
 }
 @media print{
- .dk-kitap button,.dk-sec,.raf-ayrac,.dk-kaynak{display:none!important}
+ .dk-kitap button,.dk-sec,.raf-ayrac{display:none!important}
  .dk-oba{break-inside:avoid}
  .raf-kart{break-inside:avoid}
 }

@@ -155,16 +155,6 @@
 }
 
 .alfabe-panel { padding-block:clamp(1.25rem,2.25vw,2rem) clamp(2rem,4vw,3.5rem) }
-.alfabe-devam {
-  display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:var(--bosluk);
-}
-.alfabe-devam a {
-  display:flex; justify-content:space-between; align-items:center; gap:.5rem;
-  padding:1.2rem 1.3rem; color:var(--lacivert); background:var(--su-acik);
-  border-radius:.95rem; font-weight:680; text-decoration:none;
-}
-.alfabe-devam a:hover { background:var(--su); color:var(--turkuaz-koyu) }
-.alfabe-devam svg { width:1.2rem; height:1.2rem; flex:none; color:var(--turkuaz-koyu) }
 .harf-dev .cini,.harf-gezin .cini {
   background:var(--turkuaz-koyu); color:white;
   box-shadow:inset 0 -.08em #003b4440,0 2px 3px #004d5514;
@@ -188,9 +178,6 @@
   .ota-harfler { grid-template-columns:repeat(18,minmax(0,1fr)) }
   .ota-harfler a { grid-column:span 2 }
   .ota-harfler a:is(:nth-child(19),:nth-child(27)) { grid-column:2 / span 2 }
-}
-@media (max-width:46rem) {
-  .alfabe-devam { grid-template-columns:1fr; gap:.7rem }
 }
 @media (max-width:36rem) {
   .harf-gezin { gap:.5rem; font-size:.9rem }
