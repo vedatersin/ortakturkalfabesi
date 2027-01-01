@@ -72,7 +72,7 @@
     },
     kktc: {
       bayrak:"kktc", baskent:"Lefkoşa", dil:"Türkiye Türkçesi",
-      tutum:"Kuzey Kıbrıs ortak alfabe çalışmalarına katılıyor ve Türkiye ile aynı 29 harfi kullanıyor.",
+      tutum:"Kuzey Kıbrıs Türk Cumhuriyeti ortak alfabe çalışmalarına katılıyor ve Türkiye ile aynı 29 harfi kullanıyor.",
       kaynak:komisyon, yazilar:[turkce]
     }
   };
