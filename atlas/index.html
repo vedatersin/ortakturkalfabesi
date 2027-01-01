@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Türk Dünyası Atlası | Ortak Türk Alfabesi</title>
-<meta name="description" content="Türk dünyasını küre üzerinde keşfet. Yedi ülkenin başkentlerini gör, alfabelerini incele ve ortak harflerini tanı.">
+<meta name="description" content="Türk dünyasını üç boyutlu küre üzerinde keşfet. Ülkelere yaklaş, alfabelerini incele, İpek Yolu’nu izle ve Hakan ile Bilge’nin uğradığı durakları, kitaplardaki mekânları ve kültür ögelerini gez.">
 <link rel="icon" href="../assets/img/brand/sekme.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/commissioner-latin-flar-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/img/atlas-kure.webp?v=rolyef-2" as="image" type="image/webp">
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/css/ic-sayfa.css?v=87">
 <link rel="stylesheet" href="../assets/css/ulke-alfabeleri.css?v=112">
 <link rel="stylesheet" href="../assets/css/atlas-tam.css?v=rolyef-2">
+<link rel="stylesheet" href="../assets/css/atlas-kure.css?v=24a30300">
 </head>
 <body class="atlas-sayfasi" data-kok="../">
 <a class="atla" href="#icerik">Haritaya geç</a>
@@ -68,9 +69,18 @@
 </nav>
 <main id="icerik" tabindex="-1" aria-labelledby="atlas-baslik">
   <h1 class="gizli" id="atlas-baslik">Türk Dünyası Atlası</h1>
-  <p class="gizli" id="harita-yonerge">Turuncu noktalar başkentleri gösterir. Alfabesini keşfetmek için bir ülkenin üzerine gel, dokun veya klavyeyle seç.</p>
+  <p class="gizli" id="harita-yonerge">Küreyi sürükleyerek döndür, tekerlekle ya da artı ve eksi tuşlarıyla yaklaş. Turuncu noktalar başkentleri gösterir. Bir ülkeye dokununca küre o ülkeye yaklaşır ve alfabesi açılır. Yaklaştıkça keşif durakları belirir; bir durağa dokununca bilgi kartı açılır.</p>
   <section class="alfabe-yolculugu atlas-genis" id="alfabe-haritasi" aria-label="Yedi ülkenin alfabeleri">
     <div class="harita-duzen alfabe-sahne" id="ulkeler">
+      <div class="kure" data-atlas-kure="../assets/atlas/" data-atlas-surum="3570f720" tabindex="0" role="application" aria-roledescription="üç boyutlu dünya küresi" aria-label="Türk Dünyası Atlası küresi" aria-describedby="harita-yonerge">
+        <canvas class="kure-tuval" aria-hidden="true"></canvas>
+        <svg class="kure-cizim" aria-hidden="true"></svg>
+        <div class="kure-etiketler"></div>
+        <div class="kure-kart-alani"></div>
+        <div class="kure-ust-sol"></div>
+        <div class="kure-araclar"></div>
+        <p class="kure-ipucu" aria-hidden="true"><b>Sürükle:</b> küreyi döndür · <b>Tekerlek:</b> yaklaş · <b>Ülkeye dokun:</b> alfabesini gör</p>
+      </div>
       <div class="harita devlet-haritasi" id="haritaDevlet" data-alfabe-haritasi>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -34 1000 514" role="group" aria-label="Yedi ülkenin alfabelerini keşfet">
   <defs>
@@ -226,7 +236,7 @@
   <a href="../atlas/ulke/ky.html" data-ulke="ky" aria-label="Kırgızistan"><use class="ulke" href="#sinir-ky"/><path class="atlas-kilavuz" d="M907.11 297.84L900 334"/><text x="895" y="358" text-anchor="middle" class="dis-ad">Kırgızistan</text><circle class="baskent" cx="870.61" cy="252.09" r="4.55" aria-hidden="true"><title>Bişkek</title></circle></a>
   <a href="../atlas/ulke/uz.html" data-ulke="uz" aria-label="Özbekistan"><use class="ulke" href="#sinir-uz"/><path class="atlas-kilavuz" d="M768.6 317.22L805 413"/><text x="818" y="437" text-anchor="middle" class="dis-ad">Özbekistan</text><circle class="baskent" cx="803.13" cy="277.97" r="4.55" aria-hidden="true"><title>Taşkent</title></circle></a>
   <a href="../atlas/ulke/tk.html" data-ulke="tk" aria-label="Türkmenistan"><use class="ulke" href="#sinir-tk"/><path class="atlas-kilavuz" d="M596.8 335.59L566 409"/><text x="580" y="433" text-anchor="middle" class="dis-ad">Türkmenistan</text><circle class="baskent" cx="616.48" cy="345.89" r="4.55" aria-hidden="true"><title>Aşkabat</title></circle></a>
-  <a href="../atlas/ulke/kktc.html" data-ulke="kktc" aria-label="Kuzey Kıbrıs"><use class="ulke" href="#sinir-kktc"/><path class="atlas-kilavuz" d="M121 411V433"/><rect x="98" y="396" width="50" height="35" fill="none" pointer-events="all" aria-hidden="true"/><text x="141" y="458" text-anchor="middle" class="dis-ad">Kuzey Kıbrıs</text><circle class="baskent" cx="120.38" cy="406.66" r="4.55" aria-hidden="true"><title>Lefkoşa</title></circle></a>
+  <a href="../atlas/ulke/kktc.html" data-ulke="kktc" aria-label="Kuzey Kıbrıs Türk Cumhuriyeti"><use class="ulke" href="#sinir-kktc"/><path class="atlas-kilavuz" d="M121 411V433"/><rect x="98" y="396" width="50" height="35" fill="none" pointer-events="all" aria-hidden="true"/><text x="141" y="458" text-anchor="middle" class="dis-ad"><tspan x="141">Kuzey Kıbrıs</tspan><tspan x="141" dy="1.15em">Türk Cumhuriyeti</tspan></text><circle class="baskent" cx="120.38" cy="406.66" r="4.55" aria-hidden="true"><title>Lefkoşa</title></circle></a>
   <g clip-path="url(#atlas-hat-alani)" pointer-events="none">
     <use href="#baskent-hatti" class="atlas-hat atlas-hat-dis" aria-hidden="true" pointer-events="none"/>
     <g clip-path="url(#atlas-ulkeleri)" pointer-events="none" aria-hidden="true">
@@ -309,5 +319,6 @@
 <script src="../vendor/jquery.min.js"></script>
 <script src="../assets/js/platform.js?v=124"></script>
 <script src="../assets/js/ulke-alfabeleri.js?v=atlas-nav-1"></script>
+<script src="../assets/js/atlas-kure.js?v=683398af" defer></script>
 </body>
 </html>
