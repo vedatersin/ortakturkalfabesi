@@ -5,46 +5,6 @@
   --ota-baslik:"Oba Başlık",var(--ota-yazi); --ota-koyu:#34565E; --ota-acik:#DAF6F8;
 }
 
-/* Ana sayfa bölümleri */
-#icerik > section:not(.ota-giris) { background-color:#fff }
-/* Her bölüm sınırında yıldız, iki düz çizgi ve uçlarda dokuma motifleri. */
-#icerik > section + section {
-  position:relative;
-  scroll-margin-top:clamp(2.25rem,3.5vw,3.5rem);
-}
-#icerik > section + section::before {
-  --orta:clamp(11rem,16.5vw,16.5rem);
-  --uc:clamp(2rem,3.25vw,3.125rem);
-  --ara:clamp(.65rem,1vw,1rem);
-  --baslangic:calc(var(--uc) + var(--ara));
-  --uzunluk:calc(50% - var(--orta) / 2 - var(--ara) - var(--baslangic));
-  --hat:linear-gradient(#209fa5,#209fa5);
-  content:"";
-  position:absolute; inset:0 0 auto; margin-inline:auto;
-  transform:translateY(-50%);
-  width:min(100% - 2.5rem,clamp(1240px,90.8vw,1452px));
-  height:calc(var(--orta) * 92 / 252);
-  background:
-    url("../img/gorsel/dokuma-ayrac.svg") center / var(--orta) auto no-repeat,
-    url("../img/gorsel/dokuma-kenar.svg") left center / var(--uc) auto no-repeat,
-    url("../img/gorsel/dokuma-kenar.svg#sag") right center / var(--uc) auto no-repeat,
-    var(--hat) left var(--baslangic) center / var(--uzunluk) 2px no-repeat,
-    var(--hat) right var(--baslangic) center / var(--uzunluk) 2px no-repeat;
-  pointer-events:none;
-}
-@media (max-width:32rem) {
-  #icerik > section + section::before { --orta:clamp(8rem,40vw,11rem); --ara:.45rem }
-}
-@media (max-width:24rem) {
-  #icerik > section + section::before { width:calc(100% - 1.5rem) }
-}
-@media screen {
-  #icerik > .bolum { padding-block:calc(var(--bosluk) + .75rem) }
-  #icerik > .bolum-kisa { padding-block:max(3.5rem,calc(var(--bosluk) * .6 + 1rem)) }
-}
-@media (forced-colors:active),print {
-  #icerik > section + section::before { display:none }
-}
 .ota-giris-ic {
   display:grid; align-items:center; grid-template-columns:minmax(0,1fr);
   max-width:100rem; margin-inline:auto;

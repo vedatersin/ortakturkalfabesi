@@ -27,16 +27,65 @@
     ["pointerenter", "pointerleave", "focus", "blur"].forEach(tur => bag.addEventListener(tur, vurgula));
   });
 
-  const rota = document.querySelector(".ana-rota");
+  const rota = document.querySelector(".ana-patika");
   const duraklar = [...rota.querySelectorAll(".rota-durak, .ota-tarih")];
   const tarih = rota.querySelector(".ota-tarih");
   const fotograflar = [...tarih.querySelectorAll(".ota-kare")];
-  const iz = rota.querySelector(".rota-iz svg");
-  const zarf = rota.querySelector(".rota-iz img");
+  const filmAlani = document.querySelector(".ota-sinema");
+  const giris = rota.querySelector(".ota-nedir .kap");
+  const harfler = document.getElementById("alfabe-karsilastirma");
+  const hat = rota.querySelector("#patika-hatti");
+  const izler = rota.querySelector(".patika-izler");
+  const geyik = rota.querySelector(".alageyik");
+  const tuval = geyik.querySelector("canvas");
   const sakin = matchMedia("(prefers-reduced-motion: reduce)");
   const bolumler = [];
-  let kare = 0;
+  const sinir = (n,alt,ust) => Math.min(ust, Math.max(alt,n));
+  const svg = (tur, ozellikler) => {
+    const el = document.createElementNS(hat.namespaceURI,tur);
+    for (const [ad,deger] of Object.entries(ozellikler)) el.setAttribute(ad,deger);
+    return el;
+  };
 
+  // Toynağın iki parçası adım yönüne bakar. İzler patikanın iki yanına sırayla basılır.
+  const toynaklar = [];
+  let sonIz = 0;
+  function izleriCiz(alan) {
+    const daireler = fotograflar.map(f => {
+      const r = f.getBoundingClientRect();
+      return {x:r.left - alan.left + r.width/2, y:r.top - alan.top + r.height/2, pay:r.width*.57};
+    });
+    toynaklar.length = 0;
+    sonIz = 0;
+    const genislik = parseFloat(getComputedStyle(hat).fontSize);
+    const aralik = Math.max(24,genislik * 1.13);
+    const parcalar = document.createDocumentFragment();
+    let k = 0, yol = aralik * .72;
+    for (const b of bolumler) {
+      while (yol < b.son) {
+        const d = yol - b.ilk;
+        const a = b.parca.getPointAtLength(Math.max(0,d-2));
+        const p = b.parca.getPointAtLength(d);
+        const c = b.parca.getPointAtLength(d+2);
+        const yon = Math.atan2(c.y-a.y,c.x-a.x);
+        const taraf = k%2 ? 1 : -1;
+        const dx = -Math.sin(yon)*taraf, dy = Math.cos(yon)*taraf;
+        const pay = genislik * (.115 + .024*Math.sin(k*1.8));
+        if (!b.tarih || !daireler.some(f => Math.hypot(p.x-f.x,p.y-f.y)<f.pay)) {
+          const x = (p.x + pay*dx).toFixed(1), y = (p.y + pay*dy).toFixed(1);
+          const aci = (yon*180/Math.PI + 90 + taraf*6 + 4*Math.sin(k*1.7)).toFixed(1);
+          const olcek = (sinir(genislik*.027,.59,1.22)*(b.tarih ? .84 : 1)*(.97 + .06*Math.sin(k*.86))).toFixed(2);
+          const el = svg("use", {href:"#cift-tirnak",
+            transform:`translate(${x} ${y}) rotate(${aci}) scale(${olcek})`});
+          parcalar.append(el);
+          toynaklar.push({el,yol});
+        }
+        k++;
+        yol += aralik * (1 + .09*Math.cos(k*.8) + .055*Math.sin(k*2.45));
+      }
+    }
+    izler.replaceChildren(parcalar);
+  }
   // Tarihte aşağı ve yukarı kıvrılan kesim de tek yönde ilerler.
   // Her fotoğrafın konumu, o anki ekran boyutunda çizilen çemberden gelir.
   function tarihYolu(alan) {
@@ -75,43 +124,88 @@
     return {giris:durak[0].giris, cikis:durak.at(-1).cikis, d, yatay};
   }
 
+  let boy, ilkAdim, bitis, toplam;
   function ciz() {
     const alan = rota.getBoundingClientRect();
     const en = alan.width;
     const dar = matchMedia("(max-width:51rem)").matches;
-    const kutular = duraklar.map(durak => {
-      const kutu = durak.getBoundingClientRect();
-      return {ust:kutu.top - alan.top, alt:kutu.bottom - alan.top, kenar:kutu.left};
-    });
-    const sol = Math.max(kutular[0].kenar * .56, kutular[0].kenar - (dar ? 36 : 78));
+    const kutu = el => {
+      const r = el.getBoundingClientRect();
+      return {ust:r.top-alan.top, alt:r.bottom-alan.top, kenar:r.left-alan.left};
+    };
+    const kutular = duraklar.map(kutu);
+    const sol = Math.max(kutular[0].kenar * .53, kutular[0].kenar - (dar ? 36 : 78));
     const sag = en - sol;
     const orta = en / 2;
-    const sapma = Math.min(sol * (dar ? .27 : .4), 45);
-    const bitis = alan.height - Math.min(80, alan.width * .05 + 25);
+    const donus = dar ? 38 : sinir(en*.068,55,96);
+    const icPay = dar ? 30 : 54;
     const serit = tarihYolu(alan);
-    const tarihBoyu = Math.min(1, 44 / zarf.offsetWidth);
-    let x = en * .74, y = zarf.offsetWidth * .48;
-
-    iz.replaceChildren();
+    const ilk = kutu(giris);
+    const solIlk = Math.max(ilk.kenar * .48, ilk.kenar - 80);
+    const alfabe = kutu(harfler);
+    const ilkAlt = Math.max(kutu(giris.querySelector(".ota-nedir-film")).alt,
+      kutu(giris.querySelector(".ota-nedir-metin")).alt);
+    boy = geyik.offsetWidth;
+    const yuru = sinir(sol*1.45,38,dar ? 62 : 105) / boy;
+    const once = Math.min(yuru,sinir(solIlk*1.43,36,98) / boy);
+    const tarihBoyu = Math.min(yuru,46 / boy);
+    // Kısa dizüstü ekranlarında boynuzlar giriş düğmesinin altında kalsın.
+    const dugme = kutu(filmAlani.querySelector(".ota-kesfet"));
+    ilkAdim = Math.round(ilk.ust*.38);
+    const basBoyu = sinir((ilkAdim-dugme.alt-14)/(boy*.87),.62,1);
+    const araclar = kutu(filmAlani.querySelector(".ota-film-araclari"));
+    bitis = alan.height - Math.max(18, yuru*boy*.3);
+    let x = Math.min(orta,araclar.kenar-boy*.36-12), y = ilkAdim;
+    toplam = 0;
     bolumler.length = 0;
+    let tumYol = `M${x} ${y}`;
     // Yatay tarih şeridinde kaydırma aralığı ile yolun uç noktaları farklıdır.
-    function ekle(sonX, sonY, d, alt = sonY, olcek = 1) {
-      const parca = document.createElementNS(iz.namespaceURI, "path");
-      parca.setAttribute("d", `M${x} ${y} ${d}`);
-      iz.append(parca);
+    function ekle(sonX,sonY,d,alt=sonY,olcek=yuru,tarih=false) {
+      const parca = svg("path",{d:`M${x} ${y} ${d}`});
       const onceki = bolumler.at(-1);
-      bolumler.push({parca, ust:onceki?.alt ?? y, alt, bas:onceki?.olcek ?? 1, olcek,
-        uzunluk:parca.getTotalLength(), aci:sonX < orta ? -14 : 14});
+      const ilk = toplam;
+      toplam += parca.getTotalLength();
+      bolumler.push({parca,ust:onceki?.alt ?? y,alt,bas:onceki?.olcek ?? basBoyu,olcek,ilk,son:toplam,tarih});
+      tumYol += d;
       x = sonX;
       y = sonY;
     }
-
+    // Yanlarda yayın ortası sayfanın dışına doğru açılır. Giriş ve çıkış
+    // teğetlerini dikey tutarak bir sonraki kıvrıma kesintisiz bağla.
+    function kenardan(son,olcek=yuru) {
+      const yon = x < orta ? 1 : -1;
+      const h = son-y;
+      const pay = Math.min(x,en-x);
+      const yay = Math.min(118,h*.25,Math.max(0,pay - boy*olcek*.39 - 4));
+      const tepe = x - yon*yay;
+      const cy = y + h*(yon===1 ? .45 : .55);
+      ekle(x,son,`C${x} ${y+h*.14} ${tepe} ${cy-h*.27} ${tepe} ${cy}
+        S${x} ${son-h*.14} ${x} ${son}`,son,olcek);
+    }
+    // Her geçiş, üstteki ve alttaki içeriğin arasındaki gerçek boşluğa göre çizilir.
+    // Kıvrımların tepeleri duraktan durağa değişir.
+    function karsiya(nx,ust,alt,tepeler,olcek=yuru) {
+      const w=nx-x, h=alt-ust, son=alt+donus;
+      const [a,b,c,ortaX]=tepeler;
+      const yatay = t=>x+w*t;
+      const dusey = t=>ust+h*(dar ? .5+(t-.5)*.52 : t);
+      const kenar = dar ? .24 : .19;
+      const x1=yatay(kenar), x2=yatay(ortaX), x3=yatay(1-kenar);
+      const y1=dusey(a), y2=dusey(b), y3=dusey(c);
+      ekle(nx,son,`C${x} ${y1} ${yatay(kenar*.43)} ${y1} ${x1} ${y1}
+        S${x2-w*.12} ${y2} ${x2} ${y2}
+        S${x3-w*.1} ${y3} ${x3} ${y3}
+        S${nx} ${y3} ${nx} ${son}`,son,olcek);
+    }
     function tarihtenGec(kutu, sonraki) {
       const [u, v] = serit.giris;
       const [a, b] = serit.cikis;
       const baslik = tarih.querySelector("h2").getBoundingClientRect().bottom - alan.top;
       if (serit.yatay) {
-        ekle(u, v, `C${x} ${y + 110} ${x - sapma} ${v - 65} ${u} ${v}`, baslik, tarihBoyu);
+        const ic = x + Math.min(en*.125,195);
+        const tepe = kutu.ust - (kutu.ust-y-donus)*.38;
+        ekle(u,v,`C${x} ${tepe-55} ${ic} ${tepe-100} ${ic} ${tepe}
+          S${u-53} ${v-160} ${u} ${v}`,baslik,tarihBoyu);
       } else {
         // Dikey şeride, başlığın altındaki boşluktan gir.
         const kenar = Math.min(x, en * .05);
@@ -119,63 +213,146 @@
         ekle(kenar, baslik, `C${x} ${y + 75} ${kenar} ${baslik - 145} ${kenar} ${baslik}`, baslik, tarihBoyu);
         ekle(u, v, `C${kenar} ${ara + 22} ${u} ${ara - 8} ${u} ${v}`, v, tarihBoyu);
       }
-      ekle(a, b, serit.d, serit.yatay ? kutu.alt + 12 : b, tarihBoyu);
-      const son = sonraki.ust + 48;
+      ekle(a, b, serit.d, serit.yatay ? kutu.alt + 12 : b, tarihBoyu,true);
+      const son = sonraki.ust + donus;
       const ara = (kutu.alt + sonraki.ust) / 2;
-      ekle(sag, son, `C${a} ${ara} ${sag} ${ara - 55} ${sag} ${son}`);
-    }
-
-    // Harita ve takvim dâhil tüm geçişler sadece durakların arasındaki boşlukta.
-    const basla = kutular[0].ust;
-    ekle(sol, basla + 40, `C${en * .59} ${basla * 1.1} ${sol} ${-basla * .32} ${sol} ${basla + 40}`);
-    kutular.forEach((kutu, i) => {
-      const diger = kutular[i + 1];
-      if (duraklar[i] === tarih) {
-        tarihtenGec(kutu, diger);
-        return;
+      if (serit.yatay) {
+        const ic = sag - Math.min(en*.14,210);
+        ekle(sag,son,`C${a+66} ${kutu.alt+23} ${ic} ${kutu.alt-10} ${ic} ${ara-10}
+          S${sag} ${ara+28} ${sag} ${son}`);
+      } else {
+        ekle(sag,son,`C${a} ${ara+30} ${sag} ${ara-55} ${sag} ${son}`);
       }
-      const yon = x < orta ? 1 : -1;
-      const son = kutu.alt - 36;
-      const boy = son - y;
-      ekle(x, son, `C${x - yon * sapma} ${y + boy * .37} ${x + yon * sapma} ${son - boy * .3} ${x} ${son}`);
-      if (!diger || duraklar[i + 1] === tarih) return;
-      const seviye = (kutu.alt + diger.ust) / 2;
-      const r = Math.min((diger.ust - kutu.alt) * .32, en * .048);
-      const nx = yon > 0 ? sag : sol;
-      const halka = orta + yon * en * .06;
-      ekle(nx, diger.ust + 40, `C${x} ${seviye + 1.9*r} ${halka - yon*2.6*r} ${seviye - 1.4*r} ${halka} ${seviye}
-        c${yon * 1.9*r} ${1.12*r} ${-yon * 1.76*r} ${1.5*r} 0 0
-        C${halka + yon*1.8*r} ${seviye - 1.55*r} ${nx} ${seviye - r} ${nx} ${diger.ust + 40}`);
+    }
+
+    // İlk adım film kenarında. Metin ve filmden sonra harflerin üstündeki boşluğu kullan.
+    ekle(solIlk,ilk.ust+icPay,`C${x-en*.14} ${y+ilk.ust*.5} ${solIlk} ${y-ilk.ust*.64} ${solIlk} ${ilk.ust+icPay}`,ilk.ust+icPay,once);
+    kenardan(ilkAlt-icPay,once);
+    karsiya(en-solIlk,ilkAlt,alfabe.ust,[.38,.71,.36,.46],once);
+    kenardan(alfabe.alt-donus,once);
+    karsiya(sol,alfabe.alt,kutular[0].ust,[.69,.32,.54,.58]);
+
+    kutular.forEach((d,i) => {
+      const diger = kutular[i+1];
+      if (duraklar[i] === tarih) return tarihtenGec(d,diger);
+      kenardan(d.alt-donus);
+      if (!diger || duraklar[i+1] === tarih) return;
+      if (x < orta) karsiya(sag,d.alt,diger.ust,[.61,.34,.65,.46]);
+      else if (duraklar[i].classList.contains("rota-atlas")) karsiya(sol,d.alt,diger.ust,[.43,.73,.37,.44]);
+      else karsiya(sol,d.alt,diger.ust,[.49,.79,.38,.57]);
     });
-    ekle(orta, bitis, `C${x} ${bitis + 35} ${orta * .5} ${bitis - 25} ${orta} ${bitis}`);
+    const sonY = kutular.at(-1).alt + (bitis-kutular.at(-1).alt)*.78;
+    ekle(orta,bitis,`C${x} ${sonY} ${en*.13} ${sonY} ${en*.21} ${sonY}
+      S${en*.405} ${bitis-(dar?70:152)} ${orta} ${bitis}`);
+    tumYol += `L${orta+(dar?15:28)} ${alan.height+8}`;
+    hat.setAttribute("d",tumYol);
+    izleriCiz(alan);
     rota.classList.add("iz-hazir");
-    konumla();
+    hedefBul(true);
+  }
+  // Kaydırma hedefini patikadaki gerçek mesafeye çevir. Dururken adım döngüsü de durur.
+  let hedef = 0, konum = 0, adim = 0, yon = -1.21, tempo = 0;
+  let kare = 0, sonZaman = 0, gorunur = false, poz, yukleniyor = false;
+  let sonAdim = 0;
+
+  function hedefBul(aninda = false) {
+    const alan = rota.getBoundingClientRect();
+    // Ekranın altında az yer varsa da son adım alt bilgiye ulaşsın.
+    const kalan = document.documentElement.scrollHeight - scrollY - innerHeight;
+    const odak = Math.max(innerHeight*.54 - alan.top, bitis - kalan);
+    const merkez = Math.min(odak, ilkAdim+Math.max(0,scrollY-65));
+    const b = bolumler.find(k => k.alt >= merkez) || bolumler.at(-1);
+    const pay = sinir((merkez-b.ust)/(b.alt-b.ust),0,1);
+    hedef = sakin.matches ? 0 : b.ilk+(b.son-b.ilk)*pay;
+    if (aninda || Math.abs(konum-hedef)>innerHeight*2.3) konum=hedef;
+    baslat();
   }
 
-  function konumla() {
-    kare = 0;
-    const merkez = innerHeight * .53 - rota.getBoundingClientRect().top;
-    const bolum = bolumler.find(b => b.alt >= merkez) || bolumler.at(-1);
-    const oran = Math.max(0, Math.min(1, (merkez - bolum.ust) / (bolum.alt - bolum.ust)));
-    const nokta = bolum.parca.getPointAtLength(bolum.uzunluk * oran);
-    const olcek = bolum.bas + (bolum.olcek - bolum.bas) * oran;
-    const aci = bolum.aci * Math.sin(oran * Math.PI);
-    zarf.style.transform = `translate3d(${nokta.x}px,${nokta.y}px,0) translate(-50%,-50%) rotate(${aci}deg) scale(${olcek})`;
-    zarf.style.visibility = sakin.matches ? "hidden" : "visible";
+  function baslat() {
+    if (!kare && gorunur && !document.hidden) kare=requestAnimationFrame(guncelle);
   }
-  function kaydir() {
-    if (!kare && !sakin.matches) kare = requestAnimationFrame(konumla);
-  }
-  const boyut = new ResizeObserver(ciz);
-  [rota, ...duraklar].forEach(el => boyut.observe(el));
-  sakin.addEventListener("change", konumla);
-  ciz();
-  new IntersectionObserver(([alan]) => {
-    if (alan.isIntersecting) {
-      kaydir();
-      window.addEventListener("scroll", kaydir, {passive:true});
-    } else {
-      window.removeEventListener("scroll", kaydir);
+  function guncelle(zaman) {
+    kare=0;
+    if (!gorunur || document.hidden) return;
+    const dt = Math.min(50,Math.max(1,zaman-sonZaman));
+    sonZaman=zaman;
+    const once = konum;
+    const fark = hedef-konum;
+    konum += Math.abs(fark)<.35 ? fark : fark*(1-Math.exp(-dt/83));
+    const b=bolumler.find(k=>k.son>=konum) || bolumler.at(-1);
+    const d=sinir(konum-b.ilk,0,b.son-b.ilk);
+    const t=d/(b.son-b.ilk);
+    const olcek=b.bas+(b.olcek-b.bas)*t;
+    while (sonIz < toynaklar.length && toynaklar[sonIz].yol < konum) {
+      toynaklar[sonIz++].el.classList.add("basildi");
     }
-  }).observe(rota);
+    while (sonIz && toynaklar[sonIz-1].yol >= konum) {
+      toynaklar[--sonIz].el.classList.remove("basildi");
+    }
+    const hareket=konum-once;
+    if (Math.abs(hareket)>.06) {
+      sonAdim=zaman;
+      const a=b.parca.getPointAtLength(Math.max(0,d-5));
+      const c=b.parca.getPointAtLength(d+5);
+      // Ön çapraz görüşte, dört bacak da dar patikada okunur.
+      const egim=Math.atan2((c.x-a.x)*Math.sign(hareket),Math.abs(c.y-a.y));
+      const bakis=sinir(egim*.84-.03,-1.32,1.12);
+      yon += (bakis-yon)*(1-Math.exp(-dt/82));
+    } else if (konum===0) yon=-1.21;
+    const hiz=sinir(Math.abs(hareket)*1000/dt/(boy*olcek*.52),0,2.65);
+    tempo+=(Math.min(1,hiz*1.8)-tempo)*(1-Math.exp(-dt/76));
+    adim += hiz*dt/1000;
+    const p=b.parca.getPointAtLength(d);
+    const ayak=p.y+Math.min(1,konum/150)*olcek*boy*.24;
+    geyik.style.transform=`translate3d(${p.x}px,${ayak}px,0) translate(-50%,-92%) scale(${olcek})`;
+    if (poz) {
+      poz(yon,adim,tempo,zaman/1000);
+      geyik.classList.add("hazir");
+    } else {
+      geyik.classList.toggle("yuruyor",tempo>.1);
+      geyik.style.setProperty("--kare",Math.floor((adim%1)*12)*100/11+"%");
+      geyik.style.setProperty("--yon",yon>0 ? -1 : 1);
+    }
+    if (!sakin.matches && (hedef!==konum || tempo>.003 || zaman-sonAdim<1250)) baslat();
+  }
+
+  // WebGL olmayan cihazlarda da aynı modelden alınan saydam adım karelerini kullan.
+  async function modeliYukle() {
+    if (yukleniyor || sakin.matches || !window.WebGL2RenderingContext) return;
+    yukleniyor = true;
+    try {
+      const {alageyik} = await import("./alageyik.js");
+      poz=await alageyik(tuval);
+      baslat();
+    } catch {
+      geyik.classList.remove("hazir");
+    }
+  }
+  tuval.addEventListener("webglcontextlost",event=>{
+    event.preventDefault();
+    geyik.classList.remove("hazir");
+    poz=null;
+  });
+  tuval.addEventListener("webglcontextrestored",()=>{yukleniyor=false;modeliYukle()});
+
+  const boyut=new ResizeObserver(ciz);
+  [rota,filmAlani,giris,harfler,...duraklar].forEach(el=>boyut.observe(el));
+  sakin.addEventListener("change",()=>{
+    if (sakin.matches) tempo=0;
+    hedefBul(true);
+    modeliYukle();
+  });
+  document.addEventListener("visibilitychange",baslat);
+  const kaydir = () => hedefBul();
+  ciz();
+  new IntersectionObserver(([alan])=>{
+    gorunur=alan.isIntersecting;
+    if (gorunur) {
+      hedefBul(true);
+      modeliYukle();
+      window.addEventListener("scroll",kaydir,{passive:true});
+    } else {
+      window.removeEventListener("scroll",kaydir);
+    }
+  },{rootMargin:"180px"}).observe(rota);
 })();

@@ -14,13 +14,13 @@
 <link rel="stylesheet" href="assets/css/harf-yolculugu.css?v=3">
 <link rel="preload" href="assets/fonts/EBGaramond-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/film/tanitim-kapak.webp?v=bozkir-84" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/ana-sayfa.css?v=116">
+<link rel="stylesheet" href="assets/css/ana-sayfa.css?v=117">
 <link rel="stylesheet" href="assets/css/alfabe-nedir.css?v=2">
 <link rel="stylesheet" href="assets/css/ulke-alfabeleri.css?v=113">
 <link rel="stylesheet" href="assets/css/vitrin.css?v=takvim3">
 <link rel="stylesheet" href="assets/css/takvim.css?v=3">
 <link rel="stylesheet" href="assets/css/ana-takvim.css?v=2">
-<link rel="stylesheet" href="assets/css/ana-yolculuk.css?v=2">
+<link rel="stylesheet" href="assets/css/ana-yolculuk.css?v=5">
 </head>
 <body data-kok="">
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -118,6 +118,21 @@
 <script src="assets/js/film-akisi.js?v=84"></script>
 </section>
 
+<div class="ana-patika">
+  <div class="rota-iz" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <defs>
+        <g id="cift-tirnak">
+          <path d="M-.9 5C-4 7-7 4-6 1Q-5.4-2.7-1.6-6.7Q-.2-5-.9 5M.9 5C4 7 7 4 6 1Q5.4-2.7 1.6-6.7Q.2-5 .9 5"/>
+        </g>
+        <path id="patika-hatti"/>
+      </defs>
+      <g class="patika-izler"></g>
+    </svg>
+    <div class="alageyik">
+      <canvas width="384" height="384"></canvas>
+    </div>
+  </div>
 <section class="ota-nedir" id="ortak-alfabe-nedir" aria-labelledby="b-nedir">
   <div class="kap">
     <div class="ota-nedir-metin">
@@ -185,11 +200,7 @@
   </div>
 </section>
 
-<section class="ana-rota" aria-label="Turkuaz zarfın yolculuğu">
-  <div class="rota-iz" aria-hidden="true">
-    <svg></svg>
-    <img src="assets/img/harf-yolculugu/zarf.webp" width="480" height="288" loading="lazy" alt="">
-  </div>
+<section class="ana-rota" aria-label="Alageyik’in izinde">
   <div class="rota-duraklar">
     <section class="rota-durak rota-kitap" aria-labelledby="b-dk">
       <div class="durak-metin">
@@ -517,6 +528,8 @@
   </div>
 </section>
 
+</div>
+
 <dialog class="tk-detay" id="takvim-detay" aria-labelledby="takvim-baslik">
   <button class="kapat" type="button" data-kapat="takvim-detay" aria-label="Kapat" autofocus>×</button>
   <p class="tk-tarih"></p>
@@ -587,6 +600,6 @@
 <script src="assets/js/harf-yolculugu.js?v=3"></script>
 <script src="assets/js/takvim.js?v=6"></script>
 <script src="assets/js/vitrin.js?v=takvim3"></script>
-<script src="assets/js/ana-yolculuk.js?v=2"></script>
+<script src="assets/js/ana-yolculuk.js?v=5"></script>
 </body>
 </html>
