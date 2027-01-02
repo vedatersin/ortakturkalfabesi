@@ -70,3 +70,35 @@ html,body,#app{width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-b
   .modes strong{padding-right:22px;margin-bottom:.4em}
 }
 #app{overflow:clip}
+
+/* Nasıl oynanır: okunan adım vurgulanır. */
+.steps{list-style:none;counter-reset:adim;margin:0;padding:0;display:grid;gap:8px;text-align:left}
+.steps li{counter-increment:adim;display:flex;gap:.8em;align-items:center;padding:.6em .9em;border-radius:8px;border:1px solid #dfc29b33;font-size:clamp(15px,1.2vw,20px);line-height:1.4}
+.steps li::before{content:counter(adim);flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:#69191d;color:#ffe3b3;font:800 .9em Manrope}
+.steps li.on{background:#195356;border-color:#ffddaf}
+.sheet p.steps-note{font-size:clamp(13px,1vw,16px);opacity:.85;justify-self:center}
+@media(max-height:500px){
+  .steps{gap:4px}
+  .steps li{font-size:13px;padding:.3em .7em}
+}
+@media(max-width:520px) and (max-height:560px){
+  .sheet.help{padding:16px;gap:8px}
+  .steps{gap:5px}
+  .steps li{font-size:14px;line-height:1.32;gap:.6em;padding:.35em .55em}
+  .sheet p.steps-note{line-height:1.33}
+}
+/* Telefon yatayken site başlığı tezgâhın kullanabildiği yüksekliği azaltır. */
+@media(min-width:521px) and (max-height:350px){
+  #overlay:has(.help){padding:4px}
+  .sheet.help{padding:14px;gap:6px;max-width:min(98vw,740px)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps li{line-height:1.25;padding:.25em .36em;gap:.4em}
+  .sheet p.steps-note{line-height:1.23;max-width:70ch}
+  .sheet.help .leather{min-height:36px;padding:.5em 1em}
+}
+@media(min-width:521px) and (max-height:254px){
+  .sheet.help{gap:4px;padding:12px}
+  .help h2{font-size:20px}
+  .steps li,.sheet p.steps-note{font-size:12px;line-height:1.2;max-width:100%}
+  .sheet.help .leather{min-height:32px}
+}

@@ -1,8 +1,8 @@
 // Same loom coordinates and controls as the WebGL renderer. No extra
 // resources on capable devices. Cache the wool texture once per design.
-import {COLS as N,ROWS as M} from './kilim.js?v=istar10'
-import {fabric} from './wool.js?v=istar10'
-import {dyes} from './designs.js?v=istar10'
+import {COLS as N,ROWS as M} from './kilim.js?v=istar11'
+import {fabric} from './wool.js?v=istar11'
+import {dyes} from './designs.js?v=istar11'
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches

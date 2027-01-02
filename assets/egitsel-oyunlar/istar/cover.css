@@ -14,7 +14,7 @@
   position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;
 }
 #app[data-screen=home]::before{
-  inset:-10%;background:url(assets/istar-tezgah.webp?v=istar10) center / cover;
+  inset:-10%;background:url(assets/istar-tezgah.webp?v=istar11) center / cover;
   filter:blur(30px) brightness(.48)
 }
 #app[data-screen=home] #dust{z-index:4;opacity:.46}
@@ -56,7 +56,7 @@
 .levelPlay b{font-size:.86em;background:#ffe5ae;padding:.38em .7em;color:#452315;text-shadow:none;border-radius:1.3em}
 .woven:active,.levelPlay:active{translate:0 .14em}
 @media(max-aspect-ratio:11/10){
-  #app[data-screen=home]::before{background-image:url(assets/istar-dikey.webp?v=istar10)}
+  #app[data-screen=home]::before{background-image:url(assets/istar-dikey.webp?v=istar11)}
   .coverScene{width:min(105vw,80dvh);aspect-ratio:1122/1402}
   .coverScene .inscription{inset:4% 16% auto;width:68%;height:13%}
   .coverMenu{top:54.5%;left:49.5%;width:56%;gap:2.24cqw}
@@ -75,7 +75,7 @@
   .levelPlay{font-size:1.88cqw;min-height:5.85cqw}
 }
 @media(max-aspect-ratio:3/5){
-  #app[data-screen=home]::before{background-image:url(assets/istar-telefon.webp?v=istar10)}
+  #app[data-screen=home]::before{background-image:url(assets/istar-telefon.webp?v=istar11)}
   .coverScene{width:clamp(100vw,47.45dvh,110vw);aspect-ratio:864/1821}
   .coverScene .inscription{inset:19% 16% auto;width:68%;height:8%}
   .coverMenu{width:81%;top:min(79%,calc(50% + 50dvh - 27cqw - env(safe-area-inset-bottom)));gap:2.8cqw}

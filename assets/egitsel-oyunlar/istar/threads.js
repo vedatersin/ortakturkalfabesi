@@ -1,8 +1,8 @@
 // One geometric warp per column and one continuous, interlaced weft per pass.
 // Coordinates are in the same world as the Blender rollers. Y increases up the loom.
-import * as T from './actors/three-gltf.js?v=istar10'
-import {COLS as N,ROWS as M} from './kilim.js?v=istar10'
-import {dyes} from './designs.js?v=istar10'
+import * as T from './actors/three-gltf.js?v=istar11'
+import {COLS as N,ROWS as M} from './kilim.js?v=istar11'
+import {dyes} from './designs.js?v=istar11'
 export const W=8, left=-4, bottom=-2.79, pitch=5.03/M, dx=W/N
 const {sin,cos,PI}=Math, clamp=(t,a,b)=>Math.min(b,Math.max(a,t))
 const palette=dyes.map(d=>new T.Color(d))

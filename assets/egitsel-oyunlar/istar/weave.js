@@ -1,6 +1,6 @@
-import {COLS as N, ROWS as M, motifNames} from './kilim.js?v=istar10'
-import {fabric} from './wool.js?v=istar10'
-import {dyes} from './designs.js?v=istar10'
+import {COLS as N, ROWS as M, motifNames} from './kilim.js?v=istar11'
+import {fabric} from './wool.js?v=istar11'
+import {dyes} from './designs.js?v=istar11'
 
 const $=q=>document.querySelector(q)
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
@@ -52,7 +52,7 @@ let flatOnly=!window.WebGL2RenderingContext
 async function buildEngine(){
  if(!flatOnly){
    try{
-     const m=await import('./engine.js?v=istar10')
+     const m=await import('./engine.js?v=istar11')
      const gl=await m.build()
      gl.canvas.addEventListener('webglcontextlost',()=>{
        flatOnly=true;loader=null
@@ -64,7 +64,7 @@ async function buildEngine(){
      console.warn('3B tezgâh başlatılamadı, iki boyutlu tezgâha geçiliyor.',error)
    }
  }
- const m=await import('./loom-flat.js?v=istar10')
+ const m=await import('./loom-flat.js?v=istar11')
  return m.build()
 }
 export function warm(){
@@ -222,7 +222,7 @@ function glide(){
  const from=s.count
  const duration=reduced?65:Math.max(85,(easy()?195:medium()?222:315)*(N-from)/N)
  s.locked=true
- api.sound()
+ api.effect('mekik')
  update()
  const begin=performance.now()
  function tick(t){
@@ -247,7 +247,7 @@ function beat(){
  s.locked=true
  update()
  engine.press(strike=>{
-   if(!easy()||strike===4)api.sound(true)
+   if(!easy()||strike===4)api.effect('kirkit')
    if(strike!==4)return
    if(!easy()&&!medium()){
      streak=perfect?streak+1:0

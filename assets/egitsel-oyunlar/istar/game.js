@@ -1,9 +1,10 @@
-import * as loom from './weave.js?v=istar10'
-import {makeAlphabet} from './alphabet.js?v=istar10'
-import {alphabet} from './letters.js?v=istar10'
-import {fabric} from './wool.js?v=istar10'
-import {ROWS,COLS} from './kilim.js?v=istar10'
-import {dyes} from './designs.js?v=istar10'
+import * as loom from './weave.js?v=istar11'
+import {makeAlphabet} from './alphabet.js?v=istar11'
+import {alphabet} from './letters.js?v=istar11'
+import {fabric} from './wool.js?v=istar11'
+import {ROWS,COLS} from './kilim.js?v=istar11'
+import {dyes} from './designs.js?v=istar11'
+import {makeSound} from './ses.js?v=istar11'
 
 const $=q=>document.querySelector(q)
 const app=$('#app'), content=$('#content'), ui=$('#system'), overlay=$('#overlay')
@@ -39,42 +40,22 @@ const levels=[
 ]
 let level=levels.find(([key])=>key===read('difficulty','easy'))||levels[0]
 const difficulty=()=>level[0]
-let muted=read('muted',false),screen='',audioCtx,toastId,modalClose,focusBefore
-const voice=new Audio()
-let voiceRequest=0
+let muted=read('muted',false),screen='',toastId,modalClose,focusBefore
+const audio=makeSound({muted:()=>muted,screen:()=>screen})
 const link={
-  sound,quiet,toast,sheet,close:closeSheet,settings,difficulty,pronounce,saveCard,
+  effect,quiet,toast,sheet,close:closeSheet,settings,difficulty,pronounce,saveCard,
   persist:state=>abc.persist(state),book:()=>abc.motifs(),letters:()=>abc.gallery(),
   reward:i=>abc.reward(i),finish:()=>abc.motifReward()
 }
-const abc=makeAlphabet({read,store,display,sheet,btn,icon,saveCard,pronounce,quiet,difficulty,
-  speaking:()=>!voice.paused&&!voice.ended&&voice.readyState>=2,
+const abc=makeAlphabet({read,store,display,sheet,btn,icon,saveCard,pronounce,narrate,quiet,difficulty,
+  speaking:()=>audio.speaking(),
   enter:state=>loom.enter(link,state,Number.isInteger(state.letter))
 })
 
 function toast(t){let n=$('#notice');n.textContent=t;n.classList.toggle('on',!!t);clearTimeout(toastId);toastId=setTimeout(()=>n.classList.remove('on'),2600)}
-function sound(beat=false){
-  if(muted||!window.AudioContext)return
-  try{
-    const a=audioCtx??=new AudioContext()
-    if(a.state==='suspended')a.resume()
-    const b=a.createBuffer(1,Math.floor(a.sampleRate*(beat ? .26 : .11)),a.sampleRate),s=b.getChannelData(0)
-    let prev=0
-    for(let i=0;i<s.length;i++){
-      let t=i/a.sampleRate
-      prev=.71*prev+.29*(Math.random()*2-1)
-      s[i]=beat?(.36*Math.sin(913*t)+.12*Math.cos(2230*t)+prev*.36)*Math.exp(-29*t)+prev*.3*Math.exp(-Math.abs(t-.097)*70):prev*.13*Math.sin(Math.PI*i/s.length)
-    }
-    let src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start()
-  }catch{}
-}
-
-// Aynı oynatıcıyı turda, tezgâhta ve ödül ekranında kullan.
-// Hızlı seçimde önceki isteğin hatası yeni harfin sesini kesmesin.
-function quiet(){
-  voiceRequest++
-  voice.pause()
-}
+function effect(kind){audio.effect(kind)}
+function quiet(){audio.quiet()}
+function narrate(names,step){audio.narrate(names,step)}
 function pronounce(i,requested=false){
   quiet()
   if(muted){
@@ -82,13 +63,10 @@ function pronounce(i,requested=false){
     return
   }
   if(document.hidden||!alphabet[i])return
-  const request=voiceRequest
-  voice.src='ses/harf/'+String(i+1).padStart(2,'0')+'.mp3?v=istar10'
   const prompt='Harf sesini dinlemek için hoparlöre dokun.'
-  voice.play().then(()=>{
-    if(request===voiceRequest&&$('#notice').textContent===prompt)toast('')
+  audio.play('ses/harf/'+String(i+1).padStart(2,'0')+'.mp3?v=istar11').then(current=>{
+    if(current&&$('#notice').textContent===prompt)toast('')
   }).catch(error=>{
-    if(request!==voiceRequest)return
     // Doğrudan alfabe bağlantısında tarayıcı ilk dokunuşu bekleyebilir.
     if(error.name==='NotAllowedError'&&!requested)return
     toast(prompt)
@@ -104,6 +82,7 @@ function nav(){
     (!embedded&&document.fullscreenEnabled?disc('full','Tam ekran','full'):'')
 }
 function closeSheet(){
+  quiet()
   overlay.hidden=true
   overlay.replaceChildren()
   modalClose=null
@@ -125,7 +104,7 @@ function sheet(html,onClose=closeSheet){
   overlay.hidden=false
   overlay.scrollTop=0
   $('#studio').inert=$('#stage').inert=ui.inert=true
-  overlay.querySelector('button,input')?.focus({preventScroll:true})
+  overlay.querySelector('button:not([hidden]),input')?.focus({preventScroll:true})
 }
 function display(s,html=''){
   abc.leave()
@@ -134,6 +113,7 @@ function display(s,html=''){
   loom.leave()
   $('#loomHud').replaceChildren()
   screen=app.dataset.screen=s
+  audio.level()
   content.innerHTML=html
   nav()
 }
@@ -141,9 +121,9 @@ function home(){
   display('home',`
     <div class="coverScene">
       <picture>
-        <source media="(max-aspect-ratio: 3/5)" srcset="assets/istar-telefon.webp?v=istar10">
-        <source media="(max-aspect-ratio: 11/10)" srcset="assets/istar-dikey.webp?v=istar10">
-        <img src="assets/istar-tezgah.webp?v=istar10" alt="Bilge elinde yün yumağı, Hakan ise kirkitle ahşap tezgâhın iki yanında." fetchpriority="high" draggable="false">
+        <source media="(max-aspect-ratio: 3/5)" srcset="assets/istar-telefon.webp?v=istar11">
+        <source media="(max-aspect-ratio: 11/10)" srcset="assets/istar-dikey.webp?v=istar11">
+        <img src="assets/istar-tezgah.webp?v=istar11" alt="Bilge elinde yün yumağı, Hakan ise kirkitle ahşap tezgâhın iki yanında." fetchpriority="high" draggable="false">
       </picture>
       <h1 class="inscription"><button data-act="istar" title="Istar ne demek?"><span>ISTAR</span></button></h1>
       <div class="coverMenu">
@@ -152,6 +132,28 @@ function home(){
         ${btn('settings','Ayarlar <b>'+level[1]+'</b>','settings','levelPlay')}
       </div>
     </div>`)
+}
+
+const steps=[
+  'Bir harf ya da motif seç. Tanıtımı izle ya da geç, sonra dokumaya başla.',
+  'Mekiği kaydır. Mekik, renkli ipi dikey ipliklerin arasından geçirir.',
+  'Kirkiti aşağı çek. Kirkit, tarak gibi dişleriyle ipi sıkıştırır.',
+  'Bütün sıraları doku, kilimini tamamla ve kartını indir!'
+]
+const stepNames=steps.map((_,i)=>'nasil_istar_'+(i+1))
+function help(){
+  sheet(`<h2>Nasıl oynanır?</h2>
+    <ol class="steps">${steps.map(text=>'<li>'+text+'</li>').join('')}</ol>
+    <p class="steps-note">Sürükleyebilir, düğmeye dokunabilir ya da boşluk tuşunu kullanabilirsin. Hangi adımları kendin yapacağını Ayarlar’dan seç.</p>
+    <div class="actions">${btn('hear','Dinle','sound','leather alt','hidden')}${btn('close','Anladım','next','leather primary')}</div>`)
+  $('.sheet').classList.add('help')
+  // Dört kayıt da eklenince Dinle düğmesi kendiliğinden görünür.
+  audio.hasAll(stepNames).then(all=>{const b=$('.help [data-act=hear]');if(b)b.hidden=!all})
+}
+function readHelp(){
+  if(muted)return toast('Dinlemek için önce sesi aç.')
+  const mark=i=>overlay.querySelectorAll('.steps li').forEach((li,n)=>li.classList.toggle('on',n===i))
+  narrate(stepNames,mark)
 }
 
 function settings(){
@@ -165,6 +167,8 @@ function settings(){
     <div class="actions">${btn('close','Vazgeç')}${btn('apply','Uygula','next','leather primary')}</div>`)
   $('.sheet').classList.add('prefs')
   $('.modes input:checked').focus({preventScroll:true})
+  // Seçilen zorluğun açıklaması okunur.
+  $('.modes').onchange=e=>narrate(['zorluk_'+e.target.value])
 }
 
 function saveCard(rows,pair=''){
@@ -194,16 +198,13 @@ function act(k){
   if(k==='sound'){
     muted=!muted
     store('muted',muted)
-    if(muted)quiet()
-    else {toast('');sound()}
+    audio.refresh()
+    if(!muted){toast('');effect()}
     nav()
     ui.querySelector('[data-act=sound]').focus({preventScroll:true})
     return
   }
-  if(k==='close'){
-    quiet()
-    return modalClose?modalClose():home()
-  }
+  if(k==='close')return modalClose?modalClose():home()
   if(k==='settings')return settings()
   if(k==='apply'){
     level=levels.find(([key])=>key===$('.modes input:checked').value)
@@ -213,11 +214,12 @@ function act(k){
     if(screen==='home')$('.levelPlay b').textContent=level[1]
     return
   }
-  if(k==='istar')return toast('Kilim dokunan bu ahşap tezgâha ıstar denir.')
-  if(k==='welcome')return sheet(`<h2>Nasıl oynanır?</h2>
-    <p>Bir harf ya da motif seç. Tanıtımı izleyebilir, Geç’e dokunarak doğrudan dokumaya başlayabilirsin.</p>
-    <p>Mekik, ipi dikey ipliklerin arasından geçirir. Kirkit, tarak gibi dişleriyle ipi aşağı bastırır. Ayarlar’dan hangi adımları kendin yapacağını seç.</p>
-    <p>Hareketleri sürükleyerek, düğmeye dokunarak ya da boşluk tuşuyla yapabilirsin. Kilimini bitirince kartını indir.</p>`+btn('close','Anladım','next','leather primary'))
+  if(k==='istar'){
+    toast('Kilim dokunan bu ahşap tezgâha ıstar denir.')
+    return narrate(['istar_nedir'])
+  }
+  if(k==='welcome')return help()
+  if(k==='hear')return readHelp()
   if(k==='letters')return abc.gallery(true)
   if(k==='motifs')return abc.motifs(true)
   if(k==='download')return download()
@@ -225,16 +227,13 @@ function act(k){
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]')
   if(!b||b.disabled)return
-  if(b.dataset.act!=='sound')sound()
+  if(b.dataset.act!=='sound')effect()
   act(b.dataset.act)
 })
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape'||e.defaultPrevented)return
   if(modalClose)act('close')
   else if(screen!=='home')home()
-})
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)quiet()
 })
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   for(let i=0;i<32;i++){

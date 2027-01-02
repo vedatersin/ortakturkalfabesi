@@ -1,8 +1,8 @@
-import * as T from './actors/three-gltf.js?v=istar10'
-import {threads,dx} from './threads.js?v=istar10'
-import {COLS as N,ROWS as M} from './kilim.js?v=istar10'
-import {dyes} from './designs.js?v=istar10'
-import {workshop} from './workshop.js?v=istar10'
+import * as T from './actors/three-gltf.js?v=istar11'
+import {threads,dx} from './threads.js?v=istar11'
+import {COLS as N,ROWS as M} from './kilim.js?v=istar11'
+import {dyes} from './designs.js?v=istar11'
+import {workshop} from './workshop.js?v=istar11'
 
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n))
 const {cos,sin,PI}=Math

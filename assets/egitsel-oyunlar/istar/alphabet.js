@@ -1,7 +1,7 @@
-import {alphabet,letterPattern} from './letters.js?v=istar10'
-import {COLS,ROWS,motifNames,motifPattern} from './kilim.js?v=istar10'
-import {fabric} from './wool.js?v=istar10'
-import {dyes} from './designs.js?v=istar10'
+import {alphabet,letterPattern} from './letters.js?v=istar11'
+import {COLS,ROWS,motifNames,motifPattern} from './kilim.js?v=istar11'
+import {fabric} from './wool.js?v=istar11'
+import {dyes} from './designs.js?v=istar11'
 
 // Özel harflerde yolculuktaki örnekler, diğerlerinde ses kayıtlarındaki sözcükler.
 const examples={
@@ -29,7 +29,7 @@ const bounded=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max?n:0
 const key=(set,i)=>set.key+'.'+(set===letter?alphabet[i][0]:i)
 const paint=(canvas,set,i)=>fabric(canvas,set.pattern(i).reverse(),dyes,{fringe:true})
 
-export function makeAlphabet({read,store,display,enter,sheet,btn,icon,saveCard,pronounce,speaking,quiet,difficulty}) {
+export function makeAlphabet({read,store,display,enter,sheet,btn,icon,saveCard,pronounce,narrate,speaking,quiet,difficulty}) {
   // Depolama kapalı olsa bile bu oturumun çalışmaları korunur.
   const saved=new Map()
   const record=(set,i)=>saved.get(key(set,i))??read(key(set,i),{})
@@ -156,7 +156,10 @@ export function makeAlphabet({read,store,display,enter,sheet,btn,icon,saveCard,p
         (example?.[1]||'“'+words[name[0]]+'” sözcüğünde '+name[1]+' harfini bulabilir misin?'):notes[i]
       begin.textContent=rows===ROWS?'Yeniden doku':started?'Devam et · %'+progress:title+'ni doku'
       download.hidden=!data.done
-      if(isLetter&&voice)pronounce(i)
+      if(voice){
+        if(isLetter)pronounce(i)
+        else narrate(['motif_'+(i+1)])
+      }
     }
     function stop(){
       clearTimeout(timer)
@@ -243,6 +246,7 @@ export function makeAlphabet({read,store,display,enter,sheet,btn,icon,saveCard,p
     panel.classList.add('abc-prize')
     paint(canvas,set,i)
     if(isLetter)pronounce(i)
+    else narrate(['kilim_bitti'])
     panel.onclick=e=>{
       switch(e.target.closest('[data-gallery]')?.dataset.gallery){
         case 'again': return start(set,i,true)
