@@ -271,13 +271,12 @@
       <table id="at-tablo" aria-labelledby="at-baslik">
         <thead><tr>${weekdays.map(day => `<th scope="col">${day}</th>`).join("")}</tr></thead>
         <tbody></tbody>
-      </table>
-      <div class="at-ozet" aria-live="polite" aria-atomic="true"></div>`;
+      </table>`;
 
     const picker = calendar.querySelector(".at-aylar");
     const keys = [...picker.children];
     const grid = calendar.querySelector("tbody");
-    const summary = calendar.querySelector(".at-ozet");
+    const summary = document.querySelector(".rota-takvim .at-ozet");
 
     function preview(item, active) {
       grid.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", button === active));

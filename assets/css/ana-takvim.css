@@ -1,12 +1,12 @@
-/* Ana sayfadaki aylık görünüm, haritayla paylaştığı sütuna göre ölçeklenir. */
-#ana-takvim {
+/* Ay ve seçilen gün, kendi sütunlarının genişliğine göre ölçeklenir. */
+#ana-takvim, .takvim-gunu {
   container-type:inline-size;
   min-width:0;
   color:var(--lacivert);
   --kalem:var(--turkuaz-koyu);
 }
-#ana-takvim button {border:0; padding:0; background:none; color:inherit; line-height:inherit}
-#ana-takvim button:focus-visible {outline:3px solid var(--lacivert); outline-offset:1px}
+:where(#ana-takvim, .takvim-gunu) button {border:0; padding:0; background:none; color:inherit; line-height:inherit}
+.rota-takvim button:focus-visible {outline:3px solid var(--lacivert); outline-offset:1px}
 .at-aylar {
   display:grid; grid-template-columns:repeat(12,auto); justify-content:space-between;
   font-size:clamp(.82rem,2.43cqi,1.03rem); line-height:1.2; font-weight:510;
@@ -56,7 +56,7 @@
 #at-tablo .at-devam[aria-pressed=false] span::before {inset:auto 23% 10%; height:3px; mask:none; transform:none; opacity:.55; border-radius:40%}
 .at-ozet {
   display:grid; align-items:center; grid-template-columns:32% minmax(0,1fr);
-  gap:clamp(1rem,4cqi,2.1rem); margin-top:clamp(1.45rem,4.7cqi,2rem);
+  gap:clamp(1rem,4cqi,2.1rem); margin-block:.45rem clamp(1.35rem,4.7cqi,2rem);
   font-size:clamp(.92rem,2.58cqi,1.08rem); line-height:1.36;
 }
 .at-foto {position:relative; isolation:isolate; margin:.3rem 5% .55rem 3%}
@@ -64,33 +64,33 @@
   content:""; position:absolute; inset:-2% 0 -2% -3%; z-index:-1;
   background:#4ca8bf; transform:rotate(2.5deg);
 }
-.at-baski,#ana-takvim .at-ikinci {
+.at-baski,.takvim-gunu .at-ikinci {
   display:grid; align-items:center; overflow:hidden;
   box-shadow:0 .34rem 1.1rem #092d4326; transform:rotate(-2.6deg); background:white;
 }
 .at-baski {aspect-ratio:1.34}
 .at-foto .tk-resim {width:126%; margin-left:-13%}
-#ana-takvim .at-ikinci {
+.takvim-gunu .at-ikinci {
   position:absolute; bottom:-10%; right:-11%; width:43%; aspect-ratio:1.35; transform:rotate(5deg);
-  border:3px solid white;
+  padding:0; border:3px solid white;
 }
 .at-bilgi p,.at-bos-ay p {margin:0; color:var(--metin)}
 .at-bilgi .at-tarih {color:var(--turkuaz-koyu); font-weight:710}
 .at-bilgi h4 {font-size:clamp(1.12rem,3.6cqi,1.52rem); font-weight:715; line-height:1.16; margin:.26em 0 .39em}
-#ana-takvim .at-oku {
+.takvim-gunu .at-oku {
   display:inline-flex; align-items:center; gap:.4em; min-height:2rem; margin-top:.18em;
   font-weight:710; color:var(--turkuaz-koyu); text-align:left;
   text-decoration:underline; text-underline-offset:.21em;
 }
-.at-bos-ay {grid-column:1/-1; text-align:center}
+.at-bos-ay {grid-column:1/-1}
 @media (hover:hover) {
   #ana-takvim .at-aylar button:not([aria-pressed=true]):hover span {color:var(--turkuaz-koyu); text-decoration:underline; text-underline-offset:.23em}
-  #ana-takvim .at-oku:hover {color:var(--lacivert)}
+  .takvim-gunu .at-oku:hover {color:var(--lacivert)}
   #at-tablo button:hover span {background:var(--su-acik)}
-  #ana-takvim .at-ikinci:hover {transform:rotate(2deg) translateY(-3px)}
+  .takvim-gunu .at-ikinci:hover {transform:rotate(2deg) translateY(-3px)}
 }
 @media (prefers-reduced-motion:no-preference) {
-  #at-tablo button span,#ana-takvim .at-ikinci {transition:background-color .15s, transform .18s}
+  #at-tablo button span,.takvim-gunu .at-ikinci {transition:background-color .15s, transform .18s}
 }
 @container (max-width:34.5rem) {
   .at-aylar {grid-template-columns:repeat(6,auto); justify-content:stretch; font-size:clamp(.76rem,3.66cqi,.98rem)}
@@ -104,10 +104,11 @@
 @container (max-width:28rem) {
   .at-ozet {grid-template-columns:28% minmax(0,1fr); row-gap:.7rem}
   .at-bilgi {display:contents}
+  .at-ozet {text-align:left}
   .at-bilgi .at-tarih,.at-bilgi h4 {grid-column:2}
   .at-bilgi h4 {margin:0}
   .at-bilgi .at-tarih {align-self:end}
-  .at-bilgi p:not(.at-tarih),#ana-takvim .at-bilgi .at-oku {grid-column:1/-1; margin:0}
+  .at-bilgi p:not(.at-tarih),.takvim-gunu .at-bilgi .at-oku {grid-column:1/-1; margin:0}
   .at-foto {grid-row:1/3}
 }
 @container (max-width:21rem) {

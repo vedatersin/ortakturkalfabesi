@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="assets/css/ulke-alfabeleri.css?v=113">
 <link rel="stylesheet" href="assets/css/vitrin.css?v=takvim3">
 <link rel="stylesheet" href="assets/css/takvim.css?v=3">
-<link rel="stylesheet" href="assets/css/ana-takvim.css?v=1">
-<link rel="stylesheet" href="assets/css/ana-yolculuk.css?v=1">
+<link rel="stylesheet" href="assets/css/ana-takvim.css?v=2">
+<link rel="stylesheet" href="assets/css/ana-yolculuk.css?v=2">
 </head>
 <body data-kok="">
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -294,10 +294,10 @@
 </div></div>
     </section>
   </div>
-</section>
 
 <section class="ota-tarih" id="alfabe-tarihi" aria-labelledby="b-tarih">
   <div class="kap">
+    <div class="durak-adi"><span aria-hidden="true">04</span>Tarihçe</div>
     <h2 id="b-tarih">Ortak Türk Alfabesi’nin <em>Tarihsel Gelişimi</em></h2>
     <ol class="ota-yol" role="list">
       <li style="--sira:1">
@@ -434,10 +434,15 @@
   </script>
 </section>
 
-<div class="ana-cografya">
-  <section class="alfabe-yolculugu" id="alfabe-haritasi" aria-labelledby="b-harita">
-    <h2 id="b-harita"><a href="atlas/index.html">Türk Dünyası <em>Atlası</em><svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a></h2>
-    <p id="harita-yonerge">Haritada bir ülke seç, üç boyutlu Atlas’ta yolculuğa başla.</p>
+  <div class="ana-cografya rota-duraklar">
+    <section class="rota-durak rota-atlas alfabe-yolculugu" id="alfabe-haritasi" aria-labelledby="b-harita">
+      <div class="durak-metin">
+        <div class="durak-adi"><span aria-hidden="true">05</span>Atlas</div>
+        <h2 id="b-harita">Türk Dünyası <em>Atlası</em></h2>
+        <p id="harita-yonerge">Haritada bir ülke seç, başkentini ve alfabesini keşfet. İpek Yolu’nu izleyerek şehirler arasında yolculuk yap.</p>
+        <a class="rota-git" href="atlas/index.html">Atlas’ı aç<svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a>
+      </div>
+      <div class="rota-harita">
     <div class="harita-duzen alfabe-sahne">
       <div class="harita devlet-haritasi" id="haritaDevlet">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="24 56 914 452" role="group" aria-label="Türk Dünyası Atlası’nda ülke seç" aria-describedby="harita-yonerge">
@@ -495,12 +500,22 @@
         <a href="atlas/ulke/tk.html" data-kod="tk"><img src="assets/img/bayrak/tm.svg" width="30" height="20" loading="lazy" alt="">Türkmenistan</a>
         <a href="atlas/ulke/kktc.html" data-kod="kktc"><img src="assets/img/bayrak/kktc.svg" width="30" height="20" loading="lazy" alt="">Kuzey Kıbrıs Türk Cumhuriyeti</a>
     </nav>
-  </section>
-  <section class="rota-takvim" aria-labelledby="b-gun">
-    <h2 id="b-gun"><a href="takvim/index.html">Türk Dünyası <em>Takvimi</em><svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a></h2>
-    <div id="ana-takvim"></div>
-  </section>
-</div>
+      </div>
+    </section>
+
+    <section class="rota-durak rota-takvim" aria-labelledby="b-gun">
+      <div class="durak-metin">
+        <div class="durak-adi"><span aria-hidden="true">06</span>Takvim</div>
+        <h2 id="b-gun">Türk Dünyası <em>Takvimi</em></h2>
+      </div>
+      <div id="ana-takvim"></div>
+      <div class="takvim-gunu">
+        <div class="at-ozet" aria-live="polite" aria-atomic="true"></div>
+        <a class="rota-git" href="takvim/index.html">Yıllık takvimi aç<svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a>
+      </div>
+    </section>
+  </div>
+</section>
 
 <dialog class="tk-detay" id="takvim-detay" aria-labelledby="takvim-baslik">
   <button class="kapat" type="button" data-kapat="takvim-detay" aria-label="Kapat" autofocus>×</button>
@@ -570,8 +585,8 @@
 <script src="assets/js/platform.js?v=124"></script>
 <script src="assets/js/alfabe-nedir.js"></script>
 <script src="assets/js/harf-yolculugu.js?v=3"></script>
-<script src="assets/js/takvim.js?v=5"></script>
+<script src="assets/js/takvim.js?v=6"></script>
 <script src="assets/js/vitrin.js?v=takvim3"></script>
-<script src="assets/js/ana-yolculuk.js?v=1"></script>
+<script src="assets/js/ana-yolculuk.js?v=2"></script>
 </body>
 </html>

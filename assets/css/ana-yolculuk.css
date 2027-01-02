@@ -1,16 +1,16 @@
-/* Ana sayfadaki üç durak, tarih şeridi ve Atlas ile takvimin ortak başlıkları. */
-.ana-rota, .ota-tarih, .ana-cografya {
+/* Turkuaz zarfın altı durağı */
+.ana-rota {
   --deniz:#053453;
   --murekkep:#006e79;
   --golge:0 4px 6px #07394718, 0 18px 28px -10px #05385230;
 }
-:is(.durak-metin, .ana-cografya > section) > h2 {
+.durak-metin > h2 {
   color:var(--deniz);
   font:800 clamp(2.7rem,4.75vw,4.9rem)/1.04 YolOutfit,var(--baslik);
   letter-spacing:-.035em;
   text-wrap:balance;
 }
-:is(.durak-metin, .ota-tarih, .ana-cografya) h2 em {
+.ana-rota h2 em {
   font:italic 700 1em/1.08 YolFraunces,Georgia,serif;
   color:var(--murekkep);
   letter-spacing:-.035em;
@@ -19,95 +19,44 @@
   width:1.35em; height:1.35em; flex:none;
   stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; fill:none;
 }
-:where(.ana-rota, .ana-cografya) a:focus-visible { outline:3px solid #0c56ba; outline-offset:4px }
+:where(.ana-rota) a:focus-visible { outline:3px solid #0c56ba; outline-offset:4px }
 
-/* Son iki sayfa, aynı açık defterin iki yüzü. */
-#icerik > .ota-tarih {background:linear-gradient(#fcfefa,#fff); padding-block:clamp(3.2rem,6.4vw,6.625rem)}
-.ota-tarih .kap > h2 {font:800 clamp(2rem,3.5vw,3.45rem)/1.12 YolOutfit,var(--baslik); color:var(--deniz); letter-spacing:-.035em; text-wrap:balance}
+/* Tarih şeridinin eski bağlantıları, SVG yolu çizilince yerini ona bırakır. */
+.ana-rota .ota-tarih {padding:0; margin-block:var(--aralik); scroll-margin-top:7rem}
+.ota-tarih .kap {width:min(92%,91rem)}
+.ota-tarih .durak-adi {width:fit-content; margin-inline:auto}
+.ota-tarih .kap > h2 {
+  font:800 clamp(2rem,3.5vw,3.45rem)/1.12 YolOutfit,var(--baslik);
+  color:var(--deniz); letter-spacing:-.035em; text-wrap:balance;
+}
 .ota-kare {box-shadow:0 .45rem 1.1rem -.55rem #09394c47}
 .ota-olay time {font-family:YolOutfit,var(--baslik); color:var(--murekkep)}
-.ana-cografya {
-  position:relative; width:min(93%,88rem); margin:0 auto;
-  padding-block:clamp(3rem,5.4vw,5.4rem) clamp(4rem,7vw,7rem);
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5%;
-  border-top:2px solid #bbe2df;
+.ana-rota.iz-hazir .ota-yol li::before, .ana-rota.iz-hazir .ota-yol li::after {display:none}
+@media (65rem < width <= 84rem) {
+  .ota-yol {--aralik:5rem}
+  .ota-olay p {font-size:.94rem}
 }
-.ana-cografya::before {
-  content:""; position:absolute; left:50%; top:0; transform:translate(-50%,-50%);
-  width:clamp(8rem,13vw,12.75rem); height:5rem;
-  background:#fff url("../img/gorsel/dokuma-ayrac.svg") center/90% auto no-repeat;
+@media(max-width:65rem) {
+  .ota-tarih .kap > h2 {max-width:min(82vw,18em); margin-bottom:2.85rem}
 }
-.ana-cografya::after {
-  content:""; position:absolute; left:50%; inset-block:11% 13%; border-left:2px dashed #d5e9e7;
-}
-.ana-cografya > section {min-width:0; scroll-margin-top:7rem}
-.ana-cografya > section > h2 {
-  font-size:clamp(1.85rem,3.05vw,3rem); margin:0 0 1.15rem;
-}
-.ana-cografya h2 a {display:flex; align-items:baseline; gap:.21em; color:inherit; text-decoration:none}
-.ana-cografya h2 .rota-ok {
-  align-self:center; margin-left:auto; width:1.07em; height:1.07em;
-  border:1.5px solid #9ccdcc; color:var(--murekkep); border-radius:50%; padding:.14em;
-}
-.ana-cografya h2 .rota-ok use {transform:rotate(-40deg); transform-origin:center}
-.ana-cografya h2 a:hover .rota-ok {background:var(--murekkep); color:white; border-color:transparent}
-.ana-cografya #harita-yonerge {font-size:clamp(1rem,1.25vw,1.2rem); margin-bottom:1.4rem; line-height:1.5; text-wrap:pretty}
-.ana-cografya .alfabe-sahne .devlet-haritasi {min-width:0}
-.ana-cografya .devlet-haritasi a :is(.ic-ad,.dis-ad) {font-size:22px}
-.ana-cografya .devlet-haritasi svg {border-radius:1.2rem}
-#rota-ulkeler-baslik {
-  margin:1.2em 0 .44em; font-size:clamp(1.15rem,1.57vw,1.5rem);
-  color:var(--murekkep); font-weight:740;
-}
-.rota-ulkeler {
-  display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between;
-  gap:.15rem .5rem;
-}
-.rota-ulkeler a {
-  display:flex; gap:.62em; align-items:center; text-decoration:none;
-  min-height:2.9rem; font-size:clamp(.95rem,1.26vw,1.2rem); line-height:1.24; font-weight:650; color:var(--deniz);
-}
-.rota-ulkeler a:last-child {grid-column:1/-1}
-.rota-ulkeler a:is(:hover,:focus-visible) {color:var(--murekkep); text-decoration:underline; text-underline-offset:.25em}
-.rota-ulkeler img {width:1.65em; flex:none; height:1.1em; object-fit:cover; border-radius:.18em; box-shadow:0 1px 4px #163a4030}
-@media(max-width:73rem) {
-  .rota-ulkeler {grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:61rem) {
-  .ana-cografya {width:min(90%,44rem); grid-template-columns:minmax(0,1fr); gap:2.8rem}
-  .ana-cografya::after {display:none}
-  .ana-cografya > section > h2 {font-size:clamp(1.62rem,5.95vw,2.65rem); margin-bottom:.85rem}
-  .rota-takvim {border-top:2px dashed #cde6e4; padding-top:2.5rem}
-  .rota-ulkeler {grid-template-columns:repeat(3,auto)}
-  .rota-ulkeler a {font-size:clamp(.95rem,2.45vw,1.1rem)}
-}
-@media(max-width:35rem) {
-  .rota-ulkeler {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ana-cografya .devlet-haritasi a :is(.ic-ad,.dis-ad) {font-size:26px}
-  .ana-cografya h2 .rota-ok {width:1.2em; height:1.2em}
-  .rota-ulkeler a {gap:.42em; font-size:clamp(.85rem,3.88vw,1rem)}
-  .ana-cografya > section > h2 {font-size:clamp(1.32rem,6.65vw,2rem)}
+@media(max-width:43rem) {
+  .ota-tarih .kap {width:90%}
+  .ota-tarih .kap > h2 {max-width:min(82vw,14em); font-size:clamp(1.7rem,6.7vw,2.35rem)}
 }
 
 /* Turkuaz zarfın yolu */
 #icerik > .ana-rota {
   --aralik:clamp(7rem,10.5vw,11rem);
-  background:linear-gradient(#fffbef 10%,#fff7df 28%,#f7faef 49%,#defbf9 78%,#d6fbfa 95%);
-  padding-block:clamp(4rem,6vw,6.5rem) clamp(10rem,17vw,19rem);
+  background:linear-gradient(#fffbef 5%,#fff7df 14%,#f7faef 24%,#defbf9 39%,#e6faf7 54%,#fafaf0 71%,#fff8e8 89%,#fffbef);
+  padding-block:clamp(4rem,6vw,6.5rem) clamp(7.5rem,11vw,11rem);
   isolation:isolate; overflow:clip;
 }
 #icerik > section.ana-rota::before {content:none}
-.ana-rota::after {
-  content:""; position:absolute; inset:auto 0 0; height:min(42.66vw,48rem);
-  background:url("../img/harf-yolculugu/gol.webp") bottom center/100% 100% no-repeat;
-  mask-image:linear-gradient(transparent,#000 61%,#000 87%,transparent);
-  z-index:-2;
-}
-.rota-iz {position:absolute; inset:0; z-index:-1; pointer-events:none}
-.rota-iz svg {position:absolute; inset:0; width:100%; height:100%}
+.rota-iz {position:absolute; inset:0; pointer-events:none}
+.rota-iz svg {position:absolute; z-index:-1; inset:0; width:100%; height:100%}
 .rota-iz path {fill:none; stroke:#249ca3; stroke-width:2.6; stroke-linecap:round; stroke-dasharray:5 11; opacity:.68}
 .rota-iz img {
-  position:absolute; left:0; top:0; width:clamp(3.25rem,6.4vw,6.25rem); height:auto;
+  position:absolute; z-index:4; left:0; top:0; width:clamp(3.25rem,6.4vw,6.25rem); height:auto;
   filter:drop-shadow(1px 5px 4px #003e5338); visibility:hidden;
 }
 .rota-duraklar {
@@ -116,8 +65,8 @@
 .rota-durak {
   display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); align-items:center; gap:8%;
 }
-.rota-video {grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
-.rota-durak:nth-child(odd) .durak-metin {grid-column:2; grid-row:1}
+.rota-video, .rota-atlas {grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+:is(.rota-kitap,.rota-oyun,.rota-takvim) .durak-metin {grid-column:2; grid-row:1}
 .durak-metin {position:relative; padding-bottom:.4rem}
 .durak-adi {
   display:flex; gap:.72em; align-items:center;
@@ -204,8 +153,8 @@
   width:96%; justify-self:center; padding:2% 2% 0; background:white;
   box-shadow:var(--golge),0 1px 2px #64440126; transform:rotate(2.5deg);
 }
-.rota-kare::before {
-  content:""; position:absolute; z-index:1; width:28%; height:10%; left:35%; top:-4%; transform:rotate(-7deg);
+.rota-kare::before, .rota-harita .harita-duzen::before {
+  content:""; position:absolute; z-index:1; pointer-events:none; width:28%; height:10%; left:35%; top:-4%; transform:rotate(-7deg);
   background:repeating-linear-gradient(94deg,#ffffff23 0 2px,transparent 2px 4px),#ffda75c9;
   clip-path:polygon(0 0,100% 0,98% 13%,100% 25%,98% 38%,100% 50%,98% 62%,100% 76%,98% 87%,100% 100%,0 100%,2% 87%,0 75%,2% 62%,0 50%,2% 37%,0 25%,2% 12%);
 }
@@ -235,15 +184,67 @@
 #rota-film > div {display:flex; align-items:center; justify-content:space-between; padding:.65rem 1rem}
 #rota-film h3 {color:white; margin:0}
 #rota-film video {display:block; width:100%; max-height:75dvh; aspect-ratio:16/9; background:#000}
+/* Son iki durakta harita sağda, aylık takvim solda. */
+.ana-cografya > section {scroll-margin-top:7rem; min-width:0}
+.rota-harita {min-width:0}
+.rota-harita .harita-duzen {
+  padding:clamp(.4rem,.8vw,.8rem); background:#fff; box-shadow:var(--golge);
+}
+.rota-harita .harita-duzen::before {height:11%; width:24%; left:38%; transform:rotate(4deg)}
+.rota-harita .devlet-haritasi {min-width:0}
+.rota-harita .devlet-haritasi a :is(.ic-ad,.dis-ad) {font-size:23px}
+.rota-harita .devlet-haritasi svg {border-radius:0; border:0}
+#rota-ulkeler-baslik {
+  margin:1.5em 0 .4em; font-size:clamp(1.12rem,1.46vw,1.35rem);
+  color:var(--murekkep); font-weight:740;
+}
+.rota-ulkeler {
+  display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between;
+  gap:.1rem .5rem;
+}
+.rota-ulkeler a {
+  display:flex; gap:.54em; align-items:center; text-decoration:none;
+  min-height:2.6rem; font-size:clamp(.93rem,1.14vw,1.13rem); line-height:1.24; font-weight:650; color:var(--deniz);
+}
+.rota-ulkeler a:last-child {grid-column:1/-1}
+.rota-ulkeler a:is(:hover,:focus-visible) {color:var(--murekkep); text-decoration:underline; text-underline-offset:.25em}
+.rota-ulkeler img {width:1.65em; flex:none; height:1.1em; object-fit:cover; border-radius:.18em; box-shadow:0 1px 4px #163a4030}
+.rota-durak.rota-takvim {row-gap:0}
+.rota-takvim .durak-metin {align-self:end}
+.takvim-gunu {grid-column:2; align-self:start}
+#ana-takvim {
+  position:relative; grid-column:1; grid-row:1/3;
+  padding:clamp(.9rem,1.9vw,2rem); padding-top:clamp(1.55rem,2.3vw,2.4rem);
+  background:#fff; border-radius:.45rem; border-top:.56rem solid #149799;
+  box-shadow:0 4px 0 -1px #fff,0 5px 0 #e3d7bb,0 9px 0 -1px white,var(--golge);
+}
+#ana-takvim::before, #ana-takvim::after {
+  content:""; position:absolute; top:-1.37rem; left:12%; width:.64rem; height:2.03rem;
+  border-radius:1rem; background:linear-gradient(90deg,#c88712,#ffd466 45%,#e8a323);
+  box-shadow:0 .18rem .3rem #18312d36;
+}
+#ana-takvim::after {left:auto; right:12%}
+@media(max-width:71rem) {
+  .rota-ulkeler {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:51rem) {
+  .rota-durak.rota-takvim {row-gap:1.5rem}
+  .rota-takvim .durak-metin, .takvim-gunu, #ana-takvim {grid-column:auto; grid-row:auto}
+  .ana-cografya .durak-metin h2 em {display:table; margin-inline:auto}
+  .rota-atlas {row-gap:3.3rem}
+  .rota-harita .devlet-haritasi a :is(.ic-ad,.dis-ad) {font-size:26px}
+  .rota-ulkeler a {gap:.4em; font-size:clamp(.82rem,3.7vw,1rem); text-align:left}
+  .rota-ulkeler {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .takvim-gunu .at-ozet {text-align:left}
+}
 @media(prefers-reduced-motion:no-preference) {
   .rota-git,.rota-izle span,.rota-oyun .vitrin-kitap img {transition:transform .25s, background-color .25s}
 }
 @media(max-width:51rem) {
-  #icerik > .ana-rota {padding-block:3.5rem max(8rem,22vw); --aralik:6.1rem}
-  .ana-rota::after {height:max(19rem,53vw); background-size:cover}
+  #icerik > .ana-rota {padding-block:3.5rem 7rem; --aralik:6.1rem}
   .rota-duraklar {width:min(83%,33rem); margin-inline:auto}
   .rota-durak {grid-template-columns:minmax(0,1fr); gap:2rem; text-align:center}
-  .rota-durak:nth-child(odd) .durak-metin {grid-column:auto}
+  :is(.rota-kitap,.rota-oyun,.rota-takvim) .durak-metin {grid-column:auto}
   .rota-video {gap:3rem}
   .durak-adi {width:fit-content; margin:0 auto .85rem}
   .durak-metin > h2 {font-size:clamp(2.2rem,8.3vw,3.25rem)}
@@ -263,7 +264,7 @@
   .rota-duraklar {width:84%}
 }
 @media print {
-  .rota-iz,.rota-kare::before,.rota-kare::after,.ana-rota .vitrin::before,.ana-rota::after {display:none}
+  .rota-iz,.rota-kare::before,.rota-kare::after,.ana-rota .vitrin::before {display:none}
   .rota-duraklar,.ana-cografya {display:block}
   .rota-durak {break-inside:avoid; margin-block:2rem}
 }
