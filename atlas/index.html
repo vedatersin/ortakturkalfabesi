@@ -7,7 +7,13 @@
 <meta name="description" content="Türk dünyasını üç boyutlu küre üzerinde keşfet. Ülkelere yaklaş, alfabelerini incele, İpek Yolu’nu izle ve Hakan ile Bilge’nin uğradığı durakları, kitaplardaki mekânları ve kültür ögelerini gez.">
 <link rel="icon" href="../assets/img/brand/sekme.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/commissioner-latin-flar-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/img/atlas-kure.webp?v=rolyef-2" as="image" type="image/webp">
+<script>document.documentElement.classList.add("atlas-js")</script>
+<link rel="preload" href="../assets/js/atlas-kure.js?v=902edefc" as="script">
+<link rel="preload" href="../assets/atlas/doku.json" as="fetch" crossorigin>
+<link rel="preload" href="../assets/atlas/vektor.json" as="fetch" crossorigin>
+<link rel="preload" href="../assets/atlas/vektor.bin" as="fetch" crossorigin>
+<link rel="preload" href="../assets/atlas/kabartma-dunya.webp" as="image" type="image/webp">
+<link rel="preload" href="../assets/atlas/kiyi-dunya.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="../vendor/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/platform.css?v=124">
@@ -15,7 +21,7 @@
 <link rel="stylesheet" href="../assets/css/ic-sayfa.css?v=87">
 <link rel="stylesheet" href="../assets/css/ulke-alfabeleri.css?v=112">
 <link rel="stylesheet" href="../assets/css/atlas-tam.css?v=rolyef-2">
-<link rel="stylesheet" href="../assets/css/atlas-kure.css?v=c47cfcb0">
+<link rel="stylesheet" href="../assets/css/atlas-kure.css?v=0152cc63">
 </head>
 <body class="atlas-sayfasi" data-kok="../">
 <a class="atla" href="#icerik">Haritaya geç</a>
@@ -218,7 +224,9 @@
     <circle cx="526" cy="710" r="800" fill="url(#atlas-hale)"/>
     <g clip-path="url(#atlas-ufuk)">
       <circle cx="526" cy="710" r="710" fill="#6fc3c9"/>
-      <image x="-184" y="0" width="1420" height="1420" href="../assets/img/atlas-kure.webp?v=rolyef-2"/>
+      <foreignObject x="-184" y="0" width="1420" height="1420">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="atlas-duz-doku"></div>
+      </foreignObject>
       <circle cx="526" cy="710" r="710" fill="url(#atlas-atmosfer)" stroke="#f3ffff" stroke-width="1.6"/>
     </g>
   </g>
@@ -319,6 +327,6 @@
 <script src="../vendor/jquery.min.js"></script>
 <script src="../assets/js/platform.js?v=124"></script>
 <script src="../assets/js/ulke-alfabeleri.js?v=atlas-nav-2"></script>
-<script src="../assets/js/atlas-kure.js?v=1f6e76f5" defer></script>
+<script src="../assets/js/atlas-kure.js?v=902edefc" defer onerror="document.getElementById('ulkeler').classList.add('kure-duz')"></script>
 </body>
 </html>

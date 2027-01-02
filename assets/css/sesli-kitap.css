@@ -1,17 +1,26 @@
-/* The reader repeats the current title below the path. Keep all parent links in view. */
-@media screen and (max-width: 415px) {
-  .okur-iz .iz li[aria-current] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+/* Sayfa yolu uzadığında kalan yüksekliği okuyucuya ayır. */
+@media screen {
+  #icerik:has(> .kitap-okuyucu) {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--ota-tam));
+    height: calc(100dvh - var(--ota-tam));
   }
-  .okur-iz .iz { font-size: .84rem; }
-}
-@media screen and (max-height: 510px) {
-  .okur-iz { display: none; }
-  .okur-iz + h1 + .kitap-okuyucu { min-height: 240px; height: calc(100dvh - var(--ota-tam)); }
+  .okur-iz { flex: none; }
+  .okur-iz .iz {
+    height: auto;
+    min-height: 2.5rem;
+    padding-block: .4rem;
+    flex-wrap: wrap;
+    white-space: normal;
+    row-gap: .1rem;
+  }
+  .okur-iz .iz li { flex: 0 1 auto; }
+  .okur-iz + h1 + .kitap-okuyucu:not(.okur-tam):not(:fullscreen) {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
 }
 /* Use the available screen on phones without element fullscreen support. */
 .okur-iz + h1 + .kitap-okuyucu.okur-tam {

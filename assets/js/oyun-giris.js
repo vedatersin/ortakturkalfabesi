@@ -1,6 +1,7 @@
 (() => {
   const intro = document.querySelector('.oyun-giris');
   const game = document.querySelector('.oynatici');
+  const trail = intro.querySelector('.sayfa-yolu');
   const frame = game.querySelector('iframe');
   const start = document.querySelector('#oyunu-ac');
   const preview = document.getElementById('oynanis');
@@ -23,6 +24,7 @@
   }
   function playGame() {
     if (modal.open) modal.close();
+    game.querySelector('.oynatici-ust').prepend(trail);
     intro.hidden = true;
     game.hidden = false;
     sync();

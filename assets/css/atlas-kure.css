@@ -1,5 +1,5 @@
 /* Türk Dünyası Atlası — üç boyutlu küre.
-   Küre hazır olana kadar önceki düz harita görünür; WebGL yoksa o kalır. */
+   Düz harita yalnızca JavaScript veya üç boyutlu görünüm kullanılamazsa açılır. */
 .atlas-genis {
   /* Dede Korkut çizgi serisindeki keçe harflerin sarıya yakın turuncusu */
   --turuncu:#f7af26; --turuncu-koyu:#c97a08; --turuncu-acik:#ffd98a;
@@ -14,7 +14,29 @@
   touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab;
   opacity:0; visibility:hidden;
 }
-.kure.kure-hazir { opacity:1; visibility:visible; transition:opacity .55s ease }
+.kure.kure-hazir { opacity:1; visibility:visible }
+.atlas-js .alfabe-sahne:not(.kure-duz) > .devlet-haritasi {
+  visibility:hidden; opacity:0; pointer-events:none;
+}
+html:not(.atlas-js) .atlas-duz-doku, .kure-duz .atlas-duz-doku {
+  width:100%; height:100%; background:url(../img/atlas-kure.webp?v=rolyef-2) center/contain no-repeat;
+}
+/* Ağ yavaşsa ilk çizime kadar hareketli meridyenler görünür. */
+.atlas-js .alfabe-sahne:not(.kure-duz,.kure-acik)::before,
+.atlas-js .alfabe-sahne:not(.kure-duz,.kure-acik)::after {
+  content:""; position:absolute; inset:0; margin:auto; pointer-events:none;
+  width:3.5rem; height:3.5rem; border-radius:50%; border:2px solid #087886;
+}
+.atlas-js .alfabe-sahne:not(.kure-duz,.kure-acik)::before {
+  background:linear-gradient(transparent calc(50% - 1px),#087886 0 calc(50% + 1px),transparent 0);
+}
+.atlas-js .alfabe-sahne:not(.kure-duz,.kure-acik)::after {
+  transform:scaleX(.52); animation:meridyen 1.2s linear infinite;
+}
+@keyframes meridyen { from { transform:rotateY(0deg) } to { transform:rotateY(180deg) } }
+@media (prefers-reduced-motion:reduce) {
+  .atlas-js .alfabe-sahne:not(.kure-duz,.kure-acik)::after { animation:none }
+}
 .kure.kure-tutuluyor { cursor:grabbing }
 .kure.kure-el:not(.kure-tutuluyor) { cursor:pointer }
 .kure:focus-visible { box-shadow:inset 0 0 0 3px var(--turkuaz-koyu) }
@@ -29,7 +51,6 @@
 }
 .kure-tuval { position:absolute; inset:0; width:100%; height:100%; display:block }
 .kure-cizim,.kure-etiketler,.kure-kart-alani { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:hidden }
-.kure-acik > .devlet-haritasi { opacity:0; pointer-events:none; transition:opacity .45s ease }
 .kure-acik > .devlet-haritasi a { pointer-events:none }
 
 /* ---------- küre üzerindeki yazılar */

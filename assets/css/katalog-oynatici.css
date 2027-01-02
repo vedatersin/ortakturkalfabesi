@@ -26,8 +26,7 @@
   .oynatici-ust span { display:none }
 }
 @media (orientation:landscape) and (max-height:540px) {
-  .oynatici-sayfasi .ota-ust { display:none }
-  .oynatici { height:100vh; height:100dvh }
+  .oynatici-sayfasi { --ota-tam:54px; --ota-yukseklik:var(--ota-tam) }
   .oynatici-ust { padding-block:0 }
   .oynatici-ust a,.oynatici-ust button { min-height:35px; font-size:.92rem }
 }

@@ -1,7 +1,7 @@
 /* Videolar */
 .vm {
   --kap:1320px; --ink:#103b49; --teal:#00757f; --dusk:#123c58; --honey:#ffda71;
-  position:relative; isolation:isolate; color:var(--ink); padding-top:clamp(18px,2.2vw,36px);
+  position:relative; isolation:isolate; color:var(--ink); padding-top:1.1rem;
   background:linear-gradient(#def7fa,#f1fcfb 25rem,#fff 44rem);
 }
 .vm::before {
@@ -10,6 +10,7 @@
   mask-image:linear-gradient(transparent,#000 39%,#000 70%,transparent); pointer-events:none
 }
 .vm .kap {width:min(92%,var(--kap))}
+.vm .sayfa-yolu .iz {margin-bottom:1rem}
 .vm-defs { position:absolute; pointer-events:none }
 /* Keşfet ve Oyna ile aynı mavi geçiş ve kuş kanadı motifi. */
 .vm-hero {

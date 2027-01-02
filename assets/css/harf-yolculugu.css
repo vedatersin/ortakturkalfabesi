@@ -27,7 +27,7 @@
 .yol a {text-decoration:none}
 .yol .y-ikon {flex-shrink:0; width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .yol-simgeler {position:absolute; width:0; height:0}
-.yol-en {width:min(84%,81rem); margin-inline:auto; position:relative}
+.yol-en,.yol-giris .sayfa-yolu {width:min(84%,81rem); margin-inline:auto; position:relative}
 .yol .yol-dugme {
   display:inline-flex; align-items:center; justify-content:center; gap:.65em;
   color:white; background:var(--derin); border:2px solid var(--derin);
@@ -46,8 +46,10 @@
 /* Açılış ve kâğıt kesimi */
 .yol-giris {
   position:relative; background:#d7fbfa url('../img/harf-yolculugu/gol.webp') center bottom/100% 100% no-repeat;
-  padding-block:clamp(3.6rem,5.2vw,5.8rem) clamp(8rem,13.7vw,16rem);
+  padding-block:1.1rem clamp(8rem,13.7vw,16rem);
 }
+.yol-giris .iz {font-size:.9rem; margin-bottom:clamp(1.25rem,5.2vw - 2.45rem,3.35rem)}
+.yol-giris .iz a {text-decoration:underline}
 .yol-giris::after,.yol-son::before {
   position:absolute; bottom:-1px; left:-1%; width:102%; height:clamp(17px,2.5vw,50px);
   content:""; background:var(--kagit);
@@ -279,8 +281,8 @@
 .yol h1 span,.yol h2,.yol-mektup h3 {letter-spacing:-.018em; font-kerning:none}
 
 @media (max-width:1060px) {
-  .yol-en {width:87%}
-  .yol-giris {padding-block:3em 9em}
+  .yol-en,.yol-giris .sayfa-yolu {width:87%}
+  .yol-giris {padding-bottom:9em}
   .yol-giris .yol-en {grid-template-columns:45% 50%; gap:5%}
   .yol-metin p {font-size:1em}
   .yol-tuslar {gap:10px 5px}
@@ -309,10 +311,12 @@
 }
 @media (max-width:760px) {
   .yol-giris {
-    padding-block:2.3rem clamp(7rem,25vw,10.5rem);
+    padding-bottom:clamp(7rem,25vw,10.5rem);
     background:url('../img/harf-yolculugu/gol.webp') 45% bottom / max(100%,44rem) auto no-repeat,linear-gradient(#d6fcfa,#d5faf9)
   }
-  .yol-giris .yol-en {display:flex; flex-direction:column; gap:2.4em; width:min(86%,31.5rem)}
+  .yol-giris .yol-en,.yol-giris .sayfa-yolu {width:min(86%,31.5rem)}
+  .yol-giris .iz {font-size:.86rem}
+  .yol-giris .yol-en {display:flex; flex-direction:column; gap:2.4em}
   .yol-metin {text-align:center}
   .yol h1 {font-size:clamp(2.42rem,11.3vw,3.8rem); margin:0 0 .52em}
   .yol h1 :is(span,em) {margin-inline:auto}

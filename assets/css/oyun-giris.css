@@ -19,8 +19,19 @@
 .oyun-giris :is(a,button) { font:inherit; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:.62rem; color:white; text-decoration:none; font-weight:620; border:0; border-radius:999px; line-height:1.2; min-height:46px; transition:background-color .2s,color .2s }
 .oyun-giris :is(a,button):focus-visible { outline:3px solid #fff; outline-offset:5px }
 .oyun-giris svg { width:1.35em; height:1.35em; stroke-width:2; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none }
-.oyun-giris .oyun-don { position:absolute; top:clamp(1.3rem,4.5vh,4rem); left:var(--kenar); font-weight:540; font-size:1rem; color:#eaf3f5 }
-.oyun-giris .oyun-don:hover { color:var(--mentol) }
+.oyun-giris .sayfa-yolu {
+  position:absolute; inset:0 0 auto; z-index:1; padding:1rem var(--kenar) 1.5rem;
+  background:linear-gradient(#061018bf,#061018a6 calc(100% - 1.5rem),transparent);
+}
+.oyun-giris .sayfa-yolu .iz { margin:0; color:#fff; text-shadow:0 1px 4px #000 }
+.oyun-giris .sayfa-yolu .iz li+li::before { color:#c9e1e4 }
+.oyun-giris .sayfa-yolu .iz a { color:#bff8f7 }
+.oyun-giris .sayfa-yolu .iz a:hover { color:#fff; text-decoration:underline }
+.oynatici-ust { display:flex; justify-content:space-between }
+.oynatici-ust .sayfa-yolu .iz { margin:0; padding-block:.15rem; row-gap:0 }
+:is(.oyun-giris,.oynatici-ust) .sayfa-yolu .iz a {
+  min-height:1.5rem; min-width:0; padding:0; border-radius:.15rem; font:inherit;
+}
 .oyun-kunye { width:min(41vw,42rem) }
 .oyun-kapak { display:block; width:clamp(138px,13vw,245px); height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:14px; border:1px solid #ffffff42; box-shadow:0 10px 28px #0004; margin-bottom:clamp(1.5rem,3.6vh,3rem) }
 .oyun-bilgi { color:var(--mentol); display:flex; gap:.85rem; align-items:center; margin-bottom:.8rem; font-size:clamp(1.025rem,1.33vw,1.45rem); font-weight:650 }
@@ -48,7 +59,6 @@ body:has(#oyun-video[open]) { overflow:hidden }
   .oyun-giris { padding-block:4.9rem 2.5rem }
   .oyun-kapak { width:135px; margin-bottom:1.25rem }
   .oyun-kunye h1 { font-size:clamp(2.6rem,min(5vw,8vh),4.4rem) }
-  .oyun-giris .oyun-don { top:.85rem }
   .oyun-kunye p { margin-top:.75rem; font-size:1rem }
   .oyun-giris .oyuna-basla { margin-top:1.3rem }
 }
@@ -61,7 +71,7 @@ body:has(#oyun-video[open]) { overflow:hidden }
   .oyun-kapak { width:clamp(123px,26vw,180px); margin-bottom:1.2rem; border-radius:11px }
   .oyun-kunye h1 { font-size:clamp(2.1rem,8.35vw,3.65rem) }
   .oyun-kunye p { max-width:34rem; margin-top:.85rem; font-size:1.07rem }
-  .oyun-giris .oyun-don { top:.5rem; font-size:.96rem; text-shadow:0 1px 6px #000 }
+  .oyun-giris .sayfa-yolu { padding-top:.75rem }
   .oyun-giris .oyuna-basla { margin-top:1.45rem; pointer-events:auto }
   .oyun-kumanda { bottom:auto; right:var(--kenar); top:calc(56.25vw - 2.4rem); gap:.34rem }
   .oyun-kumanda button,#oyun-video button { font-size:.91rem; padding:.6rem .85rem; min-height:44px; height:44px }
@@ -75,13 +85,13 @@ body:has(#oyun-video[open]) { overflow:hidden }
   .oyun-izle svg { display:none }
 }
 @media (orientation:landscape) and (max-height:540px) {
-  .oyun-giris { --kenar:4vw; display:flex; padding:3.6rem var(--kenar) 1.45rem; min-height:100dvh }
+  .oyun-giris { --kenar:4vw; display:flex; padding:3.6rem var(--kenar) 1.45rem }
   .oyun-sahne { position:absolute; inset:0 0 0 22%; width:auto; aspect-ratio:auto; overflow:hidden }
   .oyun-sahne::before { display:none }
   .oyun-golge { display:block; background:linear-gradient(90deg,#090e12 22%,#090e12cd 39%,#090e121c 74%) }
   .oyun-kunye { width:49vw; padding:0; margin:0 }
   .oyun-kapak { display:none }
-  .oyun-giris .oyun-don { top:.35rem }
+  .oyun-giris .sayfa-yolu { padding-top:.45rem }
   .oyun-kunye h1 { font-size:clamp(1.9rem,4.6vw,2.65rem) }
   .oyun-kunye p { font-size:.96rem; line-height:1.33; max-width:46vw; margin-top:.62rem }
   .oyun-bilgi { margin-bottom:.35rem; font-size:.92rem }
@@ -115,6 +125,6 @@ body:has(#oyun-video[open]) { overflow:hidden }
   .oyun-giris:not([data-oyun="34-harfte-turk-dunyasi"]) .oyun-sahne { aspect-ratio:1.3; }
   .oyun-giris:not([data-oyun="34-harfte-turk-dunyasi"]) .oyun-kumanda { top:calc(76.923vw - 1.96rem) }
 }
-@media (max-aspect-ratio:6/5), (max-width:780px) and (min-height:541px) {
-  .oyun-giris .oyun-don { background:rgb(7 15 19 / 72%); padding:0 .9rem; top:.85rem; font-size:.9rem; min-height:42px }
+@media (max-width:440px) {
+  .oynatici-ust .sayfa-yolu .iz { font-size:.8rem }
 }

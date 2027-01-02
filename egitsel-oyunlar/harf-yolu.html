@@ -11,10 +11,10 @@
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/platform.css?v=alt-marka-1">
 <link rel="stylesheet" href="../assets/css/ust-menu.css?v=97">
-<link rel="stylesheet" href="../assets/css/katalog-oynatici.css?v=90">
+<link rel="stylesheet" href="../assets/css/katalog-oynatici.css?v=91">
 <link rel="stylesheet" href="../assets/css/ic-sayfa.css?v=87">
 <link rel="stylesheet" href="../assets/css/kitaplik.css?v=66">
-<link rel="stylesheet" href="../assets/css/oyun-giris.css?v=94">
+<link rel="stylesheet" href="../assets/css/oyun-giris.css?v=95">
 <link rel="preload" as="image" href="../assets/img/uygulama/kartlar/harf-yolu.webp?v=110">
 <meta property="og:image" content="https://vedatersin.github.io/ortakturkalfabesi/assets/img/uygulama/kartlar/harf-yolu.webp?v=110">
 </head>
@@ -72,11 +72,17 @@
 </div><details open><summary>Kimin için?</summary><ul><li><a href="../rol/ogrenci.html">Öğrenci için</a></li><li><a href="../rol/ogretmen.html">Öğretmen için</a></li><li><a href="../rol/arastirmaci.html">Araştırmacı için</a></li><li><a href="../defter.html">Keşif Defterim</a></li></ul></details></dialog>
 <main id="icerik" tabindex="-1">
 <section class="oyun-giris" aria-labelledby="oyun-adi" data-oyun="harf-yolu">
+  <nav class="sayfa-yolu" aria-label="Sayfa yolu">
+    <ol class="iz">
+      <li><a href="../index.html">Ana sayfa</a></li>
+      <li><a href="../uygulamalar/index.html">Keşfet ve Oyna</a></li>
+      <li aria-current="page">Harf Yolu</li>
+    </ol>
+  </nav>
   <div class="oyun-sahne">
     <video id="oynanis" muted playsinline loop preload="metadata" poster="../assets/img/uygulama/kartlar/harf-yolu.webp?v=110" aria-label="Harf Yolu oynanış videosu" src="../assets/oynanis/harf-yolu.mp4?v=113"></video>
   </div>
   <div class="oyun-golge"></div>
-  <a href="../uygulamalar/index.html" class="oyun-don"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5-7 7 7 7M6 12h15"/></svg>Keşfet ve Oyna</a>
   <div class="oyun-kunye">
     <img class="oyun-kapak" src="../assets/img/uygulama/kartlar/harf-yolu.webp?v=110" alt="" width="1960" height="1096" fetchpriority="high">
     <div class="oyun-bilgi">Macera<span aria-hidden="true"></span>Parkur</div>
@@ -96,14 +102,13 @@
 <noscript><a href="../assets/egitsel-oyunlar/harf-yolu/">Harf Yolu oyununu aç</a></noscript>
 <div class="oynatici" hidden>
   <div class="oynatici-ust">
-    <a href="../uygulamalar/index.html" aria-label="Keşfet ve Oyna sayfasına dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Keşfet ve Oyna</span></a>
-    <h1>Harf Yolu</h1>
+    <h1 class="gizli">Harf Yolu</h1>
     <button type="button" id="genislet" aria-label="Tam ekran" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg><span>Tam ekran</span></button>
   </div>
   <iframe data-src="../assets/egitsel-oyunlar/harf-yolu/?v=2027ses1" title="Harf Yolu" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
 </div>
 <script src="../assets/js/katalog-oynatici.js?v=90"></script>
-<script src="../assets/js/oyun-giris.js?v=113"></script>
+<script src="../assets/js/oyun-giris.js?v=114"></script>
 </main>
 <footer class="alt" id="alt-bilgi">
   <div class="kap alt-ic">
