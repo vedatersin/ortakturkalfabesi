@@ -6,69 +6,113 @@
   stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
 }
 
-/* Ana sayfadaki takvim şeridi */
-.tk-bas h2 a{color:inherit;text-decoration:none}
-.tk-bas h2 a:hover{color:var(--turkuaz-koyu)}
-.tk-bas.vitrin-bas{margin-bottom:1rem}
-.tk-serit{padding:1.5rem 0 1.25rem}
-.tk-serit>div{scroll-snap-align:start;display:grid;place-items:center}
-.tk-serit .tk-kart{width:94%;max-width:21rem}
-.takvim-serit .tk-gecis{margin-top:1rem}
-.tk-gecis .dugme{min-height:2.85rem}
-.tk-gecis button{width:3rem;height:3rem}
+/* Uçuşan yapraklar sadece takvim sayfasının arkasında kalır. */
+.tk-kapak {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:radial-gradient(ellipse at 80% 15%,#fbefdd 0%,transparent 62%),
+    linear-gradient(122deg,#e5f6f1,#fff8e5 67%,#dcf1ed);
+  padding:1rem 0 clamp(2.75rem,5vw,5rem);
+}
+.tk-ic {width:min(85%,76rem); margin:auto}
+.tk-ic .at-sayfa {
+  padding:clamp(1.9rem,3vw,2.65rem) clamp(2rem,3vw,2.5rem);
+  box-shadow:0 2px 5px #61482c0a,0 16px 46px -22px #63502d38;
+}
+.tk-ust,.tk-kisayollar,.tk-kisayollar a,.tk-durdur {display:flex; align-items:center}
+.tk-ust {
+  justify-content:space-between; flex-wrap:wrap; column-gap:1rem; margin:0 0 1rem;
+}
+.tk-ust .sayfa-yolu .iz {margin:0}
+.tk-kisayollar {gap:1.5rem; font-size:.98rem; font-weight:650}
+.tk-kisayollar a {gap:.5em; min-height:2.75rem; color:#0b5761; text-decoration:none}
+.tk-kisayollar a:hover {text-decoration:underline; text-underline-offset:.2em}
+.tk-durdur {
+  width:2.5rem; aspect-ratio:1; color:#0b5761; border:1px solid #9bbdbc;
+  border-radius:50%; background:#ffffff7a; justify-content:center; padding:0;
+}
+.tk-durdur:hover {background:white}
+.tk-durdur path {stroke-width:2.5}
 
-/* Kapak. Alt sıradaki dağlar ve atlılar dar ekranlarda da görünür kalır. */
-.tk-kapak{
-  position:relative;isolation:isolate;overflow:hidden;color:white;background:#007e7f;
+.tk-esinti {container-type:size; position:absolute; inset:0; z-index:-1; pointer-events:none; user-select:none}
+.tk-esinti::before,.tk-yaprak::after {
+  content:""; position:absolute; inset:0; background:url("../img/takvim/grain.svg");
+  mix-blend-mode:multiply; opacity:.24;
 }
-.tk-kapak::before,.tk-kapak::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+.tk-ucan {
+  --kenar:max(3.8%,calc(25% - 19rem));
+  position:absolute; left:var(--kenar); top:0; --sure:28s;
+  width:clamp(5.75rem,8.4vw,9.7rem); aspect-ratio:1/1.36;
+  translate:-50% -50%; transform:translateY(var(--konum)) rotate(var(--aci)) scale(var(--boy,1));
+  filter:drop-shadow(4px 11px 8px #653e1828); opacity:.94;
 }
-.tk-kapak::before{
-  background:linear-gradient(90deg,#003a4236,transparent 60%),url("../img/takvim/back.webp") center bottom/100% 100% no-repeat;
+.tk-ucan:nth-child(even) {left:calc(100% - var(--kenar)); --sure:32s}
+.tk-ucan:nth-child(1) {--konum:17cqh; --aci:-21deg; --oran:-.21}
+.tk-ucan:nth-child(2) {--konum:26cqh; --aci:18deg; --oran:-.31; --boy:.92}
+.tk-ucan:nth-child(3) {--konum:54cqh; --aci:22deg; --oran:-.54; --boy:.8}
+.tk-ucan:nth-child(4) {--konum:59cqh; --aci:-14deg; --oran:-.62}
+.tk-ucan:nth-child(5) {--konum:81cqh; --aci:-16deg; --oran:-.84}
+.tk-ucan:nth-child(6) {--konum:90cqh; --aci:19deg; --oran:-.92; --boy:.76}
+.tk-yaprak {
+  position:absolute; inset:0; container-type:inline-size; isolation:isolate;
+  font-family:"Takvim Lora",var(--okuma); color:#113d48; text-align:center; line-height:1;
+  background:linear-gradient(110deg,#f9e6cc,#fffdf3 38%,#fcede2 82%,#fffbec);
+  clip-path:polygon(0 0,14% 1.6%,34% 1.9%,65% .65%,96% 0,98% 37%,100% 85%,86% 98%,73% 96.8%,57% 96%,29% 96.9%,2% 100%,1% 54%);
+  mask:radial-gradient(circle at 50% 0,transparent 2.4%,black 2.8%) 0 0/8.33% 100%;
 }
-.tk-kapak::after{
-  background:url("../img/takvim/rosette.svg") right -21vw top -21vw/49vw auto no-repeat,
-             url("../img/takvim/rosette.svg") left -36vw center/48vw auto no-repeat;
-  opacity:.12;
+.tk-yaprak::before {
+  content:""; position:absolute; inset:5% 5% 6%; border:1px solid #b97c48; outline:1px solid #c8a06880; outline-offset:2px;
+  background:url("../img/takvim/corner.svg") left top/24% auto no-repeat;
 }
-.tk-kapak .kap{
-  display:grid;grid-template-columns:51% 49%;align-items:center;
-  padding:1.1rem 2% clamp(6rem,9vw,10rem);
+.tk-yaprak span,.tk-yaprak b,.tk-yaprak strong {position:absolute; left:0; right:0; font-weight:700}
+.tk-yaprak span {top:9%; font-size:8cqw; letter-spacing:.12em; color:#906437}
+.tk-yaprak b {top:16%; font-size:38cqw; color:#a0432c}
+.tk-yaprak strong {top:45%; font-size:10.5cqw; text-transform:uppercase}
+.tk-yaprak i {
+  position:absolute; inset:55% 7% 8%; background-position:center 70.5%; background-size:129% auto;
+  mask:linear-gradient(transparent,#000 14%); mix-blend-mode:multiply;
 }
-.tk-kapak .sayfa-yolu{grid-column:1/-1;align-self:stretch}
-.tk-kapak .iz{color:white;margin-bottom:clamp(1.4rem,4.2vw - 2.45rem,2.55rem);text-shadow:0 1px 3px #003a42}
-.tk-kapak .iz a,.tk-kapak .iz a:hover{color:white}
-.tk-kapak .iz li+li::before{color:#ffe7ad}
-.tk-giris{padding-bottom:clamp(3.25rem,7.5vw,7.5rem)}
-.tk-ust{
-  color:#ffe7ad;display:flex;align-items:center;gap:.75em;text-transform:uppercase;
-  letter-spacing:.15em;font-size:clamp(.8rem,1vw,1rem);font-weight:680;margin:0
+.tk-yaprak::after {
+  opacity:.53; mix-blend-mode:normal;
+  background:linear-gradient(135deg,#f7edd400 87%,#82623c55 89%,#fffbee 89.5%,#e2c699 97%),
+    repeating-linear-gradient(126deg,#fff5d736 0 .6px,transparent .6px 2.1px),
+    url("../img/takvim/grain.svg");
 }
-.tk-ust img{width:1.65em}
-.tk-giris h1{
-  font:700 clamp(3.1rem,5.7vw,5.6rem)/1.05 "Takvim Playfair",var(--okuma);
-  color:#fffbf1;letter-spacing:-.035em;margin:.18em 0 .27em;
+@media (prefers-reduced-motion:no-preference) {
+  .tk-ucan {animation:tk-ruzgar var(--sure) linear calc(var(--sure) * var(--oran)) infinite}
+  .tk-yaprak {animation:tk-salinti 5.6s ease-in-out calc(var(--oran) * 12s) infinite alternate}
+  .tk-ucan:nth-child(even) .tk-yaprak {animation-duration:6.7s; animation-direction:alternate-reverse}
+  .tk-durgun :is(.tk-ucan,.tk-yaprak) {animation-play-state:paused}
 }
-.tk-giris h1+p{margin:0;max-width:24em;font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.5}
-.tk-giris .dugmeler{margin-top:clamp(1.4rem,2.3vw,2.25rem);gap:1rem}
-.tk-giris .dugme{min-height:3.3rem}
-.tk-giris .beyaz{color:#006560}
-.tk-indir{background:#004b4f38;border-color:#ffffffac}
-.tk-indir:hover,.tk-ok:hover{color:var(--turkuaz-koyu);background:white;border-color:white}
-.tk-galeri{display:flex;justify-content:center;align-items:center;gap:clamp(.8rem,1.8vw,1.9rem)}
-.tk-ok{
-  display:grid;place-items:center;padding:0;flex:none;border:1px solid #fff9e7ab;
-  width:clamp(2.75rem,3.6vw,3.4rem);aspect-ratio:1;border-radius:50%;background:#004b4f40;color:white;
+@keyframes tk-ruzgar {
+  0% {transform:translate(-10%,-16cqh) rotate(calc(var(--aci) - 22deg)) scale(var(--boy,1))}
+  18% {transform:translate(14%,9cqh) rotate(calc(var(--aci) + 8deg)) scale(var(--boy,1))}
+  37% {transform:translate(-8%,31cqh) rotate(calc(var(--aci) + 17deg)) scale(var(--boy,1))}
+  56% {transform:translate(-13%,58cqh) rotate(calc(var(--aci) - 9deg)) scale(var(--boy,1))}
+  81% {transform:translate(16%,90cqh) rotate(calc(var(--aci) - 14deg)) scale(var(--boy,1))}
+  100% {transform:translate(-8%,119cqh) rotate(calc(var(--aci) + 19deg)) scale(var(--boy,1))}
 }
-.tk-kapak :focus-visible{outline-color:white}
-#yaprak{
-  position:relative;flex:none;perspective:1450px;touch-action:pan-y pinch-zoom;
-  width:min(29vw,46svh,25rem);min-width:clamp(15rem,23vw,20rem);aspect-ratio:1/1.31;
+@keyframes tk-salinti {
+  0% {transform:perspective(26rem) rotateX(-14deg) rotateY(32deg) rotateZ(6deg)}
+  53% {transform:perspective(26rem) rotateX(24deg) rotateY(5deg) rotateZ(-9deg)}
+  100% {transform:perspective(26rem) rotateX(-8deg) rotateY(-41deg) rotateZ(4deg)}
 }
-#yaprak .tk-kart{position:absolute;inset:0;touch-action:pan-y pinch-zoom}
-#yaprak .tk-kart::before{box-shadow:0 3px 0 #a38952,0 6px 0 #e3d5ae,0 1.1rem 1.8rem #00272866}
-#yaprak .tk-kart[inert]::before,#yaprak .tk-kart[inert] .tk-halka{display:none}
+@media (prefers-reduced-motion:reduce) {.tk-durdur {display:none}}
+@media (max-width:60rem) {
+  .tk-ic {width:min(88%,47rem)}
+  .tk-ic .at-sayfa {padding:1.75rem}
+}
+@media (max-width:44rem) {
+  .tk-ic {width:89%}
+  .tk-kapak {padding:.85rem 0 2.5rem}
+  .tk-ust {display:grid; gap:.5rem; margin-bottom:.85rem}
+  .tk-ust .iz,.tk-kisayollar {font-size:.9rem}
+  .tk-ic .at-sayfa {padding:1.35rem clamp(.65rem,3vw,1.45rem)}
+  .tk-kisayollar {gap:1.2rem; width:100%}
+  .tk-durdur {width:2.25rem}
+  .tk-ucan {width:4.8rem; --kenar:1.2%}
+  .tk-esinti {mask-image:linear-gradient(transparent,#000 15%)}
+}
+
 
 /* Resimlerin konumu paketteki 2×2 ve 3×3 suluboya sayfalarına göredir. */
 .tk-resim{
@@ -208,8 +252,8 @@
 .tk-hakkinda summary{padding:1rem 0;font-weight:700;color:var(--turkuaz-koyu)}
 .tk-hakkinda p{max-width:52rem}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  :is(.tk-kartlar,.tk-serit) .tk-kart{transition:translate .2s}
-  :is(.tk-kartlar,.tk-serit) .tk-kart:hover{translate:0 -4px}
+  .tk-kartlar .tk-kart{transition:translate .2s}
+  .tk-kartlar .tk-kart:hover{translate:0 -4px}
 }
 
 /* Platformun ortak iletişim kutusu davranışı (platform.js) */
@@ -229,38 +273,16 @@
 
 @media(max-width:66rem){
   .tk-kartlar{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .tk-kapak .kap{padding-inline:0}
   .tk-turler{gap:.4rem}
   .tk-turler button{padding:.52rem .85rem}
   .tk-araclar .secici button{padding:.45rem .8rem}
 }
 @media(max-width:54rem){
-  .tk-kapak .kap{grid-template-columns:49% 51%}
-  .tk-kapak .dugmeler{gap:.55rem}
-  .tk-giris .dugme{min-height:3rem;font-size:1rem;padding:.6rem 1rem}
   .tk-kartlar{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tk-tur{display:none}
   .tk-satir{grid-template-columns:19% 16% 1fr 1.5rem}
-  .tk-ust{font-size:.75rem;letter-spacing:.11em}
-  .tk-giris h1{font-size:5.8vw}
 }
 @media(max-width:47.5rem){
-  .tk-kapak .kap{
-    display:flex;flex-direction:column;padding:1.1rem 0 clamp(5.6rem,24vw,10rem);gap:0
-  }
-  .tk-kapak::before{
-    top:auto;height:min(88vw,33rem);background:url("../img/takvim/back.webp") center bottom/116% 100% no-repeat;
-    mask-image:linear-gradient(transparent,#000 32%);
-  }
-  .tk-kapak::after{background-size:78vw auto;background-position:left -56vw top 15%,right -47vw center}
-  .tk-giris{text-align:center;padding:0 0 2.5rem}
-  .tk-ust,.tk-giris .dugmeler{justify-content:center}
-  .tk-giris h1{font-size:clamp(2.6rem,10.7vw,4rem);margin:.25em 0 .28em}
-  .tk-giris h1+p{font-size:1.04rem;margin-inline:auto;text-wrap:balance}
-  .tk-giris .dugmeler{margin-top:1.1rem}
-  .tk-galeri{width:100vw;gap:clamp(.65rem,3vw,1.6rem)}
-  #yaprak{width:min(68vw,20rem);min-width:0}
-  .tk-ok{width:clamp(2.3rem,10.5vw,2.8rem)}
   .tk-baslik{align-items:stretch;flex-direction:column}
   .tk-arama input{min-width:0;width:100%}
   .tk-araclar{margin-top:1rem}
@@ -278,21 +300,12 @@
 @media(max-width:35rem){
   .tk-kartlar{grid-template-columns:minmax(0,1fr)}
   .tk-kartlar li{width:min(96%,21rem);margin:auto}
-  .tk-ust{font-size:.71rem}
-  .tk-giris .dugme{font-size:.96rem;padding:.5rem .95rem}
-  .tk-giris .dugmeler{gap:.6rem}
   .tk-hafta{font-size:max(.72rem,4.45cqw)}
 }
 @media(max-width:23rem){
-  .tk-gecis{gap:.6rem}
-  .tk-gecis .dugme{padding-inline:1.2rem}
-  .tk-ust{letter-spacing:.075em}
-  .tk-giris .dugme{font-size:.9rem;padding-inline:.65rem}
-  .tk-giris h1+p{font-size:1rem}
   .tk-oku{font-size:.75rem}
 }
 @media print{
-  .tk-kapak,.tk-araclar,.tk-arama,.tk-hakkinda,.tk-gecis{display:none}
   .tk-kartlar{grid-template-columns:repeat(3,minmax(0,1fr))}
   .tk-kart,.tk-satir{break-inside:avoid;print-color-adjust:exact}
 }

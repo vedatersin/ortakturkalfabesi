@@ -1,118 +1,210 @@
-/* Ay ve seçilen gün, kendi sütunlarının genişliğine göre ölçeklenir. */
-#ana-takvim, .takvim-gunu {
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/alegreya-sans/latin-ext-400.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/alegreya-sans/latin-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/alegreya-sans/latin-ext-500.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/alegreya-sans/latin-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/alegreya-sans/latin-ext-800.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/alegreya-sans/latin-800.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Mavi kalemle işaretlenmiş aylık takvim. Ölçüler iki sayfada da kâğıda göre değişir. */
+.at-sayfa {
+  --kalem:#1b3fa6;
+  --koyu:#1c3a47;
+  --karton:#63a6bf;
+  --not:#ddecf3;
+  color:var(--koyu); background:#fff;
+  text-align:left; font:400 1.25rem/1.4 "Alegreya Sans",var(--baslik);
   container-type:inline-size;
-  min-width:0;
-  color:var(--lacivert);
-  --kalem:var(--turkuaz-koyu);
 }
-:where(#ana-takvim, .takvim-gunu) button {border:0; padding:0; background:none; color:inherit; line-height:inherit}
-.rota-takvim button:focus-visible {outline:3px solid var(--lacivert); outline-offset:1px}
+.at-sayfa.at-turkuaz {--karton:#1fa9b2; --not:#daf6f8}
+.rota-takvim .at-sayfa {
+  padding:clamp(1.15rem,3.35vw,3.5rem);
+  box-shadow:0 1px 4px #39452d12,0 13px 28px -16px #563f162b;
+}
+.at-sayfa :is(h1,h2,h3,p) {font:inherit; margin:0; color:inherit; letter-spacing:normal; text-wrap:initial}
+.at-sayfa button {background:none; border:0; color:inherit; padding:0; font:inherit}
+.at-sayfa button:focus-visible {outline:3px solid #098990; outline-offset:3px}
+.at-bas {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:.8rem 2.5cqi; margin-bottom:clamp(1.55rem,3.82cqi,2.75rem);
+}
+.at-bas :is(h1,h2) {
+  font-size:clamp(1.82rem,2.96cqi,2.125rem); line-height:1.1; font-weight:800;
+  white-space:nowrap; scroll-margin-top:2rem;
+}
 .at-aylar {
-  display:grid; grid-template-columns:repeat(12,auto); justify-content:space-between;
-  font-size:clamp(.82rem,2.43cqi,1.03rem); line-height:1.2; font-weight:510;
+  flex:0 1 69%; display:grid; grid-template-columns:repeat(12,auto); justify-content:space-between;
+  gap:0 2px; font-size:clamp(1rem,1.65cqi,1.1875rem); line-height:1.1;
 }
-.at-aylar button {min-height:2.55rem}
-#ana-takvim .at-aylar .at-bos:not([aria-pressed=true]) {color:var(--soluk)}
-.at-aylar button span {display:inline-block; position:relative}
-.at-aylar button[aria-pressed=true] span {font-weight:780}
-.at-aylar button[aria-pressed=true] span::after {
-  content:""; position:absolute; inset:99% 0 auto; height:.7em;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7Q17 1 58 4Q44 4 18 10' fill='none' stroke='%2300757f' stroke-width='3.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+.at-aylar button {
+  position:relative; min-height:2.875rem; padding:0 .62cqi; font-weight:500;
 }
-#at-baslik {
-  margin:.2em 0 .28em;
-  font:730 clamp(2.55rem,9.8cqi,4.5rem)/1.12 var(--baslik);
-  font-variation-settings:"FLAR" 95; letter-spacing:-.038em; color:var(--lacivert);
+.at-aylar button:disabled {
+  color:#9faeb3; opacity:1; cursor:default; -webkit-text-fill-color:currentColor;
 }
-#at-baslik span {font-size:.4em; font-weight:530; letter-spacing:0; color:#456770; font-variation-settings:"FLAR" 15}
-#at-tablo {
-  --cap:clamp(1.8rem,6.2cqi,2.8rem);
-  --satir:clamp(2.3rem,7.25cqi,3.1rem);
-  table-layout:fixed; width:100%; line-height:1.2; font-variant-numeric:tabular-nums;
+.at-aylar button[aria-pressed=true] {font-weight:800; color:#102e45}
+.at-aylar button svg {
+  display:none; position:absolute; left:0; bottom:2px; height:12px; width:100%;
+  fill:none; stroke:var(--kalem); stroke-width:3; stroke-linecap:round;
 }
-#at-tablo :is(th,td) {text-align:center; padding:0; vertical-align:middle}
-#at-tablo th {font-size:clamp(.85rem,2.52cqi,1.03rem); font-weight:510; color:#486871; padding-bottom:.47rem}
-#at-tablo td {height:var(--satir); font-size:clamp(1.02rem,3.48cqi,1.47rem); font-weight:510}
-#at-tablo tr:has(small) td {padding-bottom:1.08rem}
-#at-tablo button {position:relative; width:100%; height:var(--satir); font-weight:770; vertical-align:middle}
-#at-tablo button[data-tur=culture] {--kalem:#b65308}
-#at-tablo button[data-tur=weeks] {--kalem:#724195}
-#at-tablo button[data-tur=national] {--kalem:#1558a3}
-#at-tablo button span {
-  display:grid; place-items:center; margin:auto; width:var(--cap); height:var(--cap);
-  position:relative; border-radius:50%;
+.at-aylar button[aria-pressed=true] svg {display:block}
+.at-icerik {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  gap:5.55cqi; align-items:start;
 }
-#at-tablo button small {
-  position:absolute; top:calc((var(--satir) + var(--cap)) / 2 + 2px); left:0; width:100%;
-  font-size:clamp(.68rem,2.14cqi,.86rem); line-height:1.15; font-weight:580; color:var(--kalem);
-}
-#at-tablo button small::after {content:""; position:absolute; inset:-3px 0}
-#at-tablo button span::before {
-  content:""; position:absolute; inset:-2px; transform:rotate(-8deg);
-  background:var(--kalem);
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M4 29C1 11 12 2 24 3C38 3 46 14 45 25C44 38 35 46 23 45C10 44 3 35 3 24C3 16 8 9 14 6' stroke='black' stroke-width='2.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
-}
-#at-tablo button[aria-pressed=true] span {background:var(--su); background:color-mix(in srgb,var(--kalem) 17%,white)}
-#at-tablo .at-devam[aria-pressed=false] span::before {inset:auto 23% 10%; height:3px; mask:none; transform:none; opacity:.55; border-radius:40%}
-.at-ozet {
-  display:grid; align-items:center; grid-template-columns:32% minmax(0,1fr);
-  gap:clamp(1rem,4cqi,2.1rem); margin-block:.45rem clamp(1.35rem,4.7cqi,2rem);
-  font-size:clamp(.92rem,2.58cqi,1.08rem); line-height:1.36;
-}
-.at-foto {position:relative; isolation:isolate; margin:.3rem 5% .55rem 3%}
+.at-ozet {grid-area:1 / 1; min-width:0}
+.at-foto {position:relative; padding:2% 7.3% 10.3% 0; margin:0 0 6.1%; isolation:isolate}
 .at-foto::before {
-  content:""; position:absolute; inset:-2% 0 -2% -3%; z-index:-1;
-  background:#4ca8bf; transform:rotate(2.5deg);
+  content:""; position:absolute; inset:.8% 4.2% 8% -2.9%;
+  background:var(--karton); transform:rotate(2.2deg); z-index:-1;
 }
-.at-baski,.takvim-gunu .at-ikinci {
-  display:grid; align-items:center; overflow:hidden;
-  box-shadow:0 .34rem 1.1rem #092d4326; transform:rotate(-2.6deg); background:white;
+.at-baski {
+  position:relative; aspect-ratio:1.1; box-sizing:border-box;
+  border:clamp(.45rem,1.05cqi,.75rem) solid white; background:var(--not);
+  box-shadow:0 8px 24px #1c3a4738; transform:rotate(-1.6deg);
 }
-.at-baski {aspect-ratio:1.34}
-.at-foto .tk-resim {width:126%; margin-left:-13%}
-.takvim-gunu .at-ikinci {
-  position:absolute; bottom:-10%; right:-11%; width:43%; aspect-ratio:1.35; transform:rotate(5deg);
-  padding:0; border:3px solid white;
+.at-baski img {display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.at-foto .at-ikinci {
+  position:absolute; right:-1.2%; bottom:0; width:max(8.6rem,36.5%); aspect-ratio:178/150;
+  border:clamp(.32rem,.69cqi,.5rem) solid white; padding:.35em; box-sizing:border-box;
+  background:var(--not); box-shadow:0 8px 20px #1c3a4742; transform:rotate(4deg);
+  font-size:clamp(.92rem,1.59cqi,1.125rem); font-weight:800; line-height:1.15;
+  text-wrap:balance;
 }
-.at-bilgi p,.at-bos-ay p {margin:0; color:var(--metin)}
-.at-bilgi .at-tarih {color:var(--turkuaz-koyu); font-weight:710}
-.at-bilgi h4 {font-size:clamp(1.12rem,3.6cqi,1.52rem); font-weight:715; line-height:1.16; margin:.26em 0 .39em}
-.takvim-gunu .at-oku {
-  display:inline-flex; align-items:center; gap:.4em; min-height:2rem; margin-top:.18em;
-  font-weight:710; color:var(--turkuaz-koyu); text-align:left;
-  text-decoration:underline; text-underline-offset:.21em;
+.at-bilgi {display:flex; flex-direction:column; gap:.375rem; align-items:flex-start}
+.at-bilgi .at-tarih {color:var(--kalem); font-weight:800; font-size:clamp(1.23rem,2.1cqi,1.5rem); line-height:1.1}
+.at-bilgi h3 {font-size:clamp(1.7rem,3.125cqi,2.25rem); line-height:1.1; font-weight:800; text-wrap:balance}
+.at-bilgi .at-kisa {margin-top:.25rem; max-width:28.75rem; font-size:clamp(1.145rem,1.83cqi,1.3125rem); color:#3c5560}
+.at-bilgi .at-oku {
+  min-height:2.75rem; font-size:1.25rem; font-weight:800; color:#087980; text-decoration:underline;
+  text-decoration-thickness:1px; text-underline-offset:.19em;
 }
-.at-bos-ay {grid-column:1/-1}
-@media (hover:hover) {
-  #ana-takvim .at-aylar button:not([aria-pressed=true]):hover span {color:var(--turkuaz-koyu); text-decoration:underline; text-underline-offset:.23em}
-  .takvim-gunu .at-oku:hover {color:var(--lacivert)}
-  #at-tablo button:hover span {background:var(--su-acik)}
-  .takvim-gunu .at-ikinci:hover {transform:rotate(2deg) translateY(-3px)}
+.at-bilgi .at-kaynak {font-size:.92rem; color:#4a626d}
+.at-kaynak a {color:inherit}
+
+#ana-takvim {grid-area:1 / 2; min-width:0; container-type:inline-size}
+.at-sayfa #at-baslik {
+  display:flex; align-items:baseline; gap:.16em; margin:0 0 .174em;
+  font-size:clamp(3rem,17.45cqi,6.5rem); line-height:.91;
+  letter-spacing:-.02em; font-weight:800;
 }
-@media (prefers-reduced-motion:no-preference) {
-  #at-tablo button span,.takvim-gunu .at-ikinci {transition:background-color .15s, transform .18s}
+#at-baslik span {font-weight:400; font-size:.327em; letter-spacing:0; color:#4a626d}
+#at-tablo {
+  --cap:min(10.1cqi,3.75rem);
+  --satir:min(14.85cqi,5.5rem);
+  table-layout:fixed; width:100%; text-align:center;
 }
-@container (max-width:34.5rem) {
-  .at-aylar {grid-template-columns:repeat(6,auto); justify-content:stretch; font-size:clamp(.76rem,3.66cqi,.98rem)}
-  .at-aylar button {min-height:2.35rem}
-  .at-ozet {grid-template-columns:30% minmax(0,1fr)}
+#at-tablo :is(th,td) {text-align:center; padding:0}
+#at-tablo th {
+  font-size:clamp(.915rem,3cqi,1.125rem); color:#4a626d; font-weight:500; padding-bottom:.66em;
 }
-@container (max-width:31rem) {
-  #at-tablo button small {font-size:0}
-  #at-tablo button small::before {content:attr(data-kisa); font-size:clamp(.65rem,2.88cqi,.75rem)}
+#at-tablo td {
+  position:relative; vertical-align:top; height:var(--satir); font-size:clamp(1.26rem,4.87cqi,1.8125rem);
+  line-height:var(--cap); font-weight:500;
 }
-@container (max-width:28rem) {
-  .at-ozet {grid-template-columns:28% minmax(0,1fr); row-gap:.7rem}
-  .at-bilgi {display:contents}
-  .at-ozet {text-align:left}
-  .at-bilgi .at-tarih,.at-bilgi h4 {grid-column:2}
-  .at-bilgi h4 {margin:0}
-  .at-bilgi .at-tarih {align-self:end}
-  .at-bilgi p:not(.at-tarih),.takvim-gunu .at-bilgi .at-oku {grid-column:1/-1; margin:0}
-  .at-foto {grid-row:1/3}
+#at-tablo td.at-dalga::after {
+  content:""; position:absolute; top:calc(var(--cap)*.9); left:0; width:100%; height:calc(var(--cap)/6);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5C13 0 27 0 40 5C53 10 67 10 80 5' fill='none' stroke='%231B3FA6' stroke-width='3'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  pointer-events:none;
 }
-@container (max-width:21rem) {
-  .at-aylar {font-size:.73rem}
-  #at-tablo tr:has(small) td {padding-bottom:0}
+#at-tablo button {position:absolute; inset:0; width:100%; height:100%; font-weight:800}
+#at-tablo button svg {
+  position:absolute; left:50%; translate:-50% 0; top:0; height:calc(var(--cap)*1.033);
+  fill:none; stroke:var(--kalem); stroke-linecap:round; stroke-width:3.6;
+}
+#at-tablo button[aria-pressed=true] svg {fill:#dde6fb}
+#at-tablo button span {position:absolute; top:0; left:0; right:0}
+#at-tablo button small {
+  position:absolute; top:calc(var(--cap)*1.055); left:50%; transform:translateX(-50%); white-space:nowrap;
+  color:var(--kalem); font-size:clamp(.85rem,2.7cqi,1rem); line-height:1.3; pointer-events:none;
+}
+#at-tablo button .at-uzun {left:14%; transform:none}
+@media(hover:hover) {
+  .at-aylar button:enabled:not([aria-pressed=true]):hover,.at-bilgi .at-oku:hover {color:var(--kalem)}
+  .at-aylar button:enabled:not([aria-pressed=true]):hover {text-decoration:underline; text-underline-offset:.25em}
+  .at-foto .at-ikinci:hover {transform:rotate(2deg) translateY(-4px)}
+  #at-tablo button[aria-pressed=false]:hover svg {fill:#edf3ff}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .at-ikinci {transition:transform .2s}
+  #at-tablo button svg {transition:fill .16s}
+}
+@container (max-width:58rem) {
+  .at-bas {display:block}
+  .at-aylar {margin-top:.7rem; font-size:1.12rem}
+  .at-icerik {gap:4.2cqi; grid-template-columns:minmax(0,1fr) minmax(0,1.23fr)}
+}
+@container (max-width:44rem) {
+  .at-bas {margin-bottom:1.45rem}
+  .at-bas :is(h1,h2) {font-size:clamp(1.55rem,7.45cqi,2.1rem); text-align:center}
+  .at-aylar {grid-template-columns:repeat(6,auto); font-size:clamp(.91rem,4.4cqi,1.135rem); gap:.12rem 0}
+  .at-aylar button {min-height:2.55rem; padding:0 .15em}
+  .at-icerik {display:flex; flex-direction:column; gap:1.2rem}
+  .at-icerik > * {width:100%; min-width:0}
+  .at-ozet {display:flex; flex-direction:column; max-width:30rem; margin:auto}
+  .at-foto {margin:0 2% 5% 3%; padding-bottom:9%}
+  .at-baski {aspect-ratio:1.38}
+  .at-foto .at-ikinci {width:43%; font-size:clamp(.86rem,4.1cqi,1.05rem)}
+  .at-bilgi .at-tarih {font-size:1.22rem}
+  .at-bilgi h3 {font-size:clamp(1.55rem,6.8cqi,2rem)}
+  .at-bilgi .at-kisa {font-size:1.12rem}
+}
+@container (min-width:23rem) and (max-width:28rem) {
+  #at-tablo {--satir:calc(var(--cap) + 1.45rem)}
+  #at-tablo button small {font-size:.81rem}
+}
+@container (max-width:22.99rem) {
+  #at-tablo {--satir:clamp(2.58rem,13cqi,3.6rem); --cap:clamp(2.45rem,12.25cqi,3.3rem)}
   #at-tablo button small {display:none}
+  #at-tablo td.at-dalga::after {top:calc(var(--cap)*.91)}
+  #at-baslik span {font-size:.37em}
+}
+@container (max-width:18.6rem) {
+  .at-aylar {grid-template-columns:repeat(4,1fr); font-size:clamp(.885rem,5.65cqi,1rem)}
+  .at-bas :is(h1,h2) {white-space:normal; text-wrap:balance}
+  .at-foto .at-ikinci {width:51%}
+  #at-tablo {--cap:13.6cqi}
+  #at-tablo td {font-size:1.13rem}
+  #at-tablo th {font-size:.84rem}
 }

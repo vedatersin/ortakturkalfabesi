@@ -18,9 +18,9 @@
 <link rel="stylesheet" href="assets/css/alfabe-nedir.css?v=2">
 <link rel="stylesheet" href="assets/css/ulke-alfabeleri.css?v=113">
 <link rel="stylesheet" href="assets/css/vitrin.css?v=takvim3">
-<link rel="stylesheet" href="assets/css/takvim.css?v=3">
-<link rel="stylesheet" href="assets/css/ana-takvim.css?v=2">
-<link rel="stylesheet" href="assets/css/ana-yolculuk.css?v=5">
+<link rel="stylesheet" href="assets/css/takvim.css?v=7">
+<link rel="stylesheet" href="assets/css/ana-takvim.css?v=7">
+<link rel="stylesheet" href="assets/css/ana-yolculuk.css?v=7">
 </head>
 <body data-kok="">
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -515,15 +515,18 @@
     </section>
 
     <section class="rota-durak rota-takvim" aria-labelledby="b-gun">
-      <div class="durak-metin">
-        <div class="durak-adi"><span aria-hidden="true">06</span>Takvim</div>
-        <h2 id="b-gun">Türk Dünyası <em>Takvimi</em></h2>
+      <div class="durak-adi"><span aria-hidden="true">06</span>Takvim</div>
+      <div class="at-sayfa">
+        <div class="at-bas">
+          <h2 id="b-gun">Türk Dünyası Takvimi</h2>
+          <div class="at-aylar" role="toolbar" aria-label="Ay seç"></div>
+        </div>
+        <div class="at-icerik">
+          <div id="ana-takvim"></div>
+          <div class="at-ozet" aria-live="polite" aria-atomic="true"></div>
+        </div>
       </div>
-      <div id="ana-takvim"></div>
-      <div class="takvim-gunu">
-        <div class="at-ozet" aria-live="polite" aria-atomic="true"></div>
-        <a class="rota-git" href="takvim/index.html">Yıllık takvimi aç<svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a>
-      </div>
+      <a class="rota-git" href="takvim/index.html">Yıllık takvimi aç<svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a>
     </section>
   </div>
 </section>
@@ -598,7 +601,7 @@
 <script src="assets/js/platform.js?v=124"></script>
 <script src="assets/js/alfabe-nedir.js"></script>
 <script src="assets/js/harf-yolculugu.js?v=3"></script>
-<script src="assets/js/takvim.js?v=6"></script>
+<script src="assets/js/takvim.js?v=7"></script>
 <script src="assets/js/vitrin.js?v=takvim3"></script>
 <script src="assets/js/ana-yolculuk.js?v=6"></script>
 </body>
