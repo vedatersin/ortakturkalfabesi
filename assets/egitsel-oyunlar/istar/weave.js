@@ -1,5 +1,5 @@
 import {COLS as N, ROWS as M, motifNames} from './kilim.js?v=istar11'
-import {fabric} from './wool.js?v=istar11'
+import {fabric} from './wool.js?v=istar12'
 import {dyes} from './designs.js?v=istar11'
 
 const $=q=>document.querySelector(q)
@@ -64,7 +64,7 @@ async function buildEngine(){
      console.warn('3B tezgâh başlatılamadı, iki boyutlu tezgâha geçiliyor.',error)
    }
  }
- const m=await import('./loom-flat.js?v=istar11')
+ const m=await import('./loom-flat.js?v=istar12')
  return m.build()
 }
 export function warm(){
@@ -105,7 +105,7 @@ export function current(){return s?.rows}
 
 function hud(){
  $('#loomHud').innerHTML=
-   '<div class="loomTitle"><button data-loom="plan" aria-label="Deseni büyüt"><canvas width="484" height="360"></canvas></button>'+
+   '<div class="loomTitle"><button data-loom="plan" aria-label="Deseni büyüt"><canvas width="540" height="332"></canvas></button>'+
    '<div><strong id="loomChapter"></strong><span id="loomRows"></span><i><em></em></i></div>'+
    (loose?'<button data-loom="listen" aria-label="Harfi dinle" title="Harfi dinle">'+svg('listen')+'</button>':'')+'</div>'+
    '<div class="loomTools">'+(loose?button('letters','Harfler'):button('book','Motifler'))+button('restart','Baştan')+'</div>'+
@@ -333,7 +333,7 @@ function up(e){
 
 function showChart(){
  api.sheet('<div class="tiny">'+(loose?'Ortak Türk Alfabesi':'Kilim motifi')+'</div><h2>'+label()+'</h2>'+
-  '<canvas id="sampleRug" width="1210" height="900"></canvas><div class="actions">'+
+  '<canvas id="sampleRug" width="1350" height="830"></canvas><div class="actions">'+
   button('dismiss','Tezgâha dön','back','leather primary')+'</div>')
  fabric($('#sampleRug'),s.custom.slice().reverse(),dyes,{fringe:true})
 }

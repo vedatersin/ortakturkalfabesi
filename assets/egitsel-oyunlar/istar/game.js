@@ -1,7 +1,7 @@
-import * as loom from './weave.js?v=istar11'
-import {makeAlphabet} from './alphabet.js?v=istar11'
+import * as loom from './weave.js?v=istar12'
+import {makeAlphabet} from './alphabet.js?v=istar12'
 import {alphabet} from './letters.js?v=istar11'
-import {fabric} from './wool.js?v=istar11'
+import {fabric} from './wool.js?v=istar12'
 import {ROWS,COLS} from './kilim.js?v=istar11'
 import {dyes} from './designs.js?v=istar11'
 import {makeSound} from './ses.js?v=istar11'
@@ -173,7 +173,7 @@ function settings(){
 
 function saveCard(rows,pair=''){
   const title=pair?pair+' · Kilimim':'Benim kilimim'
-  sheet(`<canvas id="preview" width="1936" height="1440"></canvas>
+  sheet(`<canvas id="preview" width="2160" height="1328"></canvas>
     <div><h2>Kiliminin adı</h2>
     <input placeholder="${title}" aria-label="Kiliminin adı" maxlength="32" autocomplete="off">
     <div class="actions">${btn('download','Kartı indir','save','leather primary')}${btn('close',screen==='loom'?'Tezgâha dön':'Seçime dön','back')}</div></div>`)

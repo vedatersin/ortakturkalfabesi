@@ -101,8 +101,12 @@ function nap(dx, dy) {
 }
 
 function buildLoom(ctx, width, height, cols, rows, fringe) {
-  const margin = fringe ? min(floor(height*.057), floor(width*.093)) : 0
-  const side = fringe ? floor(width*.012) : 0
+  // Kısa kenarlarda saçak, uzun kenarlarda ince bir boşluk bırak.
+  const long = max(width,height), short = min(width,height)
+  const ends = fringe ? Math.round(min(long*.052,short*.085)) : 0
+  const trim = fringe ? Math.round(short*.012) : 0
+  const side = width>height ? ends : trim
+  const margin = width>height ? trim : ends
   const w = width - side*2, h = height - 2*margin
   const dx = min(64, max(8,Math.round(w/cols))), dy = min(64,max(9,Math.round(h/rows)))
   const tex = nap(dx,dy)
@@ -135,13 +139,20 @@ function buildLoom(ctx, width, height, cols, rows, fringe) {
   return {width,height,cols,rows,fringe,w,h,side,margin,pick,shade,pixels,words:new Uint32Array(pixels.data.buffer),prev:new Int32Array(cols*rows).fill(-2)}
 }
 function tassels(ctx, loom, rows) {
-  const {w, width, height, margin, side, cols} = loom
+  const sideways = loom.width>loom.height
+  const height = sideways ? loom.width : loom.height
+  const margin = sideways ? loom.side : loom.margin
+  const side = sideways ? loom.margin : loom.side
+  const cells = sideways ? loom.rows : loom.cols
+  if (margin<=2) return
   ctx.save()
-  ctx.setTransform(1,0,0,1,0,0)
+  // Yatay kilimde yalnızca saçakların eksenlerini değiştir. Harfler dik kalır.
+  if (sideways) ctx.setTransform(0,1,1,0,0,0)
+  else ctx.setTransform(1,0,0,1,0,0)
   ctx.lineCap = 'round'
   const rnd = random(347)
-  const knots = min(92,max(20,Math.round(cols*1.4)))
-  const span = w/knots
+  const knots = min(92,max(20,Math.round(cells*1.4)))
+  const span = (sideways ? loom.h : loom.w)/knots
   const stroke = (x,y,b,c,tail,sign,offset,tone,size) => {
     ctx.beginPath();ctx.moveTo(x+offset,y-sign)
     ctx.quadraticCurveTo(x+.32*b+offset,y+.3*tail, x+.16*b+offset*.32,y+.32*tail)
@@ -149,9 +160,11 @@ function tassels(ctx, loom, rows) {
     ctx.strokeStyle=tone;ctx.lineWidth=size;ctx.stroke()
   }
   for (const sign of [-1,1]) {
-    const y = sign<0 ? margin : height-margin, edgeRow = sign<0 ? rows[0] : rows[rows.length-1]
+    const y = sign<0 ? margin : height-margin
+    const edge = sign<0 ? 0 : (sideways ? loom.cols : loom.rows)-1
     for (let n=0;n<knots;++n) {
-      if (!(edgeRow[floor((n+.5)*cols/knots)] >= 0)) continue
+      const cell = floor((n+.5)*cells/knots)
+      if (!((sideways ? rows[cell][edge] : rows[edge][cell]) >= 0)) continue
       const x=side+span*(n+.5), a=margin*(.78+rnd()*.105)*sign
       const lean=(.22*sin(n*.65)+.43*(rnd()-.5))*span
       for (let i=0;i<7;i++) {
@@ -212,7 +225,7 @@ export function fabric(canvas, rows, palette, opts={}) {
   }
   if(fringe) {
     ctx.clearRect(0,0,width,height)
-    if (margin>2) tassels(ctx,loom,rows)
+    tassels(ctx,loom,rows)
   }
   ctx.putImageData(pixels,side,margin)
   return canvas

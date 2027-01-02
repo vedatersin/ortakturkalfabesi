@@ -1,6 +1,6 @@
 import {alphabet,letterPattern} from './letters.js?v=istar11'
 import {COLS,ROWS,motifNames,motifPattern} from './kilim.js?v=istar11'
-import {fabric} from './wool.js?v=istar11'
+import {fabric} from './wool.js?v=istar12'
 import {dyes} from './designs.js?v=istar11'
 
 // Özel harflerde yolculuktaki örnekler, diğerlerinde ses kayıtlarındaki sözcükler.
@@ -85,7 +85,7 @@ export function makeAlphabet({read,store,display,enter,sheet,btn,icon,saveCard,p
       const mark=status==='done'?', tamamlandı':status?', başlanmış':''
       const label=set===letter?name[0]+' '+name[1]:name
       const face=set===letter?name[0]+'<small>'+name[1]+'</small>':
-        '<canvas width="363" height="270" aria-hidden="true"></canvas>'+name
+        '<canvas width="405" height="249" aria-hidden="true"></canvas>'+name
       return '<button type="button" class="abc-tile '+status+(set.tour.includes(i)?' special':'')+
         '" data-'+set.key+'="'+i+'" aria-label="'+label+mark+'">'+face+
         (status==='done'?'<i aria-hidden="true">✓</i>':'')+'</button>'
@@ -104,7 +104,7 @@ export function makeAlphabet({read,store,display,enter,sheet,btn,icon,saveCard,p
           <h1 id="abcTitle">${isLetter?'Ortak Türk Alfabesini Doku':'Motif Doku'}</h1>
         </header>
         <figure class="abc-example">
-          <canvas width="1210" height="900" role="img"></canvas>
+          <canvas width="1350" height="830" role="img"></canvas>
           <figcaption aria-live="polite" aria-atomic="true">
             <div class="abc-name"><strong></strong>${isLetter?button('listen','Dinle','sound','abc-listen'):''}</div>
             <p></p>
@@ -230,7 +230,7 @@ export function makeAlphabet({read,store,display,enter,sheet,btn,icon,saveCard,p
     sheet(`
       <div class="tiny">${set.title} · ${total} / ${size}</div>
       <h2>${title}</h2>
-      <canvas id="finishedLetter" width="1452" height="1080" role="img" aria-label="${item} ile dokunmuş kilim"></canvas>
+      <canvas id="finishedLetter" width="1620" height="996" role="img" aria-label="${item} ile dokunmuş kilim"></canvas>
       <div class="actions">
         ${total===size?'':button('next','Sıradaki · '+set.items[next],'next','leather primary')}
         ${button('card','Kartı indir','save','leather alt')}
