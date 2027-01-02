@@ -136,8 +136,6 @@
 .yok .yol-durum,.yol-grup.yok h4,.yol-karsilik.yok strong {color:#964229}
 :is(.yol-durum,.yol-grup h4) .y-ikon {background:currentColor; border-radius:50%; stroke:#fff; stroke-width:3; padding:.15em; width:1.3em; height:1.3em}
 .yol .yol-aciklama {grid-column:1/-1; margin:1.25em .6em .1em; border-top:1px solid #e1e4db; padding:.9em .4em 0; font-size:.8em; line-height:1.45; color:#425a64; text-align:center}
-.yol-baglar {display:flex; justify-content:center; gap:1.9em; margin-top:1.25em; flex-wrap:wrap}
-.yol-baglar .yol-bag {font-size:.9em}
 
 /* Kartları filmdeki sırayla oku */
 .yol-duraklar {
@@ -339,7 +337,6 @@
   .yol-alfabe>p {margin:.65em auto 1.15em}
   .yol .yol-aciklama {font-size:.83em; margin:.75em 0 .1em; padding:.8em 0 0}
   .yol-alfabe .yol-sonuc {margin-top:1.6em}
-  .yol-baglar {gap:.1em 1.5em; margin-top:1em}
   .yol-duraklar {margin-top:4.6em; background-size:auto,24px 24px,24px 24px,auto}
   .yol-durak:nth-child(n)>.yol-en {display:flex; max-width:31.5rem; flex-direction:column; align-items:center; gap:2rem; padding:3.7rem 0}
   .yol-durak:nth-child(n) .yol-portre {width:min(94%,20rem); order:0; margin-top:1em}
@@ -415,7 +412,7 @@
   .yol *, .yol *::before, .yol *::after {transition:none!important; animation:none!important}
 }
 @media print {
-  .yol-iz,.yol-film,.yol-oynat,.yol-dugme,.yol-pencere,.yol-sesler,.yol-portre,.yol-son,.yol-baglar {display:none!important}
+  .yol-iz,.yol-film,.yol-oynat,.yol-dugme,.yol-pencere,.yol-sesler,.yol-portre,.yol-son {display:none!important}
   .yol {font-size:10pt}
   .yol .yol-en {width:100%; display:block!important; padding:1em 0!important}
   .yol-giris,.yol-duraklar {margin:0; padding:0; background:white}

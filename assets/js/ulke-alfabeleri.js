@@ -10,7 +10,7 @@
   const secenekler = kartta(".ulke-yazi-sec");
   const liste = kartta(".ulke-harfler");
   const aciklama = kartta(".ulke-aciklama");
-  const atlasGeri = document.querySelector(".atlas-geri");
+  const atlas = document.body.classList.contains("atlas-sayfasi");
   const dar = matchMedia("(max-width:60rem)");
 
   const tdk = "https://tdk.gov.tr/icerik/basindan/";
@@ -176,7 +176,7 @@
     dur();
     if (acik === hedef) return;
     if (acik) {
-      acik.classList.remove("secili");
+      acik.classList.remove("secili","sabit");
       acik.setAttribute("aria-expanded","false");
     }
     acik = hedef;
@@ -213,8 +213,9 @@
     if (sabit && acik === hedef) return kapat(klavye);
     sabit = true;
     goster(hedef);
+    hedef.classList.add("sabit");
     if (klavye) kart.focus({preventScroll:true});
-    if (atlasGeri) kart.scrollTop = 0;
+    if (atlas) kart.scrollTop = 0;
     else kart.scrollIntoView({block:"nearest",behavior:"instant"});
   }
 
@@ -224,7 +225,7 @@
     hedef.setAttribute("aria-controls",kart.id);
     hedef.setAttribute("aria-describedby","harita-yonerge");
     hedef.addEventListener("pointerenter", e => {
-      if (sabit || e.pointerType === "touch") return;
+      if (atlas || sabit || e.pointerType === "touch") return;
       dur();
       // Kartın üzerindeki bir denetime giderken arada geçilen ülkeler kartı değiştirmesin.
       if (acik && acik !== hedef) degis = setTimeout(() => goster(hedef),170);
@@ -254,22 +255,9 @@
   kart.addEventListener("pointerleave",ayril);
   kart.addEventListener("focusin", () => { dur(); sabit = true; });
   kartta(".ulke-kapat").addEventListener("click",e => kapat(e.detail === 0));
-  // Site içinden gelindiyse önceki sayfanın konumunu da koru.
-  if (atlasGeri && document.referrer && history.length > 1) {
-    const onceki = new URL(document.referrer);
-    const yol = url => url.pathname.replace(/\/index\.html$/, "/");
-    if (onceki.origin === location.origin && yol(onceki) !== yol(location)) {
-      atlasGeri.addEventListener("click", e => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        history.back();
-      });
-    }
-  }
   document.addEventListener("keydown",e => {
     if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
     if (acik) kapat(kart.contains(document.activeElement));
-    else if (atlasGeri && !e.repeat) atlasGeri.click();
   });
   document.addEventListener("pointerdown",e => {
     if (acik && !kart.contains(e.target) && !e.target.closest("a[data-ulke]")) kapat();

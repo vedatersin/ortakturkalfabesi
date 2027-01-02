@@ -2,7 +2,9 @@
   'use strict';
 
   const yol = document.querySelector('.yol');
-  const film = document.getElementById('ota-nedir-video');
+  const kok = document.body.dataset.kok;
+  const ulkeListesi = document.getElementById('ulkeler-listesi');
+  const durakSayfasi = ulkeListesi ? '' : 'alfabe/index.html';
   const tuslar = yol.querySelector('.yol-tuslar');
   const baglar = [...tuslar.querySelectorAll('a')];
   const alfabe = baglar.map(a => a.textContent);
@@ -11,10 +13,9 @@
   const ikon = ad => `<svg class="y-ikon" aria-hidden="true"><use href="#y-${ad}"/></svg>`;
   const kucuk = h => h.toLocaleLowerCase('tr');
   const cift = h => h + kucuk(h);
-  const bayrak = u => `<img class="yol-bayrak" src="../assets/img/bayrak/${u.kod}.svg" alt="">`;
+  const bayrak = u => `<img class="yol-bayrak" src="${kok}assets/img/bayrak/${u.kod}.svg" alt="">`;
 
-  // karsilastirma.html ile aynı eksen: 34 ortak harf. Eksik olan bir
-  // harf, sesin o dilde hiç bulunmadığı anlamına gelmez.
+  // Harfin alfabede yer almaması, sesin o dilde hiç bulunmadığı anlamına gelmez.
   const ulkeler = [
     {
       kod: 'tr', id: 'turkiye', ad: 'Türkiye', dil: 'Türkiye Türkçesi', pul: 'istanbul',
@@ -60,8 +61,7 @@
 
   const sonuc = document.getElementById('yol-sonuc');
   const pencere = yol.querySelector('.yol-pencere');
-  const pencereSonucu = pencere.querySelector('.yol-sonuc');
-  const ulkeListesi = document.getElementById('ulkeler-listesi');
+  const pencereSonucu = pencere?.querySelector('.yol-sonuc');
   let secili;
 
   function karsilastir(h) {
@@ -70,7 +70,7 @@
       const latin = yazim(u, h);
       const kiril = u.kiril?.[h];
       const bicim = latin === h ? cift(h) : (h === 'İ' ? 'Ii' : latin === 'Ä' ? 'Ää' : latin);
-      return `<a href="#${u.id}" title="${u.ad} durağına git" class="yol-karsilik ${varMi ? '' : 'yok'}">
+      return `<a href="${durakSayfasi}#${u.id}" title="${u.ad} durağına git" class="yol-karsilik ${varMi ? '' : 'yok'}">
         <span class="yol-isim">${bayrak(u)}${u.ad}</span>
         <strong>${varMi ? bicim : '–'}</strong>
         <span class="yol-durum">${ikon(varMi ? 'var' : 'yok')}Karşılığı ${varMi ? 'var' : 'yok'}</span>
@@ -131,6 +131,10 @@
     harfiSec(harf || alfabe[(hedef + alfabe.length) % alfabe.length]);
     tuslar.children[alfabe.indexOf(secili)].focus();
   });
+
+  // Ana sayfa yalnızca harf karşılaştırmasını içerir.
+  if (!ulkeListesi) return;
+  const film = document.getElementById('ota-nedir-video');
   pencere.querySelector('.yol-kapat').onclick = () => pencere.close();
   pencere.addEventListener('click', e => {
     if (e.target.closest('.yol-karsilik')) pencere.close();

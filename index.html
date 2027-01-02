@@ -11,12 +11,12 @@
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/platform.css?v=alt-marka-1">
 <link rel="stylesheet" href="assets/css/ust-menu.css?v=97">
-<link rel="stylesheet" href="assets/css/harfler.css?v=124">
+<link rel="stylesheet" href="assets/css/harf-yolculugu.css?v=3">
 <link rel="preload" href="assets/fonts/EBGaramond-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/film/tanitim-kapak.webp?v=bozkir-84" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/ana-sayfa.css?v=115">
-<link rel="stylesheet" href="assets/css/alfabe-nedir.css">
-<link rel="stylesheet" href="assets/css/ulke-alfabeleri.css?v=112">
+<link rel="stylesheet" href="assets/css/ana-sayfa.css?v=116">
+<link rel="stylesheet" href="assets/css/alfabe-nedir.css?v=2">
+<link rel="stylesheet" href="assets/css/ulke-alfabeleri.css?v=113">
 <link rel="stylesheet" href="assets/css/vitrin.css?v=takvim3">
 <link rel="stylesheet" href="assets/css/takvim.css?v=3">
 </head>
@@ -134,94 +134,52 @@
         <small aria-label="1 dakika 34 saniye">1:34</small>
       </button>
     </div>
-  </div>
-</section>
-<script src="assets/js/alfabe-nedir.js"></script>
-
-<section class="ota-oba" id="obamiz" aria-labelledby="b-oba">
-  <div class="kap">
-    <h2 id="b-oba">Keşif Alanımızda Neler Var?</h2>
-    <div class="ota-oba-baglantilar">
-      <a href="kitaplik/index.html" aria-describedby="oba-kitaplik">
-        <span class="ota-oba-foto foto-kitaplik" aria-hidden="true">
-          <img src="assets/img/oba/oba-fotograflari.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
-        </span>
-        <h3>Kütüphane</h3>
-      </a>
-      <a href="uygulamalar/index.html" aria-describedby="oba-kesfet">
-        <span class="ota-oba-foto foto-oyunlar" aria-hidden="true">
-          <img src="assets/img/oba/oba-fotograflari.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
-        </span>
-        <h3>Keşfet ve Oyna</h3>
-      </a>
-      <a href="videolar/index.html" aria-describedby="oba-videolar">
-        <span class="ota-oba-foto foto-videolar" aria-hidden="true">
-          <img src="assets/img/oba/oba-fotograflari.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
-          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-            <circle cx="24" cy="24" r="23" fill="#09838c" fill-opacity=".94" stroke="white" stroke-width="1.5"/>
-            <path fill="white" d="M18 12.5 36 24 18 35.5Z"/>
-          </svg>
-        </span>
-        <h3>Videolar</h3>
-      </a>
-    </div>
-    <span hidden id="oba-kitaplik">Dede Korkut’un iki sesli kitabını dinle, 13 hikâyesini keşfet.</span>
-    <span hidden id="oba-videolar">Ortak Türk Alfabesi tanıtım filmini izle.</span>
-    <span hidden id="oba-kesfet">Dokuz maceradan birini seç. Harfleri topla, çarkı çevir ya da bir bulmaca çöz.</span>
-  </div>
-</section>
-
-<section class="ota-alfabe" id="alfabe-karsilastirma" aria-labelledby="b-alfabe">
-  <div class="kap">
-    <p class="ota-etiket">
-      <svg viewBox="-18 -18 36 36" aria-hidden="true" focusable="false">
-        <g fill-rule="evenodd">
-          <path d="M-3-16H3v4h5v4h4v5h5V3h-5v5H8v4H3v4h-6v-4h-5V8h-4V3h-5v-6h5v-5h4v-4h5Z M0-10 10 0 0 10-10 0Z"/>
-          <path d="M0-5 5 0 0 5-5 0Z"/>
-        </g>
+    <section class="yol yol-alfabe" id="alfabe-karsilastirma" aria-labelledby="harf-baslik">
+      <svg class="yol-simgeler" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="y-ok" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+        <symbol id="y-var" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+        <symbol id="y-yok" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
       </svg>
-      Ortak Türk Alfabesi
-    </p>
-    <h2 id="b-alfabe">Tek çerçeve, beş alfabe</h2>
-    <div class="ota-ayrac ota-ayrac-baslik" aria-hidden="true">
-      <svg viewBox="-6 -6 12 12" focusable="false"><path fill-rule="evenodd" d="M0-6 6 0 0 6-6 0Z M0-2.6 2.6 0 0 2.6-2.6 0Z"/></svg>
-    </div>
-    <p class="oz">Bir ülke seç, 34 harfi o ülkenin alfabesiyle ya da alfabe önerisiyle karşılaştır.</p>
-    <div class="ota-ulkeler" role="tablist" aria-label="Karşılaştırılacak ülke"><button type="button" role="tab" id="ota-sekme-tr" aria-controls="ota-harf-alani" aria-selected="true" data-yok="ƏXQÑŪ"><img src="assets/img/bayrak/tr.svg" alt="">Türkiye</button><button type="button" role="tab" id="ota-sekme-az" aria-controls="ota-harf-alani" aria-selected="false" tabindex="-1" data-yok="ÑŪ"><img src="assets/img/bayrak/az.svg" alt="">Azerbaycan</button><button type="button" role="tab" id="ota-sekme-kz" aria-controls="ota-harf-alani" aria-selected="false" tabindex="-1" data-yok="CX"><img src="assets/img/bayrak/kz.svg" alt="">Kazakistan</button><button type="button" role="tab" id="ota-sekme-kg" aria-controls="ota-harf-alani" aria-selected="false" tabindex="-1" data-yok="CƏĞXQŪ"><img src="assets/img/bayrak/kg.svg" alt="">Kırgızistan</button><button type="button" role="tab" id="ota-sekme-uz" aria-controls="ota-harf-alani" aria-selected="false" tabindex="-1" data-yok="CƏIÑŪÜ"><img src="assets/img/bayrak/uz.svg" alt="">Özbekistan</button></div><div id="ota-harf-alani" role="tabpanel" aria-labelledby="ota-sekme-tr"><div class="ota-harfler"><a href="alfabe/harf/a.html">A</a><a href="alfabe/harf/b.html">B</a><a href="alfabe/harf/c.html">C</a><a href="alfabe/harf/c-cedilla.html">Ç</a><a href="alfabe/harf/d.html">D</a><a href="alfabe/harf/e.html">E</a><a class="ek-harf" href="alfabe/harf/e-acik.html">Ə</a><a href="alfabe/harf/f.html">F</a><a href="alfabe/harf/g.html">G</a><a href="alfabe/harf/g-yumusak.html">Ğ</a><a href="alfabe/harf/h.html">H</a><a class="ek-harf" href="alfabe/harf/x.html">X</a><a href="alfabe/harf/i-noktasiz.html">I</a><a href="alfabe/harf/i.html">İ</a><a href="alfabe/harf/j.html">J</a><a href="alfabe/harf/k.html">K</a><a class="ek-harf" href="alfabe/harf/q.html">Q</a><a href="alfabe/harf/l.html">L</a><a href="alfabe/harf/m.html">M</a><a href="alfabe/harf/n.html">N</a><a class="ek-harf" href="alfabe/harf/n-geniz.html">Ñ</a><a href="alfabe/harf/o.html">O</a><a href="alfabe/harf/o-noktali.html">Ö</a><a href="alfabe/harf/p.html">P</a><a href="alfabe/harf/r.html">R</a><a href="alfabe/harf/s.html">S</a><a href="alfabe/harf/s-cedilla.html">Ş</a><a href="alfabe/harf/t.html">T</a><a href="alfabe/harf/u.html">U</a><a class="ek-harf" href="alfabe/harf/u-kisa.html">Ū</a><a href="alfabe/harf/u-noktali.html">Ü</a><a href="alfabe/harf/v.html">V</a><a href="alfabe/harf/y.html">Y</a><a href="alfabe/harf/z.html">Z</a></div>      <div class="ota-ozet">
-        <ul class="ota-anahtar" aria-label="Ə harfiyle gösterim örnekleri">
-          <li>
-            <span class="ota-ornek" aria-hidden="true">Ə</span>
-            <div>
-              <span class="ota-adet"><span id="ota-sade"></span> harf</span>
-              <p>Türkiye Türkçesiyle ortak harfler</p>
-            </div>
-          </li>
-          <li>
-            <span class="ota-ornek ek-harf" aria-hidden="true">Ə</span>
-            <div>
-              <span class="ota-adet"><span id="ota-ek"></span> harf</span>
-              <p>Beş ek harften karşılığı olanlar</p>
-            </div>
-          </li>
-          <li>
-            <span class="ota-ornek karsiliksiz" aria-hidden="true">Ə</span>
-            <div>
-              <span class="ota-adet"><span id="ota-karsiliksiz"></span> harf</span>
-              <p>Karşılığı olmayan harfler</p>
-            </div>
-          </li>
-        </ul>
-        <p class="ota-sonuc" role="status" aria-atomic="true">
-          <span class="gizli" id="ota-secili-ulke"></span>
-          <span><b id="ota-var"></b> harfin karşılığı var</span>
-          <span><b id="ota-yok"></b> harfin karşılığı yok</span>
-        </p>
-        <a class="ota-tablo" href="alfabe/karsilastirma.html">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M2 15h20M9 9v12M15 9v12"/></svg>
-          Tümünü tabloda gör
-        </a>
+      <h3 id="harf-baslik">Bir harf seç, beş ülkedeki karşılığını gör.</h3>
+      <p>Turkuaz tuşlar, Türkiye’deki alfabede yer almayan beş harfi gösterir.</p>
+      <div class="yol-tuslar" role="toolbar" aria-label="Ortak Türk Alfabesi, ok tuşlarıyla harf seç">
+        <a href="alfabe/harf/a.html">A</a>
+        <a href="alfabe/harf/b.html">B</a>
+        <a href="alfabe/harf/c.html">C</a>
+        <a href="alfabe/harf/c-cedilla.html">Ç</a>
+        <a href="alfabe/harf/d.html">D</a>
+        <a href="alfabe/harf/e.html">E</a>
+        <a href="alfabe/harf/e-acik.html">Ə</a>
+        <a href="alfabe/harf/f.html">F</a>
+        <a href="alfabe/harf/g.html">G</a>
+        <a href="alfabe/harf/g-yumusak.html">Ğ</a>
+        <a href="alfabe/harf/h.html">H</a>
+        <a href="alfabe/harf/x.html">X</a>
+        <a href="alfabe/harf/i-noktasiz.html">I</a>
+        <a href="alfabe/harf/i.html">İ</a>
+        <a href="alfabe/harf/j.html">J</a>
+        <a href="alfabe/harf/k.html">K</a>
+        <a href="alfabe/harf/q.html">Q</a>
+        <a href="alfabe/harf/l.html">L</a>
+        <a href="alfabe/harf/m.html">M</a>
+        <a href="alfabe/harf/n.html">N</a>
+        <a href="alfabe/harf/n-geniz.html">Ñ</a>
+        <a href="alfabe/harf/o.html">O</a>
+        <a href="alfabe/harf/o-noktali.html">Ö</a>
+        <a href="alfabe/harf/p.html">P</a>
+        <a href="alfabe/harf/r.html">R</a>
+        <a href="alfabe/harf/s.html">S</a>
+        <a href="alfabe/harf/s-cedilla.html">Ş</a>
+        <a href="alfabe/harf/t.html">T</a>
+        <a href="alfabe/harf/u.html">U</a>
+        <a href="alfabe/harf/u-kisa.html">Ū</a>
+        <a href="alfabe/harf/u-noktali.html">Ü</a>
+        <a href="alfabe/harf/v.html">V</a>
+        <a href="alfabe/harf/y.html">Y</a>
+        <a href="alfabe/harf/z.html">Z</a>
       </div>
-</div><script src="assets/js/alfabe.js?v=66"></script>
+      <div id="yol-sonuc" class="yol-sonuc" aria-live="polite" aria-atomic="true"></div>
+    </section>
   </div>
 </section>
 
@@ -523,7 +481,6 @@
         <ul>
           <li><a href="atlas/index.html">Türk Dünyası Atlası</a></li>
           <li><a href="alfabe/index.html">Ortak Türk Alfabesi</a></li>
-          <li><a href="alfabe/karsilastirma.html">Lehçelerde Harfler</a></li>
           <li><a href="takvim/index.html">Türk Dünyası Takvimi</a></li>
           <li><a href="kitaplik/index.html">Kütüphane</a></li>
           <li><a href="kitaplik/index.html#sesli-kitaplar">Sesli Kitaplar</a></li>
@@ -563,7 +520,9 @@
 </footer>
 <script src="vendor/jquery.min.js"></script>
 <script src="assets/js/platform.js?v=124"></script>
-<script src="assets/js/ulke-alfabeleri.js?v=113"></script>
+<script src="assets/js/alfabe-nedir.js"></script>
+<script src="assets/js/harf-yolculugu.js?v=3"></script>
+<script src="assets/js/ulke-alfabeleri.js?v=114"></script>
 <script src="assets/js/takvim.js?v=4"></script>
 <script src="assets/js/vitrin.js?v=takvim3"></script>
 </body>

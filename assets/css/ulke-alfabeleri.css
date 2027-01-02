@@ -14,17 +14,19 @@
 .alfabe-sahne .devlet-haritasi a { touch-action:manipulation; -webkit-tap-highlight-color:transparent }
 .alfabe-sahne .devlet-haritasi a :is(.ic-ad,.dis-ad) { font-size:17px; font-weight:720 }
 .alfabe-sahne .devlet-haritasi a .ulke {
-  stroke:#f0ffff; stroke-width:1.2;
+  fill:#189eb3; stroke:#f0ffff; stroke-width:1.2;
   filter:drop-shadow(0 1.6px .35px #09657299) drop-shadow(0 2px 2.4px #0d536338);
 }
-.alfabe-sahne .devlet-haritasi a.secili .ulke {
+.alfabe-sahne .devlet-haritasi a:is(:hover,:focus-visible,.secili) .ulke { fill:#10879d }
+.alfabe-sahne .devlet-haritasi a.secili.sabit .ulke {
+  fill:#096f86;
   filter:drop-shadow(0 2px .4px #084352b3) drop-shadow(0 3px 3px #02374850);
 }
 .alfabe-sahne .devlet-haritasi a .ic-ad { stroke:#04525fc4; stroke-width:3px }
 .alfabe-sahne .devlet-haritasi a .atlas-kilavuz {
   stroke:#1b5260; stroke-width:1.35; stroke-linecap:round;
 }
-.alfabe-sahne .atlas-vurgu { stroke-width:2; stroke:#ffcf6f }
+.alfabe-sahne .atlas-vurgu { stroke-width:1.65; stroke:#e5fcff }
 .alfabe-sahne .atlas-vurgu[href="#sinir-kktc"] { display:block; stroke-width:1.35 }
 .alfabe-sahne .devlet-haritasi a:focus:not(:focus-visible) { outline:none }
 /* Kartın kestiği etiketleri geçici olarak gizle, ülkenin kendisi seçilebilir kalsın. */

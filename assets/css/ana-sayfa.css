@@ -213,100 +213,17 @@ html:has(#ota-tanitim[open]) { overflow:hidden }
   .ota-sinema .ota-giris-ic { min-height:0 }
 }
 
-/* Beş ülkede Ortak Türk Alfabesi */
-.ota-alfabe {
-  --cetvel:var(--cizgi); --kilim:#209FA5;
-  --kap:clamp(1240px,90.8vw,1452px);
+/* Ortak Türk Alfabesinin tarihsel gelişimi */
+.ota-tarih {
+  --kap:clamp(1240px,94vw,1512px);
+  --hat:#29989b;
+  padding-block:clamp(3.5rem,5.65vw,5.75rem);
 }
-.ota-alfabe,.ota-oba,.ota-tarih { padding-block:clamp(3.5rem,5.65vw,5.75rem) }
-.ota-ayrac {
-  display:flex; align-items:center; gap:clamp(.65rem,1vw,1rem);
-  color:var(--kilim); pointer-events:none;
-}
-.ota-ayrac::before,.ota-ayrac::after { content:""; height:2px; flex:1; background:currentColor }
-.ota-ayrac svg,.ota-etiket svg { flex:none; fill:currentColor; height:auto }
-.ota-alfabe .ota-etiket {
-  display:flex; align-items:center; gap:.45em; margin:0 0 1em;
-  font-size:clamp(1rem,1.18vw,1.18rem); line-height:1.3; color:var(--turkuaz-koyu); font-weight:710;
-}
-.ota-etiket svg { width:1.42em; margin-left:-.2em; color:var(--kilim) }
-.ota-alfabe h2 { font-weight:800; font-size:clamp(1.85rem,3.15vw,3.15rem); margin:0 }
-.ota-ayrac-baslik { gap:.45rem; width:clamp(6.5rem,8.4vw,8.4rem); margin:clamp(.85rem,1.15vw,1.15rem) 0 }
-.ota-ayrac-baslik svg { width:.75rem }
-.ota-alfabe .oz { margin-bottom:1.2em; font-size:clamp(1rem,1.33vw,1.33rem) }
-@media (forced-colors:active),print {
-  .ota-ayrac,.ota-etiket svg { display:none }
-  .ota-alfabe h2 { margin-bottom:.4em }
-}
-/* Oba bağlantıları */
 .ota-tarih h2 {
   margin:0 auto clamp(2.5rem,3.5vw,3.75rem);
   font-size:clamp(1.85rem,3.15vw,3.15rem);
   font-weight:800;
   text-align:center;
-}
-.ota-oba h2,.ota-oba h3 { line-height:1.2; letter-spacing:-.025em }
-.ota-oba h2 {
-  margin:0 auto clamp(1.5rem,3.12vw,3.125rem);
-  font-size:clamp(1.65rem,3.95vw,3.85rem);
-  font-weight:850;
-  text-align:center;
-}
-.ota-oba-baglantilar {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  column-gap:6%;
-  max-width:min(90vw,54rem);
-  margin-inline:auto;
-}
-.ota-oba a {
-  --cerceve:#d6edef;
-  display:block; text-decoration:none; text-align:center;
-  border-radius:1.5rem; color:var(--lacivert);
-}
-.ota-oba-foto {
-  position:relative; display:grid; place-items:center; overflow:hidden;
-  width:100%; aspect-ratio:1; isolation:isolate; border-radius:20%;
-  border:clamp(5px,.64vw,10px) solid var(--cerceve);
-  background:var(--cerceve);
-  box-shadow:0 0 0 1px #215c651f, 0 2px 5px #173d480d;
-}
-/* Tek dosyadaki dört kare, kendi bağlantılarında ayrı ayrı gösterilir. */
-.ota-oba-foto img {
-  position:absolute; top:0; left:0;
-  width:200.5%; height:200.5%; max-width:none;
-}
-.foto-oyunlar img { left:auto; right:0 }
-.foto-videolar img,.foto-oyunlar img { top:auto; bottom:0 }
-.foto-videolar svg {
-  position:relative; width:25%; height:auto;
-  filter:drop-shadow(0 1px 3px #00282e50);
-}
-.ota-oba h3 {
-  margin:clamp(.55rem,1.3vw,1.3rem) -.35em 0;
-  font-size:clamp(1rem,2.24vw,2.0625rem);
-  font-weight:800; color:inherit; text-wrap:balance;
-}
-.ota-oba a:is(:hover,:focus-visible,:active) {
-  --cerceve:#a9e0e2;
-  color:#007580;
-}
-.ota-oba a:focus-visible { outline:3px solid #007580; outline-offset:5px }
-@media (prefers-reduced-motion:no-preference) {
-  .ota-oba-foto { transition:transform .2s ease,border-color .2s ease }
-  .ota-oba a:is(:hover,:focus-visible) .ota-oba-foto { transform:translateY(-4px) }
-}
-@media (max-width:42rem) {
-  .ota-oba-baglantilar { max-width:90vw; column-gap:4% }
-  .ota-oba h3 { font-size:clamp(.95rem,3.7vw,1.4rem) }
-  .ota-oba h2 { font-size:clamp(1.65rem,7vw,2.125rem) }
-  .ota-oba-foto { border-width:clamp(5px,1.6vw,9px) }
-}
-
-/* Ortak Türk Alfabesinin tarihsel gelişimi */
-.ota-tarih {
-  --kap:clamp(1240px,94vw,1512px);
-  --hat:#29989b;
 }
 .ota-yol {
   --cap:clamp(8.5rem,13vw,13rem);

@@ -4,30 +4,18 @@
   grid-template-columns:minmax(0,1fr); height:100vh; height:100dvh;
   background:#daf6f8; overflow:hidden;
 }
-.atlas-iz {
-  display:flex; align-items:center; gap:clamp(.65rem,1vw,1.25rem);
-  padding-block:.25rem; padding-inline:clamp(.75rem,1.55vw,2.25rem);
-  background:linear-gradient(100deg,#f2fcfc,#e1f6f7);
-  border-bottom:1px solid #aacdd066;
+.atlas-baslik {
+  position:relative; z-index:8; display:flex; align-items:center; justify-content:space-between;
+  width:min(92%,var(--kap)); min-height:3.75rem; gap:.6rem; padding-block:.5rem;
 }
-.atlas-geri {
-  display:inline-flex; align-items:center; gap:.4rem; flex:none;
-  order:-1; padding:.36rem .9rem .36rem .75rem; border:1px solid #b9dadd; border-radius:2rem;
-  background:#fff; color:var(--turkuaz-koyu); font-size:.9rem; font-weight:660;
-  text-decoration:none;
-}
-.atlas-geri:hover,.atlas-geri:focus-visible { background:var(--turkuaz-koyu); color:white }
-.atlas-iz .iz { min-width:0 }
-.atlas-iz::before { content:""; width:1px; height:1.2rem; background:#b1d4d6; flex:none }
-@media (max-width:30rem) {
-  .atlas-iz { gap:.55rem; padding-inline:.6rem }
-  .atlas-geri { gap:.2rem; font-size:.8rem; padding-inline:.5rem .7rem }
+.atlas-baslik .iz { margin:0; font-size:.9rem }
+@media (max-width:34rem) {
+  .atlas-baslik { width:calc(100% - 1.75rem) }
+  .atlas-baslik .iz { font-size:.82rem }
 }
 @media (max-height:31rem) {
   .atlas-sayfasi { --ota-tam:54px; --ota-yukseklik:var(--ota-tam) }
-  .atlas-iz { padding-block:.1rem }
-  .atlas-iz .iz { height:2.25rem }
-  .atlas-geri { padding-block:.17rem }
+  .atlas-baslik { min-height:2.75rem; padding-block:.18rem }
 }
 .atlas-sayfasi #icerik { min-height:0; overflow:hidden; position:relative }
 .atlas-genis,.atlas-genis .alfabe-sahne,.atlas-genis .devlet-haritasi {
@@ -70,15 +58,13 @@
   --turuncu:#f26d22;
   background:radial-gradient(ellipse 76% 86% at 50% 43%,#daf6f8 16%,#a6dce0 64%,#6fc3c9 100%);
 }
-.atlas-genis .devlet-haritasi a .ulke { fill-opacity:.84 }
-.atlas-genis .devlet-haritasi a.secili .ulke { fill-opacity:.93 }
-.atlas-genis .alfabe-sahne .atlas-vurgu { stroke:var(--turuncu); stroke-width:2.3 }
+.atlas-genis .alfabe-sahne .atlas-vurgu { stroke:#e5fcff; stroke-width:1.65 }
 .atlas-genis .devlet-haritasi a :is(.ic-ad,.dis-ad) {
   transform:none; fill:white; stroke:#09374c; stroke-width:3.4;
   font-size:18px; font-weight:680;
 }
 .atlas-genis .devlet-haritasi a .dis-ad { fill:#092f3d; stroke:#fffcf5 }
-.atlas-genis .devlet-haritasi a.secili text { fill:#fdebbd; stroke:#052737 }
+.atlas-genis .devlet-haritasi a.secili text { fill:#fff; stroke:#052737 }
 .atlas-genis .devlet-haritasi a .atlas-kilavuz {
   stroke:#173d4b; stroke-width:1.35; filter:drop-shadow(0 0 1px #fff);
 }

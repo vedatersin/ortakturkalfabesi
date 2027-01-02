@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/img/brand/sekme.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/commissioner-latin-flar-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("atlas-js")</script>
-<link rel="preload" href="../assets/js/atlas-kure.js?v=902edefc" as="script">
+<link rel="preload" href="../assets/js/atlas-kure.js?v=67e2809d" as="script">
 <link rel="preload" href="../assets/atlas/doku.json" as="fetch" crossorigin>
 <link rel="preload" href="../assets/atlas/vektor.json" as="fetch" crossorigin>
 <link rel="preload" href="../assets/atlas/vektor.bin" as="fetch" crossorigin>
@@ -19,9 +19,9 @@
 <link rel="stylesheet" href="../assets/css/platform.css?v=124">
 <link rel="stylesheet" href="../assets/css/ust-menu.css?v=97">
 <link rel="stylesheet" href="../assets/css/ic-sayfa.css?v=87">
-<link rel="stylesheet" href="../assets/css/ulke-alfabeleri.css?v=112">
-<link rel="stylesheet" href="../assets/css/atlas-tam.css?v=rolyef-2">
-<link rel="stylesheet" href="../assets/css/atlas-kure.css?v=0152cc63">
+<link rel="stylesheet" href="../assets/css/ulke-alfabeleri.css?v=113">
+<link rel="stylesheet" href="../assets/css/atlas-tam.css?v=b1f45a26">
+<link rel="stylesheet" href="../assets/css/atlas-kure.css?v=4f78d9fa">
 </head>
 <body class="atlas-sayfasi" data-kok="../">
 <a class="atla" href="#icerik">Haritaya geç</a>
@@ -63,19 +63,18 @@
 <a class="cekmece-ana" href="../takvim/index.html"><svg class="ota-simge" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.5h.1m3.9 0h.1"/></svg><span>Türk Dünyası Takvimi</span></a>
 <a class="cekmece-ana" href="../videolar/index.html"><svg class="ota-simge" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 8.5v7l6-3.5Z"/></svg><span>Videolar</span></a>
 </div><details open><summary>Kimin için?</summary><ul><li><a href="../rol/ogrenci.html">Öğrenci için</a></li><li><a href="../rol/ogretmen.html">Öğretmen için</a></li><li><a href="../rol/arastirmaci.html">Araştırmacı için</a></li><li><a href="../defter.html">Keşif Defterim</a></li></ul></details></dialog>
-<nav class="sayfa-yolu okur-iz atlas-iz" aria-label="Sayfa yolu">
-  <a class="atlas-geri" href="../index.html">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-    Geri
-  </a>
-  <ol class="iz">
-    <li><a href="../index.html">Ana sayfa</a></li>
-    <li aria-current="page">Türk Dünyası Atlası</li>
-  </ol>
-</nav>
+<div class="atlas-baslik kap">
+  <nav class="sayfa-yolu" aria-label="Sayfa yolu">
+    <ol class="iz">
+      <li><a href="../index.html">Ana sayfa</a></li>
+      <li aria-current="page">Türk Dünyası Atlası</li>
+    </ol>
+  </nav>
+  <div class="atlas-arama" role="search" aria-label="Atlasta yer ara"></div>
+</div>
 <main id="icerik" tabindex="-1" aria-labelledby="atlas-baslik">
   <h1 class="gizli" id="atlas-baslik">Türk Dünyası Atlası</h1>
-  <p class="gizli" id="harita-yonerge">Küreyi sürükleyerek döndür, tekerlekle ya da artı ve eksi tuşlarıyla yaklaş. Renkli iğneler keşif duraklarını gösterir. Bir ülkeye dokununca küre o ülkeye yaklaşır ve alfabesi açılır. Yaklaştıkça yapıların üç boyutlu modelleri belirir; bir durağa dokununca modeli büyür ve bilgi paneli açılır. Arama kutusundan istediğin yere gidebilirsin.</p>
+  <p class="gizli" id="harita-yonerge">Haritayı sürükleyerek gez. Yakınlaşmak için çift tıkla. Tekerlekle veya artı ve eksi tuşlarıyla ölçeği değiştir. Renkli iğneler keşif duraklarını gösterir. Bir ülkeye dokununca küre o ülkeye yaklaşır ve alfabesi açılır. Yaklaştıkça yapıların üç boyutlu modelleri belirir; bir durağa dokununca modeli büyür ve bilgi paneli açılır. Arama kutusundan istediğin yere gidebilirsin.</p>
   <section class="alfabe-yolculugu atlas-genis" id="alfabe-haritasi" aria-label="Yedi ülkenin alfabeleri">
     <div class="harita-duzen alfabe-sahne" id="ulkeler">
       <div class="kure" data-atlas-kure="../assets/atlas/" data-atlas-surum="5eb881f8" tabindex="0" role="application" aria-roledescription="üç boyutlu dünya küresi" aria-label="Türk Dünyası Atlası küresi" aria-describedby="harita-yonerge">
@@ -83,20 +82,12 @@
         <svg class="kure-cizim" aria-hidden="true"></svg>
         <div class="kure-etiketler"></div>
         <div class="kure-kart-alani"></div>
-        <div class="kure-ust-sol"></div>
         <div class="kure-araclar"></div>
-        <p class="kure-ipucu" aria-hidden="true"><b>Sürükle:</b> küreyi döndür · <b>Tekerlek:</b> yaklaş · <b>İğneye dokun:</b> yeri keşfet · <b>Ülkeye dokun:</b> alfabesini gör</p>
+        <p class="kure-ipucu" aria-hidden="true"><b>Sürükle</b> ve haritayı gez · <b>İğneye dokun</b> ve yeri keşfet · <b>Ülkeye dokun</b> ve alfabesini gör</p>
       </div>
       <div class="harita devlet-haritasi" id="haritaDevlet" data-alfabe-haritasi>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -34 1000 514" role="group" aria-label="Yedi ülkenin alfabelerini keşfet">
   <defs>
-    <linearGradient id="atlas-turkuaz" x1="0" y1="0" x2=".22" y2="1">
-      <stop stop-color="#51c7c8"/><stop offset=".35" stop-color="#1eacb2"/>
-      <stop offset=".84" stop-color="#098b95"/><stop offset="1" stop-color="#057784"/>
-    </linearGradient>
-    <linearGradient id="atlas-secili" x1="0" y1="0" x2=".18" y2="1">
-      <stop stop-color="#0b808c"/><stop offset="1" stop-color="#054152"/>
-    </linearGradient>
     <g id="atlas-ibre">
       <path d="M0 -54L9 -9L0 0L-9 -9Z" fill="#fffdf6" stroke="#136674" stroke-width="1"/>
       <path d="M0 -54L0 0L-9 -9Z" fill="#136674"/>
@@ -326,7 +317,7 @@
 </main>
 <script src="../vendor/jquery.min.js"></script>
 <script src="../assets/js/platform.js?v=124"></script>
-<script src="../assets/js/ulke-alfabeleri.js?v=atlas-nav-2"></script>
-<script src="../assets/js/atlas-kure.js?v=902edefc" defer onerror="document.getElementById('ulkeler').classList.add('kure-duz')"></script>
+<script src="../assets/js/ulke-alfabeleri.js?v=114"></script>
+<script src="../assets/js/atlas-kure.js?v=67e2809d" defer onerror="document.getElementById('ulkeler').classList.add('kure-duz')"></script>
 </body>
 </html>
