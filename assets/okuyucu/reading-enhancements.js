@@ -432,7 +432,7 @@
     prepareImages(target);
     // PageFlip emits 'flipping' synchronously. Don't mistake our own turn for a swipe.
     turning = true;
-    flip.flip(target, 'top');
+    flip.flip(target, 'bottom');
     turning = flip.getState() === 'flipping';
     if (!turning) {
       showPage(target);

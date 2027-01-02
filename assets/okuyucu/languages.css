@@ -8,148 +8,122 @@
   font: 600 15px/1.2 Commissioner, sans-serif;
 }
 #chooseLanguage {
+  grid-area: lang;
   display: flex;
-  flex: none;
   align-items: center;
-  gap: 9px;
-  min-height: 40px;
-  padding: 6px 13px;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  padding: 0 10px;
   border-color: #aed4d9;
   color: #006c76;
-  box-shadow: 0 4px 9px #426b5110;
+  white-space: nowrap;
 }
 #chooseLanguage img, #bookLanguages img {
+  width: 24px;
   height: 16px;
-  width: auto;
+  object-fit: cover;
   border-radius: 3px;
   box-shadow: 0 0 0 1px #113d4812;
 }
 #chooseLanguage svg, #closeLanguage svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
 }
+#chooseLanguage[aria-expanded=true] svg { transform: rotate(180deg); }
 #chooseLanguage:focus-visible, #closeLanguage:focus-visible, #bookLanguages button:focus-visible {
   outline: 2px solid #007680;
   outline-offset: 2px;
-}
-#bookLanguages button[aria-pressed=true]:focus-visible {
-  outline-color: #dba23d;
 }
 #chooseLanguage:hover, #closeLanguage:hover, #bookLanguages button:hover {
   background: #edfafa;
   border-color: #65b7bf;
 }
 #languageDialog {
-  width: min(420px, calc(100% - 28px));
-  max-height: calc(100dvh - 24px);
+  --list-width: min(296px, calc(100vw - 20px));
+  position: fixed;
+  inset: auto auto var(--above-dock) clamp(10px, var(--picker-center) - var(--list-width) / 2, 100vw - var(--list-width) - 10px);
+  width: var(--list-width);
+  max-width: none;
+  max-height: calc(100dvh - var(--above-dock) - 6px);
+  margin: 0;
   padding: 0;
-  border: 0;
-  border-radius: 22px;
-  box-shadow: 0 18px 56px #00232e42;
+  border: 1px solid #c5e0e2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 32px #073d4836;
   overscroll-behavior: contain;
+  overflow: auto;
 }
-#languageDialog::backdrop {
-  background: rgb(9 42 53 / 48%);
-  backdrop-filter: blur(4px);
+#languageDialog::backdrop { background: #0829321f; }
+@media (prefers-reduced-motion: no-preference) {
+  #languageDialog[open] { animation: language-up .18s ease-out; }
+  @keyframes language-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
-.language-sheet { padding: 24px clamp(16px, 4vw, 30px) 30px; }
+.language-sheet { padding: 10px; }
 #closeLanguage {
   position: absolute;
-  top: 13px;
-  right: 13px;
+  top: 8px;
+  right: 10px;
   display: grid;
   place-items: center;
   width: 34px;
   height: 34px;
+  border: 0;
   border-radius: 50%;
   color: #28636c;
 }
 #closeLanguage svg { width: 19px; height: 19px; }
-.language-ornament {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  color: #007780;
-}
-.language-ornament svg { width: 34px; height: 34px; }
-.language-ornament::before, .language-ornament::after {
-  content: "";
-  height: 2px;
-  width: 55px;
-  background: linear-gradient(to right, transparent, #dea647);
-}
-.language-ornament::after { transform: rotate(180deg); }
 #languageTitle {
-  margin: 9px 0 21px;
+  margin: 4px 38px 12px 8px;
   color: #113d48;
-  text-align: center;
-  font: 800 clamp(23px, 5vw, 28px)/1.2 Commissioner, sans-serif;
-  font-variation-settings: "FLAR" 100;
+  font: 750 18px/1.2 Commissioner, sans-serif;
 }
-#bookLanguages { display: grid; gap: 9px; }
+#bookLanguages { display: grid; gap: 3px; }
 #bookLanguages button {
   display: grid;
-  grid-template-columns: 44px 1fr 14px;
+  grid-template-columns: 26px 1fr 14px;
   align-items: center;
-  gap: 12px;
-  min-height: 55px;
-  padding: 9px 18px;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-color: transparent;
+  border-radius: 10px;
   text-align: left;
-  font-size: 17px;
-}
-#bookLanguages img { height: 22px; justify-self: center; }
-#bookLanguages button::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border: solid #44848b;
-  border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
 }
 #bookLanguages button[aria-pressed=true] {
   background: #007680;
-  border-color: #007680;
   color: white;
 }
 #bookLanguages [aria-pressed=true]::after {
-  width: 7px;
-  height: 14px;
-  border-color: white;
-  border-width: 0 2.5px 2.5px 0;
+  content: "";
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
   margin-top: -4px;
 }
-@media (max-width: 480px) {
-  #chooseLanguage { gap: 6px; padding-inline: 9px; min-height: 36px; font-size: 14px; }
-  #chooseLanguage img { height: 13px; }
+@media (max-width: 880px), (max-width: 960px) and (max-height: 420px) {
+  #chooseLanguage { gap: 3px; padding-inline: 6px; }
+  #chooseLanguage span { display: none; }
+  #chooseLanguage img { width: 21px; height: 14px; }
   #chooseLanguage svg { width: 12px; }
-  .pdf-reader .book-heading h1 { font-size: 13px; }
-  #bookLanguages button { grid-template-columns: 36px 1fr 12px; padding-inline: 13px; gap: 10px; font-size: 15px; }
-  #bookLanguages img { height: 18px; }
 }
-@media (max-height: 495px) {
-  .language-sheet { padding-block: 15px; }
-  .language-ornament { display: none; }
-  #languageTitle { font-size: 21px; margin: 0 32px 14px; }
-  #bookLanguages { gap: 6px; }
-  #bookLanguages button { min-height: 44px; padding-block: 6px; }
-}
-/* In landscape the site menu occupies part of the reader's minimum height. */
-@media (min-width: 530px) and (max-height: 410px) {
-  #languageDialog { width: min(588px, calc(100% - 24px)); }
-  html:not(:fullscreen) #languageDialog { margin-block-start: clamp(5px, 10vw - 55px, 30px); }
-  .language-sheet { padding: 10px 15px 8px; }
-  #languageTitle { margin-bottom: 9px; font-size: 19px; }
-  #closeLanguage { top: 4px; right: 10px; }
-  #bookLanguages { grid-template-columns: repeat(2, 1fr); }
-  #bookLanguages button:first-child { grid-column: 1 / -1; }
-  #bookLanguages button { grid-template-columns: 36px 1fr 10px; padding-inline: 12px; gap: 8px; font-size: 15px; }
-  #bookLanguages img { height: 18px; }
+@media (max-height: 410px) {
+  .language-sheet { padding: 6px; }
+  #languageTitle { margin-block: 3px 7px; font-size: 16px; }
+  #closeLanguage { top: 2px; right: 6px; }
+  #bookLanguages { gap: 1px; }
+  #bookLanguages button { min-height: 35px; padding-block: 4px; }
 }
 
 #audioPending {

@@ -36,13 +36,24 @@
   trigger.setAttribute('aria-label', 'Dil seç, geçerli dil ' + selected.title);
   let targetPage;
 
+  function placeLanguages() {
+    const button = trigger.getBoundingClientRect();
+    // On a short landscape screen the list can use the entire bottom edge.
+    const bottom = button.top >= 285 ? innerHeight - button.top + 8 : 6;
+    dialog.style.setProperty('--above-dock', bottom + 'px');
+    dialog.style.setProperty('--picker-center', (button.left + button.width / 2) + 'px');
+  }
+
   function chooseLanguage() {
     if (dialog.open) return;
     targetPage = readingPage();
     window.readerNarration?.pause();
     document.getElementById('recordedAudio').pause();
+    placeLanguages();
+    trigger.setAttribute('aria-expanded', 'true');
     dialog.showModal();
-    selected.focus();
+    selected.focus({preventScroll: true});
+    window.addEventListener('resize', placeLanguages);
   }
 
   trigger.addEventListener('click', chooseLanguage);
@@ -50,7 +61,11 @@
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener('close', () => trigger.focus({preventScroll: true}));
+  dialog.addEventListener('close', () => {
+    window.removeEventListener('resize', placeLanguages);
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.focus({preventScroll: true});
+  });
 
   for (const button of choices) {
     button.setAttribute('aria-pressed', String(button === selected));
@@ -78,8 +93,6 @@
     choices[next].focus();
   });
 
-  if (!linked) chooseLanguage();
-
   function loadScript(source) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
@@ -105,8 +118,8 @@
     window.BOOK_ACTIVITIES = activities;
     document.getElementById('bookTitle').lang = language;
     document.getElementById('book').lang = language;
-    await Promise.all(['app.js?v=82', 'story.js?v=bogac-8',
-      'reading-enhancements.js?v=86', 'notebook.js?v=bogac-8'].map(loadScript));
+    await Promise.all(['app.js?v=91', 'story.js?v=bogac-8',
+      'reading-enhancements.js?v=91', 'notebook.js?v=bogac-8'].map(loadScript));
     if (startPage) jump(startPage);
     // Every edition in this reader uses the same alphabet guide and its own timed words.
     if (window.AlphabetMode && window.readerNarration) {
@@ -114,7 +127,7 @@
     }
     if (outer && linked) {
       outer.searchParams.set('lang', language);
-      if (outer.searchParams.has('sayfa')) outer.searchParams.set('sayfa', startPage);
+      if (startPage || outer.searchParams.has('sayfa')) outer.searchParams.set('sayfa', startPage);
       try {
         if (parent.location.href !== outer.href) parent.history.replaceState(parent.history.state, '', outer.href);
       } catch {}

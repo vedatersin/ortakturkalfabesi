@@ -13,13 +13,13 @@
   <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="style.css?v=bogac-8">
   <link rel="stylesheet" href="reader-theme.css?v=bogac-8">
-  <link rel="stylesheet" href="languages.css?v=82">
-  <link rel="stylesheet" href="player.css?v=81">
-  <link rel="stylesheet" href="alfabe-modu.css?v=86">
-  <script src="vendor/page-flip.js" defer></script>
+  <link rel="stylesheet" href="languages.css?v=91">
+  <link rel="stylesheet" href="player.css?v=91">
+  <link rel="stylesheet" href="alfabe-modu.css?v=91">
+  <script src="vendor/page-flip.js?v=91" defer></script>
   <script src="alfabe-sozlugu.js?v=86" defer></script>
-  <script src="alfabe-modu.js?v=86" defer></script>
-  <script src="languages.js?v=90" defer></script>
+  <script src="alfabe-modu.js?v=91" defer></script>
+  <script src="languages.js?v=91" defer></script>
   <script src="pdf-yayin.js?v=82" defer></script>
 </head>
 <body class="child-reader pdf-reader">
@@ -33,17 +33,10 @@
             </button>
             <h1 id="bookTitle">Dedem Korkut Kitabı</h1>
           </div>
-          <button id="chooseLanguage" type="button" aria-haspopup="dialog" aria-controls="languageDialog">
-            <img src="../img/bayrak/tr.svg" alt="">
-            Dil seç
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-          </button>
         </header>
         <div id="activityStickers" aria-label="Sayfa etkinlikleri"></div>
         <div class="reader-area">
-          <button class="side-nav prev-side" aria-label="Önceki sayfa" id="prevSide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <div id="book-shell"><div id="book"></div></div>
-          <button class="side-nav next-side" aria-label="Sonraki sayfa" id="nextSide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
         <section id="thumbnailPanel" class="page-overview" aria-labelledby="thumbTitle" hidden>
           <div class="overview-heading"><h2 id="thumbTitle">Tüm sayfalar</h2><button id="returnToBook" type="button">Kitaba dön</button></div>
@@ -96,6 +89,11 @@
           </div>
           <div class="view-group">
             <button id="audioSpeed" data-needs-audio aria-label="Oynatma hızı, 1 kat">1×</button>
+            <button id="chooseLanguage" type="button" aria-haspopup="dialog" aria-controls="languageDialog" aria-expanded="false">
+              <img src="../img/bayrak/tr.svg" alt="">
+              <span>Dil seç</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg>
+            </button>
             <div class="zoom-group">
               <button id="zoomMenu" aria-label="Yakınlaştırma ayarları" aria-controls="zoomTools" aria-expanded="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 6 6M7 10h6m-3-3v6"/></svg>
@@ -122,13 +120,6 @@
       <button type="button" id="closeLanguage" aria-label="Dil seçimini kapat">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
       </button>
-      <div class="language-ornament" aria-hidden="true">
-        <svg viewBox="0 0 40 40">
-          <path fill="none" stroke="currentColor" stroke-width="3" d="m20 2 5.3 5.3h7.4v7.4L38 20l-5.3 5.3v7.4h-7.4L20 38l-5.3-5.3H7.3v-7.4L2 20l5.3-5.3V7.3h7.4Z"/>
-          <path fill="currentColor" d="M20 8 32 20 20 32 8 20Z"/>
-          <path fill="#edb34a" d="m20 14 6 6-6 6-6-6Z"/>
-        </svg>
-      </div>
       <h2 id="languageTitle">Kitap dilini seç</h2>
       <div id="bookLanguages" role="group" aria-label="Kitabın dili">
         <button type="button" data-lang="tr" aria-pressed="true" title="Türkçe">
@@ -188,7 +179,7 @@
     </aside>
     </section>
     <section id="helpDialog" role="tabpanel" aria-labelledby="helpTop" tabindex="0" hidden>
-    <div class="help-card"><h3>Sayfa çevirme</h3><p>Sayfa köşelerini sürükleyerek, ok düğmeleriyle veya klavyenin yön tuşlarıyla sayfa çevirebilirsin.</p></div>
+    <div class="help-card"><h3>Sayfa çevirme</h3><p>Sayfaları alt köşelerden sürükleyerek, alttaki oklarla veya klavyenin yön tuşlarıyla çevirebilirsin. Kitabın dilini alt çubuktan değiştirebilirsin.</p></div>
     <div class="help-card"><h3>Yakınlaştırma</h3><p>Yakınlaştırmak için + düğmesine basabilir veya kitabın üzerinde fare tekerleğini kullanabilirsin. Büyütülmüş sayfayı boş bir yerinden tutup sürükle. ↻ düğmesi görünümü sıfırlar.</p></div>
     <div class="help-card" data-needs-audio><h3>Kelimeyi dinleme</h3><p>Bir kelimeye tıkla veya dokun. Seslendirme o kelimeden başlar. Okunan kelime sayfada Türk mavisiyle vurgulanır.</p></div>
     <div class="help-card"><h3>Metni kopyalama</h3><p>Metni kopyalamak için yazının üzerinde sürükle. Dokunmatik ekranda bir sözcüğe basılı tut.</p></div>

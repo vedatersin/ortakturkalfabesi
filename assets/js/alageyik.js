@@ -41,7 +41,9 @@ export async function alageyik(tuval) {
     const kalk = Math.sin(Math.PI*t) * hareket;
     const ilerle = (evre < .6 ? 1 - evre/.3 : -Math.cos(t*Math.PI)) * hareket;
     const buk = (arka ? -1 : 1) * kalk * .57;
-    dondur(ad+"Ust", -.34*ilerle - .35*buk);
+    // Basış boyunca toynak yaklaşık 0,29 tuval genişliği geriye gider.
+    // Bu, iki izlik (0,48 genişlik) döngünün yere basılan %60'ıdır.
+    dondur(ad+"Ust", -.42*ilerle - .35*buk);
     dondur(ad+"Alt", buk + (arka ? .06 : 0) * hareket);
     dondur(ad+"Toynak", .26*ilerle + .43*kalk);
   }

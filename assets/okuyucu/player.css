@@ -23,22 +23,8 @@ body.pdf-reader { background: #f1fafb; }
 }
 .reader-frame::before { content: none; }
 .pdf-reader .site-header { padding: 12px 18px 0; }
-.pdf-reader .reader-area { padding: 10px 65px 22px; border-radius: 0; }
+.pdf-reader .reader-area { padding: 10px 24px 22px; border-radius: 0; }
 .pdf-reader .stf__parent { filter: drop-shadow(0 6px 11px #09384026); }
-.pdf-reader .side-nav {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  top: calc(50% - 22px);
-  background: #fff;
-  border: 1px solid #c9e6e8;
-  border-radius: 50%;
-  box-shadow: 0 3px 10px #113d4810;
-  color: var(--teal);
-}
-.pdf-reader .prev-side { left: 14px; }
-.pdf-reader .next-side { right: 14px; }
-.pdf-reader .side-nav:hover { background: var(--teal); color: white; }
 
 .player-dock {
   position: relative;
@@ -66,7 +52,7 @@ body.pdf-reader { background: #f1fafb; }
   align-items: center;
 }
 .page-group { grid-area: pages; gap: 12px; }
-.view-group { grid-area: view; gap: 14px; justify-content: end; }
+.view-group { grid-area: view; gap: 8px; justify-content: end; }
 .player-dock button {
   display: grid;
   place-items: center;
@@ -92,7 +78,7 @@ body.pdf-reader { background: #f1fafb; }
   .player-dock button:enabled:hover { color: var(--teal); background: var(--mist); }
 }
 .player-dock button:enabled:active { transform: scale(.94); background: #d1eeee; }
-.player-dock svg, .pdf-reader .side-nav svg {
+.player-dock svg {
   width: 21px;
   height: 21px;
   stroke: currentColor;
@@ -203,7 +189,7 @@ body.pdf-reader { background: #f1fafb; }
   #firstPage, #lastPage { display: none; }
   .player-inner { grid-template-columns: 1fr minmax(270px, 36%) 1fr; gap: 4px; }
 }
-@media (max-width: 880px), (max-width: 960px) and (max-height: 420px) {
+@media (max-width: 1280px) {
   #zoomMenu { display: grid; }
   #zoomMenu[aria-expanded=false] + #zoomTools { display: none; }
   #zoomTools {
@@ -215,7 +201,9 @@ body.pdf-reader { background: #f1fafb; }
     background: white;
     box-shadow: 0 4px 24px #15374129;
   }
-  .player-inner { grid-template-columns: 1fr minmax(260px, 42%) 1fr; }
+}
+@media (max-width: 880px), (max-width: 960px) and (max-height: 420px) {
+  .player-inner { grid-template-columns: 1fr minmax(260px, 38%) 1fr; }
   .transport { gap: 6px; }
   .player-dock { padding-inline: 10px; }
 }
@@ -225,7 +213,6 @@ body.pdf-reader { background: #f1fafb; }
   .reader-frame { border-radius: 0; background: linear-gradient(175deg,#f1fafb 0%,#d9f1f3 100%); }
   .pdf-reader .site-header { padding: 10px 14px 0; }
   .pdf-reader .reader-area { padding: 12px 16px 20px; }
-  .pdf-reader .side-nav { display: none; }
   .player-dock {
     border: none;
     border-radius: 22px 22px 0 0;
@@ -235,8 +222,8 @@ body.pdf-reader { background: #f1fafb; }
   }
   .player-inner {
     max-width: 480px;
-    grid-template-columns: auto auto 1fr auto auto;
-    grid-template-areas: "listen listen listen listen listen" "speed thumb step zoom full";
+    grid-template-columns: auto auto 1fr auto auto auto;
+    grid-template-areas: "listen listen listen listen listen listen" "speed thumb step lang zoom full";
     row-gap: 9px;
   }
   .page-group, .view-group { display: contents; }
@@ -248,13 +235,20 @@ body.pdf-reader { background: #f1fafb; }
   .transport .skip { width: 33px; height: 33px; }
   #audioToggle { width: 60px; height: 60px; }
   #audioToggle svg { width: 31px; height: 31px; }
-  #audioSpeed { width: 48px; height: 34px; }
+  #audioSpeed { width: 42px; height: 34px; }
+  .player-dock { --control: 36px; padding-inline: 9px; }
+  .player-inner { column-gap: 2px; }
+  .page-step button { width: 32px; }
   #pageInput { font-size: 16px; }
 }
-@media (max-width: 365px), (min-width: 530px) and (max-width: 680px) and (max-height: 420px) {
-  .player-dock { --control: 36px; padding-inline: 7px; }
+@media (max-width: 365px), (min-width: 530px) and (max-width: 710px) and (max-height: 420px) {
+  .player-dock { --control: 32px; padding-inline: 6px; }
   .player-inner { column-gap: 0; }
-  .page-step button { width: 32px; }
+  #audioSpeed { width: 35px; }
+  .page-step button { width: 28px; }
+  #pageInput { width: 30px; }
+  #total { font-size: 13px; margin-inline: 2px; }
+  #chooseLanguage { gap: 1px; padding-inline: 3px; }
   #audioTimes { padding-inline: 4px; }
 }
 @media (max-height: 560px) {
@@ -296,7 +290,6 @@ body.pdf-reader { background: #f1fafb; }
   .pdf-reader .site-header { grid-area: 1 / 2; padding: 12px 10px 0; gap: 8px; }
   .pdf-reader .book-heading { gap: 7px; }
   .pdf-reader .book-heading h1 { font-size: 13px; }
-  #chooseLanguage { gap: 5px; padding-inline: 8px; font-size: 13px; }
   .player-dock {
     display: grid;
     grid-area: 2 / 2;

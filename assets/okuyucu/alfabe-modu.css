@@ -80,10 +80,6 @@
   }
   .pdf-reader .book-heading { gap: 7px; }
 }
-@media (max-width:374px) {
-  #chooseLanguage { font-size: 0; gap: 0; padding-inline: 7px; }
-  #chooseLanguage svg { margin-left: 5px; }
-}
 /* Preserve the exact baseline and hit area as the print layer is scaled. */
 .alphabet-active .am-word {
   background: #00636b; color: white; z-index: 2;

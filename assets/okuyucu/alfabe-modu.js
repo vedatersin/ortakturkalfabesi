@@ -142,7 +142,6 @@
       else this.firstUse();
     }
     toolbar() {
-      const langButton = document.getElementById('chooseLanguage');
       this.tools = node('div','am-tools',`
         <button type="button" class="am-gear" aria-label="Okuma ayarları" aria-controls="alphabetSettings" aria-expanded="false">${icon('settings')}</button>
         <div id="alphabetSettings">
@@ -151,7 +150,7 @@
           </button>
           <button type="button" class="am-help" title="Mod nasıl çalışır?" aria-label="Mod nasıl çalışır?">${icon('help')}</button>
         </div>`);
-      langButton.before(this.tools);
+      document.querySelector('.site-header').append(this.tools);
       this.gear = this.tools.querySelector('.am-gear');
       this.control = this.tools.querySelector('[role=switch]');
       this.gear.onclick = () => this.settings(!this.tools.classList.contains('open'));

@@ -5,28 +5,28 @@
 @font-face { font-family: BogacVerse; src: url('../okuyucu/books/bogac-han/cizimler/Verse.woff2') format('woff2'); font-display: block; }
 .dk-baski{font-style:normal;font-weight:400;font-variation-settings:normal}
 /* Kütüphane — Dede Korkut Hikâyeleri */
-.kutuphane{--cini:#00797d;--mavi:#103b49;--kap:1240px;overflow:clip;background:white}
+.kutuphane{--cini:#00797d;--mavi:#103b49;--kap:1240px;overflow:clip;background:linear-gradient(#fffaf0 26rem,#fff 55rem)}
 .kutuphane .kap{width:min(calc(100% - 4rem),var(--kap))}
 .kutuphane [hidden]{display:none!important}
-.kutuphane .iz{margin:0;font-size:.9rem}
 .kutuphane .dk-simge,.raf-ayrac svg{width:1.25em;height:1.25em;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kutuphane button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 .kutuphane :is(a,button):focus-visible{outline:3px solid #075976;outline-offset:4px}
 .kutuphane :is(a,button){-webkit-tap-highlight-color:transparent}
 .kutuphane :is(#sesli-kitaplar,#raf-baslik,#ayraclar){scroll-margin-block-start:2.5rem}
-.dk-oba{
- position:relative;isolation:isolate;padding:1.1rem 0 clamp(2rem,4vw,3.75rem);
- background:linear-gradient(#def7fa,#ebfafa 43%,#fff9ec 85%,#fff)
+.dk-oba{padding-bottom:clamp(2rem,4vw,3.75rem)}
+.rb-kutuphane{--resim:url("../img/baslik/kutuphane.webp")}
+.rb-kutuphane h1{font-size:clamp(2rem,4.05vw,4.3rem);text-wrap:balance}
+.rb-kutuphane p{margin:0;max-width:90%;font:510 clamp(1rem,1.32vw,1.3rem)/1.3 var(--baslik);color:#36545a;text-wrap:balance}
+@media(max-width:48rem){
+ .rb-kutuphane{gap:.25rem}
+ .rb-kutuphane h1{font-size:5.35vw}
+ .rb-kutuphane p{max-width:33vw;font-size:clamp(.9rem,2.05vw,1rem)}
 }
-.dk-oba:before{
- content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
- background:url(../img/gorsel/dag-seridi.webp) center 58%/cover no-repeat;
- mask-image:linear-gradient(transparent 12%,#000 49%,#000 61%,transparent 96%);opacity:.71
+@media(max-width:34rem){
+ .rb-kutuphane{padding-bottom:34vw}
+ .rb-kutuphane h1{font-size:8.5vw}
+ .rb-kutuphane p{max-width:min(92%,38ch);font-size:1rem}
 }
-.dk-manset{position:relative;text-align:center}
-.dk-manset h1{margin:-.15rem 0 .23em;color:var(--mavi);line-height:1.1;letter-spacing:-.033em;font-size:clamp(2.5rem,4.24vw,4rem);font-weight:775}
-.dk-manset em{font:italic 700 1.11em/1 var(--okuma);color:var(--cini);letter-spacing:-.03em}
-.dk-manset p{margin:0 auto;max-width:56ch;font-size:clamp(1.03rem,1.32vw,1.21rem);line-height:1.45;color:#365d66;text-wrap:balance}
 
 /* Ozan ve iki açık cilt */
 .dk-vitrin{position:relative;display:grid;grid-template-columns:34.8% 34.8%;justify-content:space-between;margin-top:clamp(32px,3.4vw,52px);isolation:isolate}
@@ -134,7 +134,6 @@
 @media(max-width:985px){.raf-liste{--n:5}}
 @media(max-width:840px){
  .kutuphane .kap{width:calc(100% - 2.6rem)}
- .dk-manset h1{margin-top:.4rem}
  .dk-vitrin{grid-template-columns:36.5% 36.5%}
  .dk-resim{width:35%;left:32.5%;top:0}
  .dk-kitap{width:91%}
@@ -142,7 +141,7 @@
  .dk-raf-bas h2:before{display:none}
 }
 @media(max-width:700px){
- .dk-vitrin{grid-template-columns:1fr 1fr;gap:0 1.4rem;margin-top:.4rem}
+ .dk-vitrin{grid-template-columns:1fr 1fr;gap:0 1.4rem;margin-top:1rem}
  .dk-resim{grid-column:1/-1;position:relative;width:min(70%,260px);top:0;left:0;margin:-.65rem auto -1.8rem}
  .dk-kitap{width:94%}
  .dk-kitap button{width:34px;border-width:1px}
@@ -151,17 +150,13 @@
  .dk-alt{margin-top:1.6rem;gap:.6rem}
  .dk-alt h2{font-size:clamp(1.14rem,4.65vw,1.4rem)}
  .dk-dinle{min-height:40px;padding:.5rem .83rem;font-size:.92rem;gap:.36em}
- .dk-oba{padding:1rem 0 1.95rem}
- .dk-manset h1{font-size:clamp(2rem,6.5vw,2.65rem)}
- .dk-manset p{font-size:1rem;max-width:36ch}
+ .dk-oba{padding-bottom:1.95rem}
  .dk-raf-bas{flex-direction:column;gap:.92rem}
  .dk-sec button{font-size:.94rem;padding:.44rem .82rem}
  .raf-liste{--n:3}
 }
 @media(max-width:520px){
  .kutuphane .kap{width:calc(100% - 2rem)}
- .dk-manset h1{font-size:clamp(1.78rem,7.6vw,2.24rem);margin-top:.6rem}
- .dk-manset p{font-size:.96rem}
  .dk-resim{width:min(66%,236px)}
  .dk-vitrin{gap:0 1.6rem}
  .dk-cilt:first-of-type .dk-sonra{right:-9px}
@@ -174,7 +169,6 @@
  .raf-kart h3{font-size:.97rem}
 }
 @media(max-width:360px){
- .dk-manset h1{font-size:7.3vw}
  .dk-dinle{padding-inline:.5rem;font-size:.79rem}
  .dk-sec button{font-size:.86rem;padding-inline:.55rem}
 }

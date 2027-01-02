@@ -48,7 +48,6 @@
 .ana-patika {
   --baslangic:clamp(7.2rem,9.6vw,10.2rem);
   --geyik:clamp(8.6rem,12.4vw,12.75rem);
-  --adim:clamp(1.65rem,3.05vw,3.15rem);
   background:linear-gradient(#fffdf6,#fffbef 17%,#fff7df 28%,#f7faef 38%,#defbf9 52%,#e6faf7 64%,#fafaf0 78%,#fff8e8 92%,#fffbef);
   position:relative; isolation:isolate;
 }
@@ -61,12 +60,11 @@
 }
 .rota-iz {position:absolute; inset:0; pointer-events:none}
 .rota-iz svg {position:absolute; z-index:-1; inset:0; width:100%; height:100%; overflow:hidden}
-#patika-hatti {font-size:var(--adim)}
 .patika-izler {fill:#9b6746}
 .patika-izler use {opacity:.46}
 .patika-izler use.basildi {opacity:.77}
 @media(prefers-reduced-motion:no-preference) {
-  .patika-izler use {transition:opacity .18s}
+  .patika-izler use {transition:opacity .1s}
 }
 .alageyik {
   width:var(--geyik); aspect-ratio:1; position:absolute; z-index:6; left:0; top:0;
@@ -80,10 +78,13 @@
 .alageyik canvas,.alageyik::after {
   position:absolute; inset:0; width:100%; height:100%; filter:saturate(1.25) contrast(1.08) drop-shadow(0 1px 1px #552b181f);
 }
-.alageyik::after {content:""; background:url("../model/alageyik.webp") center/contain no-repeat}
+.alageyik::after {
+  content:""; background:url("../model/alageyik.webp") center/contain no-repeat;
+  transform:scaleX(var(--yon,1));
+}
 .alageyik.yuruyor::after {
-  background-image:url("../model/adimlar.webp"); background-size:1200% 100%;
-  background-position:var(--kare) center; transform:scaleX(var(--yon,1));
+  background-image:url("../model/adimlar.webp?v=2"); background-size:1200% 100%;
+  background-position:var(--kare) center;
 }
 .alageyik.hazir::after {content:none}
 @media(max-width:61rem) {
@@ -94,7 +95,7 @@
   .rota-duraklar {width:84%}
 }
 @media(max-width:51rem) {
-  .ana-patika {--geyik:clamp(6rem,18vw,8.5rem); --baslangic:clamp(5.5rem,14vw,7rem); --adim:clamp(1.125rem,5vw,1.7rem)}
+  .ana-patika {--geyik:clamp(6rem,18vw,8.5rem); --baslangic:clamp(5.5rem,14vw,7rem)}
 }
 @media(max-width:26rem) {
   .ana-patika .ota-nedir .kap {width:83%}
