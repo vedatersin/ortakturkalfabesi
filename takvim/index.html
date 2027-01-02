@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Türk Dünyası Takvimi 2027 | Ortak Türk Alfabesi</title>
-<meta name="description" content="Türk dünyasının bayramlarını, anma günlerini ve kültür haftalarını 2027 takviminde keşfet. Resimli yaprakları incele, önemli tarihleri takvimine ekle.">
-<meta property="og:image" content="https://vedatersin.github.io/ortakturkalfabesi/assets/img/takvim/gunler/bahar.webp">
+<meta name="description" content="Türk dünyasının bayramlarını, anma günlerini ve kültür haftalarını 2027 takviminde keşfet. Önemli tarihleri takvimine ekle veya takvimi PDF olarak indir.">
+<meta property="og:image" content="https://vedatersin.github.io/ortakturkalfabesi/assets/img/baslik/takvim.webp">
 <link rel="icon" href="../assets/img/brand/sekme.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/commissioner-latin-flar-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/bootstrap.min.css">
@@ -13,8 +13,9 @@
 <link rel="stylesheet" href="../assets/css/platform.css?v=alt-marka-1">
 <link rel="stylesheet" href="../assets/css/ust-menu.css?v=97">
 <link rel="stylesheet" href="../assets/css/ic-sayfa.css?v=87">
-<link rel="stylesheet" href="../assets/css/takvim.css?v=7">
-<link rel="stylesheet" href="../assets/css/ana-takvim.css?v=7">
+<link rel="stylesheet" href="../assets/css/takvim.css?v=8">
+<link rel="stylesheet" href="../assets/css/ana-takvim.css?v=8">
+<link rel="stylesheet" href="../assets/css/resimli-baslik.css?v=1">
 </head>
 <body data-kok="../">
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -68,75 +69,30 @@
 <a class="cekmece-ana" href="../takvim/index.html" aria-current="page"><svg class="ota-simge" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.5h.1m3.9 0h.1"/></svg><span>Türk Dünyası Takvimi</span></a>
 <a class="cekmece-ana" href="../videolar/index.html"><svg class="ota-simge" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 8.5v7l6-3.5Z"/></svg><span>Videolar</span></a>
 </div><details open><summary>Kimin için?</summary><ul><li><a href="../rol/ogrenci.html">Öğrenci için</a></li><li><a href="../rol/ogretmen.html">Öğretmen için</a></li><li><a href="../rol/arastirmaci.html">Araştırmacı için</a></li><li><a href="../defter.html">Keşif Defterim</a></li></ul></details></dialog>
-<main id="icerik" tabindex="-1">
-  <section class="tk-kapak" aria-labelledby="takvim-adi">
-    <div class="tk-esinti" aria-hidden="true"></div>
-    <div class="tk-ic">
-      <div class="tk-ust">
-        <nav class="sayfa-yolu" aria-label="Sayfa yolu"><ol class="iz"><li><a href="../index.html">Ana sayfa</a></li><li aria-current="page">Türk Dünyası Takvimi</li></ol></nav>
-        <div class="tk-kisayollar">
-          <a href="#liste"><svg class="tk-ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Tümünü gör</a>
-          <a href="Turk_Dunyasi_Onemli_Gun_ve_Haftalar.pdf" download><svg class="tk-ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3"/></svg>PDF indir</a>
-          <button class="tk-durdur" type="button" aria-label="Yaprakları duraklat" hidden>
-            <svg class="tk-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-          </button>
-        </div>
+<main id="icerik" class="tk-takvim" tabindex="-1">
+  <header class="resimli-baslik rb-takvim">
+    <span class="rb-sahne" aria-hidden="true"></span>
+    <a class="rb-geri" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>Ana sayfa</a>
+    <h1 id="sayfa-adi">Türk Dünyası <em>Takvimi</em></h1>
+    <p>2027 önemli gün ve haftalar</p>
+  </header>
+  <section id="liste" class="tk-ic" aria-labelledby="sayfa-adi">
+    <div class="at-sayfa">
+      <div class="at-bas">
+        <div class="at-aylar" role="toolbar" aria-label="Ay seç"></div>
+        <a class="tk-pdf" href="Turk_Dunyasi_Onemli_Gun_ve_Haftalar.pdf?v=2027-2" download><svg class="tk-ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3"/></svg>PDF indir</a>
       </div>
-      <div class="at-sayfa">
-        <div class="at-bas">
-          <h1 id="takvim-adi">Türk Dünyası Takvimi</h1>
-          <div class="at-aylar" role="toolbar" aria-label="Ay seç"></div>
-        </div>
-        <div class="at-icerik">
-          <div id="ana-takvim"></div>
-          <div class="at-ozet" aria-live="polite" aria-atomic="true"></div>
-        </div>
+      <div class="at-icerik">
+        <div id="ana-takvim"></div>
+        <div class="at-ozet" aria-live="polite" aria-atomic="true"></div>
       </div>
+      <p class="tk-not"><strong>Türk Haftası.</strong> Her yıl farklı şehirde ve tarihte düzenlendiği için takvimde henüz işaretli değil. 2027 tarihi belli olunca eklenecek.</p>
     </div>
-  </section>
-  <section id="liste" class="kap tk-yil" aria-labelledby="yillik-baslik" tabindex="-1">
-    <div class="tk-baslik">
-      <h2 id="yillik-baslik">2027 Yıllık Takvimi</h2>
-      <label class="tk-arama">
-        <svg class="tk-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-        <input type="search" id="takvim-ara" aria-label="Gün, ay veya ülke ara" placeholder="Gün, ay veya ülke ara">
-      </label>
-    </div>
-    <div class="tk-araclar">
-      <div class="tk-turler" role="group" aria-label="Kategoriler">
-        <button type="button" data-tur="all" aria-pressed="true">Tümü</button>
-        <button type="button" data-tur="common" aria-pressed="false">Ortak Günler</button>
-        <button type="button" data-tur="culture" aria-pressed="false">Dil ve Kültür</button>
-        <button type="button" data-tur="national" aria-pressed="false">Millî Günler</button>
-        <button type="button" data-tur="weeks" aria-pressed="false">Haftalar</button>
-      </div>
-      <div class="secici" role="group" aria-label="Görünüm">
-        <button type="button" data-gorunum="kartlar" aria-pressed="true">
-          <svg class="tk-ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Kartlar
-        </button>
-        <button type="button" data-gorunum="liste" aria-pressed="false">
-          <svg class="tk-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg>Liste
-        </button>
-      </div>
-    </div>
-    <p class="gizli" role="status" id="takvim-sonuc"></p>
-    <ul id="takvim-kayitlar" aria-labelledby="yillik-baslik"></ul>
-    <div class="tk-bos" hidden>
-      <p>Bu aramaya uygun bir takvim yaprağı bulunamadı.</p>
-      <button type="button" class="dugme ikincil">Filtreleri temizle</button>
-    </div>
-    <noscript><p><a href="Turk_Dunyasi_Onemli_Gun_ve_Haftalar.pdf">Önemli gün ve haftaları PDF olarak aç</a></p></noscript>
-    <details class="tk-hakkinda">
-      <summary>Takvim hakkında</summary>
-      <p>Bu resimli seçki Türk dünyasının ortak bayramlarını, anma günlerini, dil ve kültür tarihindeki dönüm noktalarını bir araya getirir. Bazı kutlamalar yalnızca belirli ülkelere veya bölgelere özgüdür. Türk Haftası’nın tarihi ve ev sahibi şehir her yıl programa göre değişir.</p>
-      <p>Bir yaprağa dokunarak günün öyküsünü okuyabilir ve tarihi kendi takvimine ekleyebilirsin. Çizimler temsilîdir.</p>
-    </details>
   </section>
 <dialog class="tk-detay" id="takvim-detay" aria-labelledby="takvim-baslik">
   <button class="kapat" type="button" data-kapat="takvim-detay" aria-label="Kapat" autofocus>×</button>
   <p class="tk-tarih"></p>
   <h2 id="takvim-baslik"></h2>
-  <div class="tk-resim" aria-hidden="true"></div>
   <div class="tk-metin"></div>
   <div class="tk-detay-alt">
     <p class="tk-kaynak"></p>
@@ -198,6 +154,6 @@
 </footer>
 <script src="../vendor/jquery.min.js"></script>
 <script src="../assets/js/platform.js?v=124"></script>
-<script src="../assets/js/takvim.js?v=7"></script>
+<script src="../assets/js/takvim.js?v=8"></script>
 </body>
 </html>

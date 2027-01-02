@@ -17,7 +17,7 @@
     const series = slides.map((slide, index) => {
       const id = slide.dataset.series;
       const shelf = groups.find(group => group.id === id);
-      const title = slide.querySelector('h1').textContent;
+      const title = slide.querySelector('h1,h2').textContent;
       const cover = hero.querySelector('[data-cover="' + id + '"]');
       const dot = document.createElement('button');
       dot.type = 'button';

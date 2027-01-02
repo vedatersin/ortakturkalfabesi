@@ -114,7 +114,7 @@
 }
 .at-bilgi {display:flex; flex-direction:column; gap:.375rem; align-items:flex-start}
 .at-bilgi .at-tarih {color:var(--kalem); font-weight:800; font-size:clamp(1.23rem,2.1cqi,1.5rem); line-height:1.1}
-.at-bilgi h3 {font-size:clamp(1.7rem,3.125cqi,2.25rem); line-height:1.1; font-weight:800; text-wrap:balance}
+.at-bilgi :is(h2,h3) {font-size:clamp(1.7rem,3.125cqi,2.25rem); line-height:1.1; font-weight:800; text-wrap:balance}
 .at-bilgi .at-kisa {margin-top:.25rem; max-width:28.75rem; font-size:clamp(1.145rem,1.83cqi,1.3125rem); color:#3c5560}
 .at-bilgi .at-oku {
   min-height:2.75rem; font-size:1.25rem; font-weight:800; color:#087980; text-decoration:underline;
@@ -187,7 +187,7 @@
   .at-baski {aspect-ratio:1.38}
   .at-foto .at-ikinci {width:43%; font-size:clamp(.86rem,4.1cqi,1.05rem)}
   .at-bilgi .at-tarih {font-size:1.22rem}
-  .at-bilgi h3 {font-size:clamp(1.55rem,6.8cqi,2rem)}
+  .at-bilgi :is(h2,h3) {font-size:clamp(1.55rem,6.8cqi,2rem)}
   .at-bilgi .at-kisa {font-size:1.12rem}
 }
 @container (min-width:23rem) and (max-width:28rem) {

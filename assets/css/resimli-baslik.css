@@ -1,0 +1,113 @@
+/* Başlık arka planında çizimin iki kenarı kendi oranını korur. */
+.tk-takvim,.oa-katalog,.vm:not(.vm-detail) {
+  background:linear-gradient(#fffaf0 26rem,#fff 55rem);
+}
+.resimli-baslik {
+  position:relative; isolation:isolate;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:clamp(.35rem,.8vw,.9rem); text-align:center;
+  min-height:clamp(15rem,24vw,27rem); padding:.5rem 25% 1.75rem;
+}
+.rb-sahne {
+  position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:var(--resim) center / 260% 100% no-repeat;
+  mask-image:linear-gradient(black 93%,transparent);
+}
+.rb-sahne::before,.rb-sahne::after {
+  content:""; position:absolute; top:0; height:100%; aspect-ratio:1.5;
+  background:var(--resim) left center / 200% 100% no-repeat;
+  mask-image:linear-gradient(to right,black 75%,transparent);
+}
+.rb-sahne::before {left:0}
+.rb-sahne::after {
+  right:0; background-position:right center;
+  mask-image:linear-gradient(to left,black 75%,transparent);
+}
+.resimli-baslik + :is(.tk-ic,.kap) {
+  position:relative; margin-top:clamp(.25rem,1vw,1rem);
+}
+.rb-takvim {--resim:url("../img/baslik/takvim.webp")}
+.rb-oyunlar {--resim:url("../img/baslik/oyunlar.webp")}
+.rb-videolar {--resim:url("../img/baslik/videolar.webp")}
+.rb-geri {
+  font:600 clamp(.86rem,1.2vw,1rem)/1.2 var(--baslik); text-decoration:none;
+  color:#185963; display:inline-flex; align-items:center; gap:.4em;
+  min-height:2.5rem; padding:.35rem .65rem;
+}
+.rb-geri:hover {color:var(--gece); text-decoration:underline; text-underline-offset:.24em}
+.rb-geri svg {width:1.05em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.resimli-baslik h1 {
+  margin:0; font-size:clamp(2.5rem,5.2vw,5.35rem); letter-spacing:-.035em;
+  line-height:1.05; color:#153f4b; font-weight:790; text-shadow:0 2px #fff9eb;
+}
+.resimli-baslik em {color:#00747a; font:italic 700 1.12em/.94 var(--okuma)}
+.rb-oyunlar em {position:relative}
+.rb-oyunlar em::after {
+  content:""; position:absolute; left:-3%; right:-3%; bottom:-.14em; height:.19em;
+  border-top:.062em solid #e9a820; border-radius:50%; transform:rotate(-4deg);
+}
+.rb-takvim h1 {font-size:clamp(2.1rem,4.05vw,4.3rem)}
+.rb-takvim p {color:#36545a; font:510 clamp(1rem,1.58vw,1.6rem)/1.25 var(--baslik); margin:0; text-wrap:balance}
+.rb-videolar {gap:clamp(.25rem,.48vw,.65rem)}
+.rb-videolar h1 {font-size:clamp(2.2rem,4.3vw,4.5rem)}
+/* Beş işlemeli harf tek saydam görseldedir. Dikişler arasında kalan boşluklardan ayır. */
+.rb-harfler {
+  display:flex; width:min(40vw,39rem); aspect-ratio:4.35;
+  margin-top:.45rem; filter:drop-shadow(0 .18rem .12rem #83491126);
+}
+.rb-harfler b {
+  flex:1; font-size:0; color:transparent;
+  background:url("../img/baslik/bes-harf.webp") 2% center / 500% auto no-repeat;
+}
+.rb-harfler b:nth-child(2) {background-position-x:27%}
+.rb-harfler b:nth-child(3) {background-position-x:52%}
+.rb-harfler b:nth-child(4) {background-position-x:74%}
+.rb-harfler b:nth-child(5) {background-position-x:98%}
+@media (prefers-reduced-motion:no-preference) {
+  .rb-harfler b {animation:harf-belir .54s cubic-bezier(.2,.82,.35,1.25) backwards}
+  .rb-harfler b:nth-child(2) {animation-delay:.12s}
+  .rb-harfler b:nth-child(3) {animation-delay:.24s}
+  .rb-harfler b:nth-child(4) {animation-delay:.36s}
+  .rb-harfler b:nth-child(5) {animation-delay:.48s}
+}
+@keyframes harf-belir {
+  from {opacity:0; transform:translateY(15%) scale(.7)}
+  to {opacity:1; transform:none}
+}
+@media (max-width:62rem) {
+  .resimli-baslik {min-height:27vw; padding:0 26% 1.25rem}
+  .rb-harfler {width:39vw}
+}
+@media (max-width:48rem) {
+  .resimli-baslik {min-height:34vw; padding:0 29% 1.3rem}
+  .rb-sahne {background-size:100% 100%}
+  .rb-sahne::before,.rb-sahne::after {display:none}
+  .rb-takvim h1 {font-size:5.8vw}
+  .rb-takvim p {font-size:clamp(.91rem,2.7vw,1.12rem)}
+  .rb-oyunlar h1 {font-size:6.9vw}
+  .rb-oyunlar em {display:block; width:fit-content; margin:auto}
+  .rb-harfler {width:35vw}
+  .rb-geri {font-size:.81rem}
+}
+@media (max-width:34rem) {
+  .resimli-baslik {
+    justify-content:start; padding:.25rem 0 31vw;
+    gap:.27rem; background:linear-gradient(#fffcf6,#fff3dc);
+  }
+  .rb-sahne {
+    top:auto; aspect-ratio:3;
+    mask-image:linear-gradient(transparent,black 24%,black 92%,transparent);
+  }
+  .rb-geri {min-height:2.1rem}
+  .rb-takvim h1 {font-size:8vw}
+  .rb-takvim p {font-size:1rem}
+  .rb-oyunlar h1 {font-size:9.6vw}
+  .rb-oyunlar em {display:inline}
+  .rb-oyunlar {padding-bottom:32vw}
+  .rb-videolar {padding-bottom:24vw}
+  .rb-harfler {width:55vw; margin-top:.1rem}
+}
+@media print {
+  .resimli-baslik {margin:0; padding:1.5rem; min-height:0}
+  .rb-sahne,.rb-geri,.rb-harfler,.tk-pdf {display:none}
+}

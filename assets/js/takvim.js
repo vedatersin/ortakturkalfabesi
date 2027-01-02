@@ -4,31 +4,31 @@
 
   const year = 2027;
   const months = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split(" ");
-  const categories = { common: "Ortak Günler", culture: "Dil ve Kültür", national: "Millî Günler", weeks: "Haftalar" };
+  // Tarihler ve başlıklar, takvim sayfasından indirilen 2027 belgesiyle aynıdır.
   const events = [
     {
-      month: 2, day: 6, kind: "common", art: "dove",
+      month: 2, day: 6,
       short: "Anma günü", brief: "6 Şubat 2023 depremlerinde hayatını kaybedenler anılır.",
       photo: "eller", alt: "Çocuk ve yetişkin dört elin birlikte tuttuğu kırmızı karanfil", position: "50% 31%",
       title: "Afetzedeleri Anma ve Dayanışma Günü", org: "Türk Devletleri Teşkilatı",
       text: "6 Şubat 2023’te Türkiye’de meydana gelen depremlerin ardından Türk dünyasının dört bir yanından yardım ekipleri yola çıktı. Afetzedeleri Anma ve Dayanışma Günü, hayatını kaybedenleri anmak ve o günlerde kurulan dayanışma bağlarını yaşatmak için Türk Devletleri Teşkilatına üye ülkelerin ortak kararıyla takvime girdi."
     },
     {
-      month: 2, day: 21, kind: "culture", art: "book",
+      month: 2, day: 21,
       short: "Ana Dili", brief: "UNESCO, dil çeşitliliğine dikkat çeker.",
       photo: "dedekorkut3", alt: "Ahşap masada, kapağında kopuz çalan Dede Korkut kabartması olan bordo deri ciltli Dede Korkut Hikâyeleri kitabı",
       title: "Uluslararası Ana Dili Günü", org: "UNESCO",
       text: "Bir ninni, bir tekerleme ya da büyüklerimizden dinlediğimiz bir masal, ana dilimizin ilk hatıraları arasındadır. UNESCO, 21 Şubat’ta dünyanın farklı dillerine ve bu dillerin kuşaktan kuşağa aktarılmasına dikkat çekiyor."
     },
     {
-      month: 3, day: 15, end: 21, kind: "weeks", art: "music",
+      month: 3, day: 15, end: 21, week: true,
       short: "Türk Dünyası ve Toplulukları Haftası", brief: "Her yıl 21 Mart’ın yer aldığı haftada kutlanır.",
       photo: "calgilar2", alt: "Kilim önünde bağlama, yaylı kopuz ve dombra, arkada karlı dağlar", position: "35% 50%",
       title: "Türk Dünyası ve Toplulukları Haftası", org: "Millî Eğitim Bakanlığı",
       text: "Okullarda Türk Dünyası ve Toplulukları Haftası, her yıl Nevruz’un kutlandığı 21 Mart’ı içine alır. 2027’de 15 Mart Pazartesi günü başlar ve 21 Mart Pazar günü Nevruz’la tamamlanır. Aynı ezginin farklı yorumlarını dinlemek ya da farklı ülkelerden çocuk oyunlarını denemek, haftayı sınıfta yaşatmanın iki yoludur."
     },
     {
-      month: 3, day: 21, kind: "common", art: "spring",
+      month: 3, day: 21,
       short: "Nevruz", brief: "Baharın gelişini ve yenilenmeyi simgeler. Birleşmiş Milletler de bu günü tanır.",
       photo: "bahar", alt: "Çiçekli çayırda pembe çiçek açmış ağaç", position: "50% 40%",
       title: "Nevruz Bayramı", org: "Birleşmiş Milletler",
@@ -36,70 +36,70 @@
       extra: "Birleşmiş Milletler Genel Kurulu, 2010 yılında 21 Mart’ı Uluslararası Nevruz Günü ilan etti."
     },
     {
-      month: 5, day: 5, end: 6, kind: "common", art: "rose",
+      month: 5, day: 5, end: 6,
       short: "Hıdırellez", brief: "Bazı Türk topluluklarında yaz mevsiminin gelişi geleneksel etkinliklerle kutlanır.",
       photo: "gelincik", alt: "Kırmızı gelincikler ve papatyalarla dolu kır çayırı, arkada yeşil tepeler", position: "0% 50%",
       title: "Hıdırellez", org: "Kültür ve Turizm Bakanlığı",
       text: "5 Mayıs akşamından 6 Mayıs’a uzanan Hıdırellez, halk takviminde yaz mevsiminin başlangıcını simgeler. Bazı yörelerde aileler su kenarlarında buluşur, dileklerini gül dallarına asar ve baharın gelişini birlikte kutlar."
     },
     {
-      month: 5, day: 13, kind: "culture", art: "book",
+      month: 5, day: 13,
       short: "Dil Bayramı", brief: "Karamanoğlu Mehmet Bey’in 1277 tarihli fermanı anılır.",
       photo: "karaman", alt: "Taş işlemeli Selçuklu dönemi taç kapı",
       title: "Türk Dil Bayramı", org: "Türk Dil Kurumu",
       text: "Karamanoğlu Mehmet Bey’in 13 Mayıs 1277 tarihli fermanı, devlet işlerinde Türkçe kullanılmasını öngörüyordu. Türkiye’de her yıl 13 Mayıs’ta kutlanan Türk Dil Bayramı, Türkçenin Anadolu’da bir devlet ve kültür dili olarak gelişmesindeki bu önemli adımı hatırlatır."
     },
     {
-      month: 5, day: 28, kind: "national", art: "baku",
+      month: 5, day: 28,
       short: "Azerbaycan", brief: "1918’de Azerbaycan Demokratik Cumhuriyeti kuruldu.",
       photo: "kizkulesi", alt: "Gün batımında Bakü’deki Kız Kulesi", position: "45% 50%",
       title: "Bağımsızlık Günü", country: "Azerbaycan", org: "Azerbaycan Cumhurbaşkanlığı",
       text: "28 Mayıs 1918’de kabul edilen bağımsızlık bildirisiyle Azerbaycan Demokratik Cumhuriyeti kuruldu. Bugün Azerbaycan’da Bağımsızlık Günü olarak kutlanan bu tarih, Azerbaycan’ın bağımsız bir cumhuriyet olarak tarih sahnesine çıkışını simgeler."
     },
     {
-      month: 7, day: 12, kind: "culture", art: "music",
+      month: 7, day: 12,
       short: "TÜRKSOY", brief: "Altı ülkenin kültür bakanları 1993’te Almatı’da buluştu.",
       photo: "almati", alt: "Karlı dağların önünde Almatı ve televizyon kulesi",
       title: "TÜRKSOY’un kuruluşu", org: "TÜRKSOY",
       text: "Azerbaycan, Kazakistan, Kırgızistan, Özbekistan, Türkmenistan ve Türkiye’nin kültür bakanları 12 Temmuz 1993’te Almatı’da bir araya geldi. Bu buluşmada temelleri atılan Uluslararası Türk Kültürü Teşkilatı, Türk halklarının sanatını ve kültürel mirasını ortak etkinliklerde buluşturuyor."
     },
     {
-      month: 8, day: 31, kind: "national", art: "yurt",
+      month: 8, day: 31,
       short: "Kırgızistan", brief: "Kırgızistan 1991’de bağımsızlığını ilan etti.",
       photo: "issikgol", alt: "Issık Göl kıyısında beyaz boz üy, arkada karlı dağlar", position: "35% 50%",
       title: "Bağımsızlık Günü", country: "Kırgızistan", org: "Türk Devletleri Teşkilatı",
       text: "Kırgızistan 31 Ağustos 1991’de bağımsızlığını ilan etti. Her yıl ağustosun son gününde kutlanan bu bayram, Kırgız Cumhuriyeti’nin bağımsız bir devlet olarak kendi geleceğini belirlemeye başladığı tarihi yaşatır."
     },
     {
-      month: 9, day: 1, kind: "national", art: "registan",
+      month: 9, day: 1,
       short: "Özbekistan", brief: "Özbekistan’ın 1991’de kazandığı bağımsızlık kutlanır.",
       photo: "registan", alt: "Semerkant’ta Registan Meydanı",
       title: "Bağımsızlık Günü", country: "Özbekistan", org: "Türk Devletleri Teşkilatı",
-      text: "Özbekistan’ın 1991’de kazandığı bağımsızlık her yıl 1 Eylül’de kutlanır. Bu yapraktaki resimde, Özbekistan’ın tarihî şehirlerinden Semerkant’ın çinilerle bezeli mimarisinden izler görebilirsiniz."
+      text: "Özbekistan’ın 1991’de kazandığı bağımsızlık her yıl 1 Eylül’de kutlanır."
     },
     {
-      month: 9, day: 11, kind: "culture", art: "book",
+      month: 9, day: 11,
       short: "Alfabe", brief: "Komisyon, 2024’te Bakü’de 34 harfli öneride uzlaştı.",
       photo: "harfler2", alt: "Üzerinde Q, X, Ə, Ñ ve Ū harfleri olan ahşap küpler",
       title: "Ortak Türk Alfabesi", org: "Türk Dil Kurumu",
       text: "Türk Dünyası Ortak Alfabe Komisyonu 9–11 Eylül 2024’te Bakü’de toplandı. Üyeler, Türk dillerindeki sesleri ortak bir yazı sisteminde gösterebilmek için 34 harfli bir alfabe önerisinde uzlaştı. Bu tarih, önerinin duyurulduğu yıl dönümüdür."
     },
     {
-      month: 9, day: 26, kind: "culture", art: "ankara",
+      month: 9, day: 26,
       short: "Dil Bayramı", brief: "İlk Türk Dili Kurultayı 26 Eylül 1932’de açıldı.",
       photo: "kalem", alt: "Pencere önünde kitaplar, boş kâğıt ve dolma kalem", position: "30% 50%",
       title: "Dil Bayramı", org: "Türk Dil Kurumu",
       text: "Birinci Türk Dili Kurultayı 26 Eylül 1932’de Mustafa Kemal Atatürk’ün öncülüğünde açıldı. Türkiye’de kurultayın açılış günü Dil Bayramı olarak kutlanır. 13 Mayıs’taki Türk Dil Bayramı ise Karamanoğlu Mehmet Bey’in fermanına dayanır."
     },
     {
-      month: 9, day: 27, kind: "national", art: "horse",
+      month: 9, day: 27,
       short: "Türkmenistan", brief: "Türkmenistan’ın 1991’de kazandığı bağımsızlık kutlanır.",
       photo: "at", alt: "Çölde, sırtında kırmızı Türkmen dokuması olan altın renkli Ahal Teke atı", position: "25% 50%",
       title: "Bağımsızlık Günü", country: "Türkmenistan", org: "Türk Devletleri Teşkilatı",
-      text: "Türkmenistan’ın 1991’de kazandığı bağımsızlık her yıl 27 Eylül’de kutlanır. Bu yaprağın resminde, Türkmen kültüründe özel bir yeri olan Ahal Teke atı geleneksel süslemeleriyle yer alıyor."
+      text: "Türkmenistan’ın 1991’de kazandığı bağımsızlık her yıl 27 Eylül’de kutlanır."
     },
     {
-      month: 10, day: 3, kind: "common", art: "horses",
+      month: 10, day: 3,
       short: "İş Birliği", brief: "Nahçıvan Anlaşması 3 Ekim 2009’da imzalandı.",
       photo: "mominehatun", alt: "Nahçıvan’daki Mömine Hatun Türbesi", position: "25% 50%",
       credit: "Toghrul Rahimli", link: "https://commons.wikimedia.org/wiki/File:Momine_Khatun_Mausoleum,_2013_(2).jpg",
@@ -107,21 +107,21 @@
       text: "Azerbaycan, Kazakistan, Kırgızistan ve Türkiye, 3 Ekim 2009’da Nahçıvan Anlaşması’nı imzaladı. Bu anlaşmayla bugünkü Türk Devletleri Teşkilatının temelleri atıldı. İmza günü, Türk devletleri arasında eğitimden kültüre uzanan iş birliğini kutlamak için seçildi."
     },
     {
-      month: 10, day: 18, kind: "national", art: "baku",
+      month: 10, day: 18,
       short: "Azerbaycan", brief: "Azerbaycan’ın 1991’de bağımsızlığını yeniden kazanması kutlanır.",
       photo: "baku", alt: "Akşam ışıklarında Bakü kıyısı ve Alev Kuleleri", position: "40% 50%",
       title: "Bağımsızlığın Yeniden Tesisi Günü", country: "Azerbaycan", org: "Azerbaycan Cumhurbaşkanlığı",
       text: "Azerbaycan, 18 Ekim 1991’de devlet bağımsızlığını yeniden tesis eden anayasal düzenlemeyi kabul etti. Bu tarih 1918’deki ilk bağımsızlık ilanıyla bağlantılıdır. Azerbaycan takviminde 28 Mayıs ve 18 Ekim bu iki ayrı tarihî olayı yaşatır."
     },
     {
-      month: 10, day: 25, kind: "national", art: "astana",
+      month: 10, day: 25,
       short: "Kazakistan", brief: "Kazakistan’ın 1990’da kabul ettiği egemenlik bildirisi anılır.",
       photo: "astana", alt: "Sonbaharda Astana’daki Bayterek Kulesi",
       title: "Cumhuriyet Günü", country: "Kazakistan", org: "Kazakistan Hükûmeti",
       text: "Kazakistan 25 Ekim 1990’da Devlet Egemenliği Bildirisi’ni kabul etti. Bu bildirinin yıl dönümü Cumhuriyet Günü olarak kutlanır. Bağımsızlık ilanı ise bir sonraki yılın aralık ayında gerçekleşti."
     },
     {
-      month: 10, day: 29, kind: "national", art: "ankara",
+      month: 10, day: 29,
       short: "Cumhuriyet", brief: "1923’te Türkiye Büyük Millet Meclisi cumhuriyeti ilan etti.",
       photo: "anitkabir2", alt: "Anıtkabir ve tören meydanı", position: "0% 50%",
       credit: "Diego Delso", link: "https://commons.wikimedia.org/wiki/File:An%C4%B1tkabir,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_20.jpg",
@@ -129,14 +129,14 @@
       text: "29 Ekim 1923’te Türkiye Büyük Millet Meclisi, Türkiye Devleti’nin yönetim biçimini cumhuriyet olarak belirledi. Aynı gün Mustafa Kemal Atatürk Türkiye Cumhuriyeti’nin ilk cumhurbaşkanı seçildi. 29 Ekim, her yıl Cumhuriyet Bayramı olarak kutlanır."
     },
     {
-      month: 11, day: 15, kind: "national", art: "cyprus",
+      month: 11, day: 15,
       short: "KKTC", brief: "1983’te Kuzey Kıbrıs Türk Cumhuriyeti kuruldu.",
       photo: "girne", alt: "Girne Kalesi ve limanı", position: "40% 50%",
       title: "Cumhuriyet Bayramı", country: "Kuzey Kıbrıs Türk Cumhuriyeti", org: "Türk Devletleri Teşkilatı",
-      text: "Kuzey Kıbrıs Türk Cumhuriyeti’nin kuruluşu 15 Kasım 1983’te ilan edildi. Kıbrıs Türkleri her yıl bu tarihte Cumhuriyet Bayramı’nı kutlar. Takvim yaprağındaki liman resmi Girne’den esinlenmiştir."
+      text: "Kuzey Kıbrıs Türk Cumhuriyeti’nin kuruluşu 15 Kasım 1983’te ilan edildi. Kıbrıs Türkleri her yıl bu tarihte Cumhuriyet Bayramı’nı kutlar."
     },
     {
-      month: 12, day: 15, kind: "culture", art: "stone",
+      month: 12, day: 15,
       short: "Türk Dili", brief: "Orhun Yazıtları’nın çözümünün duyurulduğu gündür.",
       photo: "orhun", alt: "Bozkırda gün batımında dikili taş",
       title: "Dünya Türk Dili Ailesi Günü", org: "UNESCO",
@@ -144,16 +144,11 @@
       extra: "UNESCO, 2025’te Semerkant’ta düzenlenen Genel Konferans’ta 15 Aralık’ı Dünya Türk Dili Ailesi Günü ilan etti."
     },
     {
-      month: 12, day: 16, kind: "national", art: "horses",
+      month: 12, day: 16,
       short: "Kazakistan", brief: "Kazakistan 1991’de bağımsızlığını ilan etti.",
       photo: "hansatir", alt: "Karlı bir günde Astana’daki Han Şatır",
       title: "Bağımsızlık Günü", country: "Kazakistan", org: "Kazakistan Hükûmeti",
       text: "Kazakistan, 16 Aralık 1991’de bağımsızlığını ilan etti. Ülke takvimindeki 25 Ekim Cumhuriyet Günü egemenlik bildirisini, 16 Aralık Bağımsızlık Günü ise bağımsızlık ilanını anımsatır."
-    },
-    {
-      kind: "weeks", art: "registan",
-      title: "Türk Haftası", org: "Türk Devletleri Teşkilatı",
-      text: "Türk Devletleri Teşkilatının düzenlediği Türk Haftası, Türk dünyasının kültürel mirasını uluslararası etkinliklerle tanıtır. Tarihi ve ev sahibi şehir programa göre değişir. 22–25 Nisan 2024’te Cenevre’de, 12–15 Ocak 2026’da ise Viyana’da düzenlendi."
     },
   ];
 
@@ -164,63 +159,15 @@
     const { month, day, end, country, title } = item;
     const name = n => weekday.format(new Date(year, month - 1, n));
     item.full = country ? `${country} ${title}` : title;
-    item.number = end ? `${day}–${end}` : day;
-    item.date = month ? `${item.number} ${months[month - 1]}` : "Değişken tarih";
-    item.weekday = month ? name(day) + (end ? " – " + name(end) : "") : "";
-    item.search = clean([item.date, item.full, item.short, item.weekday, categories[item.kind], item.org,
-      country?.startsWith("Kuzey Kıbrıs") ? "KKTC" : ""].join(" "));
-  }
-
-  function icon(path) {
-    return `<svg class="tk-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
-  }
-
-  // Yıllık görünümdeki resimli yaprak ve liste satırı.
-  function makeButton(item, row = false) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.ac = "takvim-detay";
-    button.setAttribute("aria-haspopup", "dialog");
-    button.addEventListener("click", () => fillDialog(item));
-    const art = `<span class="tk-resim" data-resim="${item.art}" aria-hidden="true"></span>`;
-    if (row) {
-      button.className = "tk-satir";
-      button.innerHTML = `
-        <span class="tk-tarih">${item.date}</span>${art}
-        <span class="tk-konu">${item.country ? `<small>${item.country}</small>` : ""}${item.title}</span>
-        <span class="tk-tur">${categories[item.kind]}</span>${icon("m9 5 7 7-7 7")}`;
-      return button;
-    }
-
-    const caption = item.kind === "weeks" ? "Haftanın Anlamı" : "Günün Anlamı";
-    const title = item.month ? item.full.replace("Kuzey Kıbrıs Türk Cumhuriyeti", "KKTC") : "Kültür Buluşmaları";
-    const length = title.length > 38 ? "tk-cok-uzun" : title.length > 20 ? "tk-uzun" : "";
-    button.className = "tk-kart";
-    button.setAttribute("aria-label", [item.date, item.weekday, item.full, caption].filter(Boolean).join(", "));
-    button.innerHTML = `
-      <span class="tk-kagit">
-        <span class="tk-cerceve"></span>
-        <span class="tk-kose"></span><span class="tk-kose sag"></span>
-        <span class="tk-kose alt-sol"></span><span class="tk-kose alt-sag"></span>
-        <span class="tk-sene">${item.month ? year : "TDT"}</span>
-        <span class="tk-gun ${item.end || !item.month ? "tk-aralik" : ""}">${item.number || "Türk"}</span>
-        <span class="tk-ay">${months[item.month - 1] || "Haftası"}</span>
-        <span class="tk-hafta">${item.weekday || item.date}</span>
-        <span class="tk-ayrac"></span>
-        <span class="tk-ad ${length}">${title}</span>
-        ${art}
-        <span class="tk-oku">${icon("M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14")}${caption}</span>
-        <span class="tk-kivrim"></span>
-      </span>
-      <span class="tk-halka"></span><span class="tk-halka"></span>`;
-    return button;
+    const number = end ? `${day}–${end}` : day;
+    item.date = `${number} ${months[month - 1]}`;
+    item.weekday = name(day) + (end ? " – " + name(end) : "");
   }
 
   const dialog = document.getElementById("takvim-detay");
   function fillDialog(item) {
-    dialog.querySelector(".tk-tarih").textContent = item.month ? `${item.date} ${year} · ${item.weekday}` : item.date;
+    dialog.querySelector(".tk-tarih").textContent = `${item.date} ${year} · ${item.weekday}`;
     dialog.querySelector("h2").textContent = item.full;
-    dialog.querySelector(".tk-resim").dataset.resim = item.art;
     dialog.querySelector(".tk-metin").replaceChildren(...[item.text, item.extra].filter(Boolean).map(text => {
       const p = document.createElement("p");
       p.textContent = text;
@@ -228,8 +175,7 @@
     }));
     dialog.querySelector(".tk-kaynak").textContent = `Kaynak · ${item.org}`;
     const save = dialog.querySelector("[data-takvime-ekle]");
-    save.hidden = !item.month;
-    save.onclick = item.month ? () => saveDate(item) : null;
+    save.onclick = () => saveDate(item);
     dialog.scrollTop = 0;
   }
 
@@ -275,6 +221,7 @@
   const picker = sheet.querySelector(".at-aylar");
   const summary = sheet.querySelector(".at-ozet");
   const annual = document.querySelector(".rota-takvim .rota-git");
+  const heading = annual ? "h3" : "h2";
   const root = document.body.dataset.kok;
   const byMonth = months.map((_, i) => events.filter(item => item.month === i + 1));
   const today = new Date();
@@ -287,7 +234,7 @@
     </button>`
   ).join("");
   calendar.innerHTML = `
-    <h3 id="at-baslik"></h3>
+    <${heading} id="at-baslik"></${heading}>
     <table id="at-tablo" aria-labelledby="at-baslik">
       <thead><tr>${["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map(day => `<th scope="col">${day}</th>`).join("")}</tr></thead>
       <tbody></tbody>
@@ -299,7 +246,7 @@
     </div>
     <div class="at-bilgi">
       <p class="at-tarih"></p>
-      <h3></h3>
+      <${heading}></${heading}>
       <p class="at-kisa"></p>
       <button class="at-oku" type="button" data-ac="takvim-detay" aria-haspopup="dialog"></button>
       <p class="at-kaynak" hidden></p>
@@ -326,9 +273,9 @@
     next.setAttribute("aria-label", `${other.date} · ${other.full} gününü göster`);
     next.onclick = () => preview(other);
     summary.querySelector(".at-tarih").textContent = `${item.date}, ${item.weekday}`;
-    summary.querySelector("h3").textContent = item.full;
+    summary.querySelector(heading).textContent = item.full;
     summary.querySelector(".at-kisa").textContent = item.brief;
-    read.textContent = item.kind === "weeks" ? "Haftanın anlamını oku" : "Günün anlamını oku";
+    read.textContent = item.week ? "Haftanın anlamını oku" : "Günün anlamını oku";
     read.onclick = () => fillDialog(item);
     credit.hidden = !item.credit;
     credit.innerHTML = item.credit
@@ -345,7 +292,7 @@
       key.tabIndex = i === month - 1 ? 0 : -1;
     });
     sheet.classList.toggle("at-turkuaz", month % 2 === 0);
-    calendar.querySelector("h3").innerHTML = `${months[month - 1]} <span>${year}</span>`;
+    calendar.querySelector(heading).innerHTML = `${months[month - 1]} <span>${year}</span>`;
     const first = (new Date(year, month - 1, 1).getDay() + 6) % 7;
     const count = new Date(year, month, 0).getDate();
     grid.replaceChildren();
@@ -402,78 +349,4 @@
   const choice = !annual && byMonth[Number(params.get("ay")) - 1]?.find(item => item.day === Number(params.get("gun")));
   if (choice) renderMonth(choice.month, choice);
   else renderMonth(3, byMonth[2].find(item => item.day === 21));
-  if (annual) return;
-
-  // Sadece yıllık takvim sayfasında. Her yaprağın tarihi takvimdeki bir güne ait.
-  const breeze = document.querySelector(".tk-esinti");
-  const pause = document.querySelector(".tk-durdur");
-  const leaves = [
-    ["spring", "bogac-han"], ["stone", "basat-tepegoz"], ["rose", "bamsi-beyrek"],
-    ["ankara", "deli-dumrul"], ["astana", "salur-kazan-yagma"], ["yurt", "kan-turali"]
-  ];
-  for (const [art, cover] of leaves) {
-    const item = events.find(event => event.art === art);
-    const leaf = document.createElement("div");
-    leaf.className = "tk-ucan";
-    leaf.innerHTML = `<div class="tk-yaprak">
-      <span>${year}</span><b>${item.day}</b><strong>${months[item.month - 1]}</strong>
-      <i style="background-image:url('${root}assets/img/destan-kapak/${cover}.webp')"></i>
-    </div>`;
-    breeze.append(leaf);
-  }
-  pause.hidden = false;
-  pause.onclick = () => {
-    const paused = breeze.classList.toggle("tk-durgun");
-    pause.setAttribute("aria-label", paused ? "Yaprakları hareket ettir" : "Yaprakları duraklat");
-    pause.querySelector("path").setAttribute("d", paused ? "M7 4l12 8-12 8Z" : "M8 5v14M16 5v14");
-  };
-
-  const records = document.getElementById("takvim-kayitlar");
-  const query = document.getElementById("takvim-ara");
-  const filters = document.querySelectorAll(".tk-turler [data-tur]");
-  const views = document.querySelectorAll("[data-gorunum]");
-  const empty = document.querySelector(".tk-bos");
-  let filter = "all";
-  let mode;
-  function applyFilter(kind) {
-    filter = kind;
-    const words = clean(query.value).split(" ");
-    filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.tur === kind)));
-    let count = 0;
-    events.forEach((item, index) => {
-      const show = (kind === "all" || item.kind === kind) && words.every(word => item.search.includes(word));
-      records.children[index].hidden = !show;
-      if (show) count++;
-    });
-    empty.hidden = count > 0;
-    document.getElementById("takvim-sonuc").textContent = `${count} kayıt bulundu`;
-  }
-  function render(view) {
-    if (mode !== view) {
-      mode = view;
-      views.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.gorunum === mode)));
-      records.className = `tk-${mode}`;
-      records.replaceChildren(...events.map(item => {
-        const li = document.createElement("li");
-        li.append(makeButton(item, mode === "liste"));
-        return li;
-      }));
-    }
-    applyFilter(filter);
-  }
-  function reset() {
-    query.value = "";
-    applyFilter("all");
-  }
-  query.oninput = () => applyFilter(filter);
-  filters.forEach(button => { button.onclick = () => applyFilter(button.dataset.tur); });
-  views.forEach(button => { button.onclick = () => render(button.dataset.gorunum); });
-  empty.querySelector("button").onclick = () => { reset(); query.focus(); };
-  document.querySelector('.tk-kisayollar a[href="#liste"]').addEventListener("click", () => {
-    reset();
-    render("liste");
-  });
-  const syncView = () => render(location.hash === "#liste" ? "liste" : "kartlar");
-  syncView();
-  window.addEventListener("hashchange", syncView);
 })();

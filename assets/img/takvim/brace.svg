@@ -1,2 +1,0 @@
-<svg viewBox="0 0 220 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="branch" fill="#b78947"><path d="M0 12 70 11.35 88 12 70 12.65Z"/><path d="M69 12c14 0 19-10 28-4-11 0-10 4-28 4M69 12c14 0 19 10 28 4-11 0-10-4-28-4M90 12q10-6 13 0-3 6-13 0"/><circle cx="64" cy="12" r="1.6"/><circle cx="86" cy="12" r="1.1"/><path d="m109 1 1 10q-11-8-1-10M109 23l1-10q-11 8-1 10"/></g><use href="#branch" transform="translate(220) scale(-1 1)"/><path d="m110 5 7 7-7 7-7-7Z" stroke="#b78947" fill="#fef6e6"/><path d="m110 8 3 4-3 4-3-4Z" fill="#00847f"/></svg>
