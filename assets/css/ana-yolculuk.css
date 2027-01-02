@@ -58,7 +58,7 @@
   padding-block:clamp(6.5rem,9.5vw,10.4rem) clamp(9rem,13vw,14rem);
   overflow:clip;
 }
-.rota-iz {position:absolute; inset:0; pointer-events:none}
+.rota-iz {position:absolute; inset:0; pointer-events:none; overflow-x:clip}
 .rota-iz svg {position:absolute; z-index:-1; inset:0; width:100%; height:100%; overflow:hidden}
 .patika-izler {fill:#9b6746}
 .patika-izler use {opacity:.46}
@@ -145,15 +145,15 @@
 .rota-git:is(:hover,:focus-visible) {background:#005768; color:white; transform:translateY(-2px)}
 .rota-git:active {transform:translateY(3px); box-shadow:none}
 
-/* Aynı gezinme biçimiyle kitap kapakları ve oyun kartları. */
-.ana-rota .vitrin, .rota-kare {min-width:0; position:relative}
-.ana-rota .vitrin::before, .rota-kare::after {
+/* Kitap, video ve oyun kartları aynı gezinme düğmelerini kullanır. */
+.ana-rota .vitrin {min-width:0; position:relative}
+.ana-rota .vitrin::before {
   content:""; position:absolute; pointer-events:none; z-index:3; width:12%; aspect-ratio:1;
   top:-3%; right:-3%;
   background:url("data:image/svg+xml,%3Csvg viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffb419' d='M45 0Q47 32 70 35Q47 38 45 69Q42 38 19 35Q42 32 45 0M14 46Q16 59 28 61Q16 62 14 77Q12 62 1 61Q12 59 14 46'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .ana-rota .rota-kitap .vitrin::before {top:0; left:-1%; transform:scaleX(-1) rotate(-15deg)}
-.ana-rota .rota-oyun .vitrin::before {right:0}
+.ana-rota :is(.rota-oyun,.rota-video) .vitrin::before {right:0}
 @media screen {
   .ana-rota .vitrin-hazir {display:block}
   .ana-rota .vitrin-hazir .vitrin-raf {aspect-ratio:1.73; overflow:visible}
@@ -175,31 +175,31 @@
   }
   .ana-rota .vitrin-gecis button:hover {color:#fff; background:var(--murekkep)}
   .ana-rota .vitrin-gecis span {margin:0; font-weight:720; color:var(--murekkep)}
-  .rota-oyun .vitrin-hazir .vitrin-raf {aspect-ratio:1.88; margin-block:3%}
-  .rota-oyun .vitrin-hazir .vitrin-kitap {
+  :is(.rota-oyun,.rota-video) .vitrin-hazir .vitrin-raf {aspect-ratio:1.88; margin-block:3%}
+  :is(.rota-oyun,.rota-video) .vitrin-hazir .vitrin-kitap {
     width:82%; border:clamp(5px,.68vw,11px) solid white; background:white;
     border-radius:.65rem; box-shadow:var(--golge); overflow:hidden;
   }
-  .rota-oyun .vitrin-kitap[data-konum="-1"] {--x:-11%; --egim:-8deg}
-  .rota-oyun .vitrin-kitap[data-konum="1"] {--x:11%; --egim:8deg}
-  .rota-oyun .vitrin-kitap:is([data-konum="-1"],[data-konum="1"]) {
+  :is(.rota-oyun,.rota-video) .vitrin-kitap[data-konum="-1"] {--x:-11%; --egim:-8deg}
+  :is(.rota-oyun,.rota-video) .vitrin-kitap[data-konum="1"] {--x:11%; --egim:8deg}
+  :is(.rota-oyun,.rota-video) .vitrin-kitap:is([data-konum="-1"],[data-konum="1"]) {
     transform:translate(calc(-50% + var(--x)),-52%) rotate(var(--egim)) scale(.93);
   }
-  .rota-oyun .vitrin-kitap img {display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:.3rem}
-  .rota-oyun .vitrin-kitap[data-konum="0"]:hover img {transform:scale(1.04)}
+  :is(.rota-oyun,.rota-video) .vitrin-kitap img {display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:.3rem}
+  :is(.rota-oyun,.rota-video) .vitrin-kitap[data-konum="0"]:hover img {transform:scale(1.04)}
 }
 
-/* Bantla tutturulmuş video kartı */
-.rota-kare {
-  width:96%; justify-self:center; padding:2% 2% 0; background:white;
-  box-shadow:var(--golge),0 1px 2px #64440126; transform:rotate(2.5deg);
-}
-.rota-kare::before, .rota-harita .harita-duzen::before {
+/* En uzun seri metni kadar yer ayır. Kart değişince oklar yerinde kalır. */
+.rota-video [data-vitrin] {display:grid; align-items:center}
+.rota-video [data-vitrin] > span {grid-area:1/1; visibility:hidden}
+.rota-video [data-vitrin] > .acik {visibility:visible}
+.rota-video .vitrin-hazir .rota-izle:not([data-konum="0"]) {pointer-events:none}
+.rota-video .vitrin-hazir .vitrin-raf::before, .rota-harita .harita-duzen::before {
   content:""; position:absolute; z-index:1; pointer-events:none; width:28%; height:10%; left:35%; top:-4%; transform:rotate(-7deg);
   background:repeating-linear-gradient(94deg,#ffffff23 0 2px,transparent 2px 4px),#ffda75c9;
   clip-path:polygon(0 0,100% 0,98% 13%,100% 25%,98% 38%,100% 50%,98% 62%,100% 76%,98% 87%,100% 100%,0 100%,2% 87%,0 75%,2% 62%,0 50%,2% 37%,0 25%,2% 12%);
 }
-.rota-kare::after {right:auto; left:-8%; top:70%; transform:rotate(8deg)}
+.rota-video .vitrin-hazir .vitrin-raf::before {z-index:4}
 .rota-izle {position:relative; display:grid; place-items:center; overflow:hidden; background:var(--deniz)}
 .rota-izle img {width:100%; height:auto; display:block}
 .rota-izle span {
@@ -213,18 +213,21 @@
   font-size:clamp(.85rem,1.15vw,1.1rem); font-weight:650; padding:.12em .62em; border-radius:.4em;
 }
 .rota-izle:hover span {transform:scale(1.08); color:var(--deniz); background:#ffcf4b}
-.rota-seri {
+.rota-video .vitrin-bilgi .rota-seri {
   display:flex; align-items:center; justify-content:center; gap:.5em; color:var(--murekkep);
-  width:fit-content; margin:auto; padding:.62em .3em; font:700 clamp(1.4rem,2.1vw,2.1rem)/1 YolCaveat,cursive;
+  width:fit-content; margin:auto; padding:.2em .3em; font:700 clamp(1.4rem,2.1vw,2.1rem)/1 YolCaveat,cursive;
   text-decoration:none;
 }
-.rota-seri:hover {text-decoration:underline; text-underline-offset:.16em}
+.rota-video .vitrin-bilgi .rota-seri:is(:hover,:focus-visible) {text-decoration:underline; text-underline-offset:.16em}
 .rota-seri .rota-ok {width:1em; height:1em}
 #rota-film {padding:0; border-radius:1.1rem; width:min(95vw,140vh,65rem); max-width:none; background:#052532}
 #rota-film::backdrop {background:#031926cc}
 #rota-film > div {display:flex; align-items:center; justify-content:space-between; padding:.65rem 1rem}
-#rota-film h3 {color:white; margin:0}
-#rota-film video {display:block; width:100%; max-height:75dvh; aspect-ratio:16/9; background:#000}
+#rota-film h3 {color:white; margin:0; font-size:clamp(1rem,2.2vw,1.5rem)}
+#rota-film :is(video:not([hidden]),iframe) {display:block; width:100%; max-height:75dvh; aspect-ratio:16/9; border:0; background:#000}
+@media(max-width:700px) and (orientation:portrait) {
+  #rota-film iframe.etkinlik {height:min(675px,calc(100dvh - 7rem)); max-height:none}
+}
 /* Atlas ve takvim */
 .ana-cografya > section {scroll-margin-top:7rem; min-width:0}
 .rota-harita {min-width:0}
@@ -263,7 +266,7 @@
   .rota-ulkeler {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .rota-git,.rota-izle span,.rota-oyun .vitrin-kitap img {transition:transform .25s, background-color .25s}
+  .rota-git,.rota-izle span,:is(.rota-oyun,.rota-video) .vitrin-kitap img {transition:transform .25s, background-color .25s}
 }
 @media(max-width:51rem) {
   .ana-rota {padding-block:3.5rem 7rem; --aralik:6.1rem}
@@ -278,8 +281,8 @@
   .ana-rota .vitrin-hazir .vitrin-kitap {width:44%}
   .ana-rota .rota-kitap .vitrin-kitap[data-konum="-1"] {--x:-63%}
   .ana-rota .rota-kitap .vitrin-kitap[data-konum="1"] {--x:63%}
-  .rota-oyun .vitrin-hazir .vitrin-raf {aspect-ratio:1.75}
-  .rota-oyun .vitrin-hazir .vitrin-kitap {width:87%}
+  :is(.rota-oyun,.rota-video) .vitrin-hazir .vitrin-raf {aspect-ratio:1.75}
+  :is(.rota-oyun,.rota-video) .vitrin-hazir .vitrin-kitap {width:87%}
   .ana-rota .vitrin-bilgi p {font-size:.93rem}
 }
 @media (min-width:34rem) and (max-width:51rem) {
@@ -290,7 +293,7 @@
   .rota-duraklar {width:84%}
 }
 @media print {
-  .rota-iz,.rota-kare::before,.rota-kare::after,.ana-rota .vitrin::before {display:none}
+  .rota-iz,.rota-video .vitrin-hazir .vitrin-raf::before,.ana-rota .vitrin::before {display:none}
   .rota-duraklar,.ana-cografya {display:block}
   .rota-durak {break-inside:avoid; margin-block:2rem}
 }

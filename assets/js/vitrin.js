@@ -1,4 +1,4 @@
-/* Kitap vitrini ve takvim. Hiçbir liste kendiliğinden ilerlemez. */
+/* Kitap, video ve oyun vitrinleri ile takvim. Hiçbir liste kendiliğinden ilerlemez. */
 (() => {
   "use strict";
 
@@ -6,19 +6,21 @@
     const raf = vitrin.querySelector(".vitrin-raf");
     const kitaplar = [...raf.children];
     const bilgi = vitrin.querySelector(".vitrin-bilgi");
-    const bilgiler = [...bilgi.children];
+    const gruplar = [bilgi, ...document.querySelectorAll(`[data-vitrin="${raf.id}"]`)];
     const gecis = vitrin.querySelector(".vitrin-gecis");
     const sayi = kitaplar.length;
+    const yan = Math.min(2, Math.floor(sayi / 2));
     let sira = 0;
 
     function goster(i) {
       sira = (i + sayi) % sayi;
       kitaplar.forEach((kitap, j) => {
-        const yer = (j - sira + sayi + 2) % sayi - 2;
-        if (yer <= 2) kitap.dataset.konum = yer;
+        const yer = (j - sira + sayi + yan) % sayi - yan;
+        if (yer <= yan) kitap.dataset.konum = yer;
         else kitap.removeAttribute("data-konum");
         kitap.tabIndex = yer === 0 ? 0 : -1;
-        bilgiler[j].classList.toggle("acik", yer === 0);
+        if (kitap.classList.contains("rota-izle")) kitap.inert = yer !== 0;
+        gruplar.forEach(grup => grup.children[j].classList.toggle("acik", yer === 0));
       });
       gecis.querySelector("span").textContent = (sira + 1) + " / " + sayi;
     }
@@ -34,6 +36,7 @@
       event.preventDefault();
       goster(sira + (event.key === "ArrowRight" ? 1 : -1));
       if (raf.contains(event.target)) kitaplar[sira].focus({preventScroll:true});
+      if (bilgi.contains(event.target)) bilgi.children[sira].querySelector("a")?.focus({preventScroll:true});
     });
 
     let baslangic;

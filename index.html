@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="assets/css/vitrin.css?v=takvim3">
 <link rel="stylesheet" href="assets/css/takvim.css?v=8">
 <link rel="stylesheet" href="assets/css/ana-takvim.css?v=8">
-<link rel="stylesheet" href="assets/css/ana-yolculuk.css?v=8">
+<link rel="stylesheet" href="assets/css/ana-yolculuk.css?v=9">
 </head>
 <body data-kok="">
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -248,17 +248,46 @@
     <section class="rota-durak rota-video" aria-labelledby="b-video">
       <div class="durak-metin">
         <div class="durak-adi"><span aria-hidden="true">02</span>Videolar</div>
-        <h2 id="b-video">Hakan <em>ve Bilge</em></h2>
-        <p>Bir kartpostaldaki beş harf, Hakan ve Bilge’yi nereye götürecek? Giriş videosunu izle, sonra Ə, X, Q, Ñ ve Ū harflerinin izini sür.</p>
+        <h2 id="b-video" data-vitrin="videoSerit" aria-live="polite" aria-atomic="true">
+          <span class="acik">Hakan <em>ve Bilge</em></span>
+          <span>Dede <em>Korkut</em></span>
+          <span>Alfabeyi <em>Keşfediyorum</em></span>
+        </h2>
+        <p data-vitrin="videoSerit">
+          <span class="acik">Bir kartpostaldaki beş harf, Hakan ve Bilge’yi nereye götürecek? Giriş videosunu izle, sonra Ə, X, Q, Ñ ve Ū harflerinin izini sür.</span>
+          <span>Ə, X, Q, Ñ ve Ū harfleri adlarını nasıl aldı? Beş harfin hikâyesini Dede Korkut’tan dinle. İlk bölümde bir tayla tanış.</span>
+          <span>Farklı Türk lehçelerinde birer cümle dinle. Duyduğun harfi sözcüklerin içinde bul, sonra cümleyi altyazıyla yeniden izle.</span>
+        </p>
         <a class="rota-git" href="videolar/index.html">Tüm videolar<svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a>
       </div>
-      <div class="rota-kare">
-        <a href="assets/film/hakan-ve-bilge/00-giris.mp4?v=meb-987a34cf" class="rota-izle" aria-haspopup="dialog" aria-controls="rota-film" aria-label="Hakan ve Bilge giriş videosunu izle, 1 dakika 8 saniye">
-          <img src="assets/film/hakan-ve-bilge/kesif.webp" width="1440" height="810" loading="lazy" alt="Hakan ve Bilge ellerinde bir defterle birbirine bakıyor.">
-          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.7Q6 2.7 7.8 3.7L20 11Q21.6 12 20 13L7.8 20.3Q6 21.3 6 19.3Z"/></svg></span>
-          <small>1:08</small>
-        </a>
-        <a href="videolar/hakan-ve-bilge/index.html" class="rota-seri">Tüm bölümleri izle<svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a>
+      <div class="vitrin" role="region" aria-label="Video serisi seç" aria-roledescription="slayt gösterisi">
+        <div id="videoSerit" class="vitrin-raf">
+          <a class="vitrin-kitap rota-izle" href="assets/film/hakan-ve-bilge/00-giris.mp4?v=meb-987a34cf" data-baslik="Hakan ve Bilge · Giriş" aria-haspopup="dialog" aria-controls="rota-film" aria-label="Hakan ve Bilge giriş videosunu izle, 1 dakika 8 saniye">
+            <img src="assets/film/hakan-ve-bilge/kesif.webp" width="1440" height="810" loading="lazy" alt="">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path id="rota-oynat" d="M6 4.7Q6 2.7 7.8 3.7L20 11Q21.6 12 20 13L7.8 20.3Q6 21.3 6 19.3Z"/></svg></span>
+            <small>1:08</small>
+          </a>
+          <a class="vitrin-kitap rota-izle" href="assets/film/dede-korkut/acik-e-adini-aliyor.mp4?v=meb-87c3d327" data-baslik="Dede Korkut · Ə Adını Alıyor" aria-haspopup="dialog" aria-controls="rota-film" aria-label="Dede Korkut, Ə Adını Alıyor bölümünü izle, 2 dakika 35 saniye">
+            <img src="assets/film/dede-korkut/yolculuk.webp" width="1600" height="900" loading="lazy" alt="">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rota-oynat"/></svg></span>
+            <small>2:35</small>
+          </a>
+          <a class="vitrin-kitap rota-izle" href="assets/film/harfler/acik-e.html" data-etkinlik data-baslik="Alfabeyi Keşfediyorum · Açık e (Ə)" aria-haspopup="dialog" aria-controls="rota-film" aria-label="Alfabeyi Keşfediyorum, Açık e etkileşimli videosunu aç">
+            <img src="assets/film/harfler/acik-e.webp" width="600" height="338" loading="lazy" alt="">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rota-oynat"/></svg></span>
+            <small>Etkileşimli</small>
+          </a>
+        </div>
+        <div class="vitrin-bilgi">
+          <div><a href="videolar/hakan-ve-bilge/index.html" class="rota-seri" aria-label="Hakan ve Bilge’nin tüm bölümlerini izle">Tüm bölümleri izle<svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a></div>
+          <div><a href="videolar/index.html#cizgi" class="rota-seri" aria-label="Dede Korkut’un tüm bölümlerini izle">Tüm bölümleri izle<svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a></div>
+          <div><a href="videolar/index.html#harfler" class="rota-seri">Tüm etkileşimli videolar<svg class="rota-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#y-ok"/></svg></a></div>
+        </div>
+        <div class="vitrin-gecis" hidden>
+          <button type="button" aria-controls="videoSerit" aria-label="Önceki seri" data-adim="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span></span>
+          <button type="button" aria-controls="videoSerit" aria-label="Sonraki seri" data-adim="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
       <dialog id="rota-film" aria-labelledby="rota-film-baslik">
         <div><h3 id="rota-film-baslik">Hakan ve Bilge</h3>
@@ -601,7 +630,7 @@
 <script src="assets/js/alfabe-nedir.js"></script>
 <script src="assets/js/harf-yolculugu.js?v=3"></script>
 <script src="assets/js/takvim.js?v=8"></script>
-<script src="assets/js/vitrin.js?v=takvim3"></script>
-<script src="assets/js/ana-yolculuk.js?v=7"></script>
+<script src="assets/js/vitrin.js?v=seri1"></script>
+<script src="assets/js/ana-yolculuk.js?v=8"></script>
 </body>
 </html>

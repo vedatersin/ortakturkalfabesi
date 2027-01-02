@@ -1,23 +1,61 @@
 (() => {
   "use strict";
 
-  // Bağlantı, betik çalışmadığında da doğrudan filmi açar.
-  const izle = document.querySelector(".rota-izle");
+  // Kartlar betik olmadan da ilgili filme veya etkileşimli derse gider.
   const pencere = document.getElementById("rota-film");
   const film = pencere.querySelector("video");
-  izle.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !pencere.showModal) return;
+  const baslik = document.getElementById("rota-film-baslik");
+  let acan, ders, gozlem;
+
+  function dersAc(bag) {
+    const cerceve = document.createElement("iframe");
+    ders = cerceve;
+    cerceve.title = bag.dataset.baslik;
+    cerceve.allow = "autoplay; fullscreen";
+    cerceve.addEventListener("load", () => {
+      const belge = cerceve.contentDocument;
+      const sahne = belge?.getElementById("stage");
+      if (!sahne || !cerceve.isConnected) return;
+      // Dikey telefonda alıştırma açılınca metinler ve düğmeler için yer aç.
+      const boyutla = () => cerceve.classList.toggle("etkinlik", ["scene","entering"].includes(sahne.dataset.mode));
+      gozlem = new MutationObserver(boyutla);
+      gozlem.observe(sahne, {attributes:true, attributeFilter:["data-mode"]});
+      belge.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !belge.fullscreenElement && !document.fullscreenElement) pencere.close();
+      });
+      belge.getElementById("centerPlay")?.click();
+    }, {once:true});
+    cerceve.src = bag.href;
+    pencere.append(cerceve);
+  }
+
+  // Vitrin sürükleme sonundaki tıklamayı önce değerlendirir.
+  document.querySelector(".rota-video").addEventListener("click", event => {
+    const izle = event.target.closest(".rota-izle");
+    if (!izle || event.defaultPrevented || !pencere.showModal ||
+        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
+    acan = izle;
+    baslik.textContent = izle.dataset.baslik;
+    film.hidden = izle.hasAttribute("data-etkinlik");
     pencere.showModal();
     document.querySelectorAll(".ota-giris video, #ota-nedir-video").forEach(video => video.pause());
-    if (!film.src) film.src = izle.href;
+    if (film.hidden) return dersAc(izle);
+    if (film.src !== izle.href) film.src = izle.href;
     film.play().catch(() => { /* Oynatmaya tarayıcının denetimlerinden de başlanabilir. */ });
+  });
+  // Yerleşik video ve ders denetimleri de sekme sırasına girsin.
+  pencere.querySelector(".kapat").addEventListener("keydown", e => {
+    if (e.key === "Tab") e.stopPropagation();
   });
   pencere.addEventListener("close", () => {
     film.pause();
-    izle.focus({preventScroll:true});
+    gozlem?.disconnect();
+    ders?.remove();
+    gozlem = ders = null;
+    acan?.focus({preventScroll:true});
   });
-  window.addEventListener("pagehide", () => film.pause());
+  window.addEventListener("pagehide", () => pencere.close());
 
   // Ülke bilgi sayfasının bağlantısı, haritadaki konumunu da gösterir.
   const harita = document.getElementById("haritaDevlet");
