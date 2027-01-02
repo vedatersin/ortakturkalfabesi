@@ -1,0 +1,423 @@
+/* Ada'nın turkuaz zarfı. Tüm sayfa stilleri ana içerikle sınırlıdır. */
+@font-face{font-family:YolOutfit;src:url(../fonts/harf-yolculugu/Outfit800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:YolFraunces;src:url(../fonts/harf-yolculugu/Fraunces700.woff2) format('woff2');font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:YolFraunces;src:url(../fonts/harf-yolculugu/Fraunces800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:YolCaveat;src:url(../fonts/harf-yolculugu/Caveat700.woff2) format('woff2');font-weight:700;font-display:swap}
+
+.yol {
+  --deniz:#053453;
+  --derin:#006e79;
+  --turkuaz:#00b4b9;
+  --sari:#ffb91c;
+  --kagit:#fffbef;
+  --harf:YolFraunces,Georgia,serif;
+  --bas:YolOutfit,var(--baslik);
+  --betik:YolCaveat,'Segoe Print',cursive;
+  position:relative; isolation:isolate; overflow:clip;
+  background:var(--kagit); color:var(--deniz);
+  font:500 clamp(1rem,1.36vw,1.35rem)/1.55 var(--baslik);
+}
+.yol :is(h1,h2,h3,h4) {color:var(--deniz); font:800 1em/1.05 var(--bas); letter-spacing:-.035em; margin:0}
+.yol :is(h1,h2) em {font:italic 700 1em/1.08 var(--harf); color:var(--derin); letter-spacing:-.035em}
+.yol :is(h1,h2) svg {pointer-events:none}
+.yol :is(p,figure) {margin:0}
+.yol b,.yol strong {font-weight:780}
+.yol button {border:0; padding:0; background:transparent; line-height:1.2}
+.yol :focus-visible {outline:3px solid #0c56ba; outline-offset:4px}
+.yol a {text-decoration:none}
+.yol .y-ikon {flex-shrink:0; width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.yol-simgeler {position:absolute; width:0; height:0}
+.yol-en {width:min(84%,81rem); margin-inline:auto; position:relative}
+.yol .yol-dugme {
+  display:inline-flex; align-items:center; justify-content:center; gap:.65em;
+  color:white; background:var(--derin); border:2px solid var(--derin);
+  padding:.85em 1.45em; min-height:48px; border-radius:10em;
+  font:720 clamp(1rem,1.28vw,1.28rem)/1.1 var(--baslik);
+  box-shadow:0 4px 0 #004e5a,0 8px 14px -4px #00374f35;
+  transition:transform .2s,background .2s,box-shadow .2s;
+}
+.yol .yol-dugme .y-ikon {width:1.35em; height:1.35em; stroke-width:1.8}
+.yol .yol-dugme:hover:not(:disabled) {transform:translateY(-3px); background:#005768; box-shadow:0 6px 0 #003b49,0 10px 18px -4px #00374f40}
+.yol .yol-devam {color:var(--derin); text-decoration:underline; text-underline-offset:.12em}
+.yol .yol-dugme:active:not(:disabled) {transform:translateY(3px); box-shadow:none}
+.yol-bag {display:inline-flex; align-items:center; justify-content:center; gap:.5em; font-weight:700; color:var(--derin); font-size:.93em; min-height:40px}
+.yol .yol-bag:hover {color:var(--deniz); text-decoration:underline}
+
+/* Açılış ve kâğıt kesimi */
+.yol-giris {
+  position:relative; background:#d7fbfa url('../img/harf-yolculugu/gol.webp') center bottom/100% 100% no-repeat;
+  padding-block:clamp(3.6rem,5.2vw,5.8rem) clamp(8rem,13.7vw,16rem);
+}
+.yol-giris::after,.yol-son::before {
+  position:absolute; bottom:-1px; left:-1%; width:102%; height:clamp(17px,2.5vw,50px);
+  content:""; background:var(--kagit);
+  clip-path:polygon(0 49%,2% 44%,3% 48%,5% 40%,7% 46%,8% 38%,10% 46%,14% 35%,15% 45%,17% 24%,18% 28%,21% 13%,24% 25%,26% 20%,30% 35%,31% 30%,33% 38%,34% 32%,38% 55%,40% 51%,42% 61%,45% 49%,47% 52%,48% 46%,50% 48%,54% 25%,56% 34%,58% 23%,60% 26%,63% 18%,64% 32%,69% 19%,71% 32%,73% 20%,76% 39%,80% 41%,82% 62%,85% 52%,87% 61%,89% 57%,91% 66%,95% 52%,96% 59%,99% 36%,100% 41%,100% 100%,0 100%);
+}
+.yol-giris .yol-en {display:grid; grid-template-columns:44% 50%; gap:6%; align-items:center}
+.yol-metin {position:relative; z-index:2}
+.yol h1 {font-size:clamp(3rem,5.45vw,5.38rem); line-height:1; letter-spacing:-.028em; margin:0 0 .45em}
+.yol h1 :is(span,em) {position:relative; display:block; width:max-content}
+.yol h1 span svg {width:.68em; height:.61em; position:absolute; top:-.17em; right:-.71em; color:var(--sari); transform:rotate(6deg)}
+.yol h1 em {font-size:.874em; margin-top:.025em; line-height:1.12}
+.yol h1 em svg {position:absolute; bottom:-.16em; left:2%; width:62%; height:.25em; color:#ff9455; transform:rotate(-1deg)}
+.yol-metin p {max-width:26.6em; font-size:1.045em; line-height:1.54; text-wrap:pretty}
+.yol-metin strong {color:#006671}
+.yol-metin .yol-dugme {margin-top:1.48em}
+.yol .yol-film,.yol-portre figure,.yol .yol-hatira {
+  position:relative; background:#fffefa; transform:rotate(2.5deg); border-radius:10px;
+  padding:clamp(8px,1vw,16px); box-shadow:0 2px 3px #09374a1a,0 14px 20px -6px #02385334,0 28px 55px -23px #06496a33;
+}
+.yol .yol-film {padding-bottom:0; transition:transform .35s; z-index:1}
+.yol-film:has(.yol-oynat[hidden]) {transform:none}
+.yol-film::before,.yol-hatira::before,.yol-portre figure::before {
+  content:""; position:absolute; z-index:2; top:-4%; left:36%; width:28%; height:10%;
+  background:repeating-linear-gradient(87deg,#ffffff21 0 1px,transparent 1px 4px),#ffd46bd1;
+  transform:rotate(-7deg);
+  clip-path:polygon(0 5%,100% 0,99% 10%,100% 24%,98.5% 33%,100% 43%,99% 53%,100% 63%,98.7% 70%,100% 79%,99% 90%,100% 98%,0 100%,1% 92%,0 83%,1.3% 72%,0 58%,1.5% 49%,0 35%,1% 22%,0 12%);
+}
+.yol-perde {position:relative; border-radius:5px; aspect-ratio:16/9; background:#032f46; overflow:hidden}
+.yol-perde video {display:block; width:100%; height:100%; object-fit:cover}
+.yol-film figcaption,.yol-hatira span,.yol-portre figcaption {
+  display:block; color:var(--deniz); text-align:center; font:700 clamp(1.4rem,2.35vw,2.3rem)/1.7 var(--betik)
+}
+.yol-film-damga {position:absolute; width:20%; height:23%; bottom:-3.8%; right:-4.4%; color:#144963; opacity:.75; transform:rotate(-17deg); pointer-events:none}
+.yol .yol-oynat {position:absolute; inset:0; width:100%; color:white; background:linear-gradient(90deg,#03223638,transparent 58%)}
+.yol-oynat span {
+  position:absolute; left:24%; top:50%; width:14%; aspect-ratio:1; transform:translate(-50%,-50%);
+  display:grid; place-items:center; border-radius:50%; background:#fffdf4; color:#007681;
+  box-shadow:0 0 0 7px #ffffff57,0 7px 28px #02132359; transition:transform .2s;
+}
+.yol-oynat:hover span {transform:translate(-50%,-50%) scale(1.08)}
+.yol-oynat svg {width:36%; margin-left:6%}
+.yol-oynat small {position:absolute; right:3%; bottom:5%; background:#041e33d9; padding:.28em .61em; border-radius:6px; font-size:.86em; font-weight:700}
+.yol .yol-oynat:focus-visible {outline:4px solid var(--sari); outline-offset:-6px}
+#zarf-cikis {position:absolute; bottom:0; left:3%}
+.yol-iz {position:absolute; inset:0; pointer-events:none; z-index:2}
+.yol-iz svg {width:100%; height:100%; overflow:visible; fill:none; stroke:#08677a; stroke-width:2.5; stroke-dasharray:6 9; stroke-linecap:round; opacity:.75}
+.yol-zarf {position:absolute; width:clamp(80px,10.9vw,176px); left:0; top:0; transform-origin:center; filter:drop-shadow(0 8px 6px #012e4345); will-change:transform; visibility:hidden}
+
+/* Ortak harfler ve seçili harfin beş ülkedeki karşılıkları */
+.yol-alfabe {padding-top:clamp(1.7rem,2.8vw,3.2rem); text-align:center; z-index:3}
+.yol h2 {font-size:clamp(2.1rem,3.6vw,3.75rem)}
+.yol-alfabe h2 svg {width:.68em; height:.68em; display:inline; color:var(--sari); margin-inline:.47em; transform:rotate(9deg)}
+.yol-alfabe h2 svg:last-child {width:.54em; vertical-align:top; transform:rotate(-10deg)}
+.yol-alfabe>p,.yol-rota p {margin:.66em auto 1.64em; color:#315361}
+.yol-tuslar {display:grid; grid-template-columns:repeat(17,minmax(0,1fr)); gap:clamp(10px,1.1vw,18px) clamp(5px,.68vw,12px)}
+.yol-tuslar :is(a,button) {
+  display:grid; place-items:center; position:relative; aspect-ratio:1/1.1; width:100%; color:var(--deniz);
+  font:800 clamp(1.5rem,2.45vw,2.46rem)/1 var(--harf); border:1px solid #d8dfd9; background:#fffefa;
+  box-shadow:0 .11em 0 #d4dad1,0 .18em .18em #133d4e1a; border-radius:.32em;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.yol-tuslar .yol-ozel {background:#8aeee4; border-color:#45ccc8; box-shadow:0 .11em 0 #23afa9,0 .18em .18em #133d4e1a}
+.yol-tuslar [aria-pressed=true] {color:white; background:var(--derin); border-color:var(--derin); box-shadow:0 .12em 0 #024755,0 .18em .22em #133d4e28}
+.yol-tuslar button:hover {transform:translateY(-4px) rotate(-3deg); box-shadow:0 .11em 0 #f5ae2b,0 .27em .32em #133d4e22}
+.yol-tuslar button:active {transform:translateY(2px)}
+.yol-sonuc {
+  display:grid; grid-template-columns:19% 81%; align-items:center; position:relative; padding:1.4em 1em .9em;
+  background:#fffefa; border:1px solid #e1dece; border-radius:.72em; box-shadow:0 4px 0 #ede9d9,0 9px 16px #1e396307;
+}
+.yol-alfabe .yol-sonuc {margin-top:2em}
+.yol-sonuc:empty {display:none}
+.yol-ornek {position:relative; line-height:1.1; text-align:center; border-right:2px dashed #dadbcf}
+.yol-ornek b {display:block; font:800 clamp(3.8rem,5.9vw,5.8rem)/1.2 var(--harf); color:var(--derin); letter-spacing:-.06em}
+.yol-ornek .yol-bag {font-size:.88em}
+.yol-ulke-grubu {display:grid; grid-template-columns:repeat(5,1fr); align-self:stretch; align-items:start; text-align:center}
+.yol-karsilik {display:grid; gap:.36em; align-content:start; justify-items:center; font-size:.89em; color:var(--deniz); line-height:1.3}
+.yol-isim {display:flex; justify-content:center; align-items:center; gap:.42em; font-weight:700}
+.yol-bayrak {width:1.65em; height:1.08em; object-fit:cover; border-radius:3px; box-shadow:0 1px 4px #0b396820}
+.yol-karsilik:hover .yol-isim {text-decoration:underline; text-underline-offset:4px}
+.yol-karsilik strong {font:800 2.33em/1.32 var(--harf); letter-spacing:-.04em}
+.yol-karsilik small {font-size:.85em; color:#466372}
+.yol-durum,.yol-grup h4 {display:flex; align-items:center; gap:.35em; font-weight:700; color:var(--derin)}
+.yol-durum {font-size:.9em}
+.yok .yol-durum,.yol-grup.yok h4,.yol-karsilik.yok strong {color:#964229}
+:is(.yol-durum,.yol-grup h4) .y-ikon {background:currentColor; border-radius:50%; stroke:#fff; stroke-width:3; padding:.15em; width:1.3em; height:1.3em}
+.yol .yol-aciklama {grid-column:1/-1; margin:1.25em .6em .1em; border-top:1px solid #e1e4db; padding:.9em .4em 0; font-size:.8em; line-height:1.45; color:#425a64; text-align:center}
+.yol-baglar {display:flex; justify-content:center; gap:1.9em; margin-top:1.25em; flex-wrap:wrap}
+.yol-baglar .yol-bag {font-size:.9em}
+
+/* Kartları filmdeki sırayla oku */
+.yol-duraklar {
+  margin-top:clamp(4.5rem,9.8vw,11rem); position:relative;
+  background:linear-gradient(to bottom, var(--kagit),transparent 240px),
+    linear-gradient(#1664620a 1px, transparent 1px) 50% 0/32px 32px,
+    linear-gradient(90deg,#1664620a 1px, transparent 1px) 50% 0/32px 32px,
+    #fffdf5;
+}
+.yol-rota {text-align:center; z-index:3}
+.yol-rota p {max-width:35em; margin-bottom:0}
+.yol-durak {position:relative; --vurgu:#06adaa; --renk:#dff8ee; --egim:-4deg; --isaret:1}
+.yol-durak>.yol-en {
+  display:grid; grid-template-columns:40% 53%; gap:7%; align-items:center;
+  padding-block:clamp(4.8rem,7.1vw,7.2rem); z-index:3;
+}
+.yol-durak:nth-child(even) {--egim:4deg; --isaret:-1}
+.yol-durak:nth-child(even)>.yol-en {grid-template-columns:53% 40%}
+.yol-durak:nth-child(even) .yol-portre {order:2}
+#turkiye {--vurgu:#ea6f55; --renk:#fce0ca}
+#ozbekistan {--vurgu:#ffc331; --renk:#fff1bb}
+#kazakistan {--vurgu:#f38567; --renk:#ffe3ce}
+#kirgizistan {--vurgu:#1089b9; --renk:#d4f1ff}
+.yol-durak::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 63% 50% at 20% 50%,var(--renk) 0%,transparent 100%); pointer-events:none;
+}
+.yol-durak:nth-child(even)::before {transform:scaleX(-1)}
+.yol-portre {position:relative; display:grid; place-items:center; isolation:isolate; container-type:inline-size}
+.yol-portre::before,.yol-portre::after {
+  content:""; width:98%; aspect-ratio:1; background:var(--vurgu); position:absolute; border-radius:50%; z-index:-1; top:2%; left:1%;
+  box-shadow:0 0 0 2px #ffffff40 inset;
+}
+.yol-portre::after {background:transparent; border:2px dashed white; transform:scale(.934); opacity:.85; box-shadow:none}
+.yol-portre figure {width:78%; padding:2.2% 2.2% 0; transform:rotate(var(--egim))}
+.yol-portre figure::before {left:32%; background-color:#ffe2a9cc}
+.yol-resim {position:relative; border-radius:5px; overflow:hidden}
+.yol-resim img {width:100%; height:auto}
+.yol-resim span {position:absolute; top:81.5%; left:52%; transform:translate(-50%,-50%); color:#042e47; font:800 6.3cqw/1 var(--harf); letter-spacing:-.03em}
+#ozbekistan .yol-resim span {left:53%; top:82.8%}
+#kazakistan .yol-resim span {top:81.2%}
+#kirgizistan .yol-resim span {top:80%}
+.yol-portre figcaption {font-size:7cqw}
+.yol-pul {
+  position:absolute; right:-2%; top:5%; transform:rotate(12deg); width:28%; pointer-events:none;
+  filter:drop-shadow(0 3px 3px #08263735)
+}
+.yol-pul img,.yol-kart::after {
+  display:block; padding:8%; background:#fffcf0;
+}
+.yol-pul img {width:100%; height:auto}
+.yol-pul svg {position:absolute; bottom:-21%; right:-7%; width:92%; height:56%; color:#142c3b; opacity:.78; transform:rotate(-24deg)}
+.yol-durak:nth-child(even) .yol-pul {right:auto; left:-2%; transform:rotate(-13deg)}
+.yol-isin {position:absolute; color:var(--sari); width:15%; height:15%; top:-2%; left:2%; transform:scaleX(-1) rotate(-9deg)}
+.yol-durak:nth-child(even) .yol-isin {left:auto; right:2%; transform:rotate(-10deg)}
+.yol-mektup {position:relative}
+.yol-sira {display:flex; align-items:center; gap:.72em; text-transform:uppercase; font-size:.75em; letter-spacing:.11em; font-weight:770; color:var(--derin)}
+.yol-sira i {height:2px; width:2.2em; background:var(--vurgu)}
+.yol-mektup h3 {display:flex; gap:.36em; align-items:center; font-size:clamp(2.35rem,3.5vw,3.5rem); margin:.23em 0 .33em; letter-spacing:-.025em}
+.yol-mektup .yol-bayrak {width:1.09em; height:.76em; border-radius:5px}
+.yol-mektup p {font-size:.97em; max-width:38em}
+.yol-sesler {display:flex; align-items:center; flex-wrap:wrap; gap:.55em; margin-top:.8em}
+.yol .yol-dinle {
+  display:flex; align-items:center; gap:.52em; padding:.45em .92em; border:1px solid #b4d3d3; border-radius:2em;
+  background:#ffffffc9; color:var(--derin); font-weight:740; font-size:.95em; min-height:42px
+}
+.yol-dinle span {font-size:.82em; font-weight:600}
+.yol .yol-dinle:hover {background:#d8f7f2}
+.yol .yol-dinle.caliyor {color:white; background:var(--derin)}
+.yol-grup {margin-top:1.05em; padding-top:.9em; border-top:1.5px dashed #c1d2cc}
+.yol-grup h4 {font:760 .95em/1.25 var(--baslik); color:var(--derin); letter-spacing:0; gap:.52em}
+.yol-grup h4 span {font-weight:580; font-size:.92em; padding-left:.62em; margin-left:.2em; border-left:1px solid #becbc9}
+.yol-harfler {display:flex; flex-wrap:wrap; margin-top:.4em; margin-left:-.25em}
+.yol-harfler button {
+  font:800 clamp(1.45rem,1.88vw,1.92rem)/1.2 var(--harf); color:var(--deniz); background:none; border-radius:.24em;
+  height:1.53em; width:calc(100% / 13); min-height:34px; min-width:32px;
+}
+.yol-harfler button:hover,.yol-harfler button:focus-visible {color:white; background:var(--derin); text-decoration:none}
+.yol-grup.yok {display:flex; align-items:center; flex-wrap:wrap; gap:.52em 1.5em; margin-top:.55em; padding-top:.7em}
+.yol-grup.yok .yol-harfler {margin:0}
+.yol-grup.yok button {width:1.5em; background:#fce6d9; color:#87351f; margin-right:.2em}
+.yol-grup.yok button:hover,.yol-grup.yok button:focus-visible {background:#87351f; color:white}
+.yol-mektup .yol-dipnot {font-size:.8em; margin-top:.94em; color:#435f67; max-width:100%}
+
+/* Son fotoğraf ve defter */
+.yol-son {
+  position:relative; padding-block:clamp(6rem,10vw,10rem) 2.4rem; text-align:center;
+  background:#d8fbfa url('../img/harf-yolculugu/gol.webp') center 75%/cover no-repeat;
+}
+.yol-son::before {top:0; bottom:auto; transform:rotate(180deg); background:#fffdf5}
+.yol-son .yol-en {display:grid; grid-template-columns:44% 50%; align-items:center; gap:5%; z-index:3; margin-bottom:clamp(3.5rem,8vw,9rem)}
+.yol .yol-hatira {transform:rotate(-4deg); padding-bottom:0}
+.yol-hatira img {border-radius:4px}
+.yol-kart {position:relative; text-align:left; background:var(--kagit); padding:2em 2.2em; box-shadow:0 12px 25px -5px #0f2c4d35; border-radius:6px}
+.yol-kart::after {content:""; position:absolute; top:-1.2em; right:0; width:19%; aspect-ratio:1.1; transform:rotate(10deg); padding:0;
+  background:#fffcf0 url('../img/harf-yolculugu/yelkenli.webp') center/85% auto no-repeat}
+.yol-kart label {display:block; margin:1em 0 .6em; font-size:1em; font-weight:580}
+.yol-kart input {
+  width:100%; border:0; border-bottom:2px dashed #70999d; margin:0; padding:.1em .12em; border-radius:0;
+  background:none; font:700 1.85em/1.3 var(--betik); color:var(--deniz)
+}
+.yol-kart input::placeholder {color:#547078}
+.yol-ekle {display:flex; gap:.5em; margin:1em 0}
+.yol-ekle button {font:800 1.4em/1 var(--harf); min-width:38px; width:1.6em; aspect-ratio:1; background:#c2f0e8; border-radius:5px}
+.yol-ekle button:hover {background:#8aeee4}
+.yol-kart .yol-dugme:disabled {opacity:.67; cursor:default}
+.yol-kart .kucuk {display:block; margin-top:1em}
+.yol-son>.yol-bag {border-radius:2em; padding:.65em 1em; background:var(--kagit)}
+.yol-son>.yol-bag svg {transform:rotate(-90deg)}
+
+/* Ülke içinden harfe dokununca açılan karşılaştırma */
+.yol-pencere {width:min(92%,66rem); max-height:90vh; padding:2em 1.2em 1em; border-radius:1em; margin:auto; color:var(--deniz); background:#fffefa; font-size:min(1em,1.08rem)}
+.yol-pencere::backdrop {background:#00273ac9; backdrop-filter:blur(5px)}
+.yol-pencere .yol-sonuc {box-shadow:none; border:0; background:none}
+.yol-pencere .yol-kapat {position:absolute; top:.2em; right:.35em; width:44px; height:44px; display:grid; place-items:center; border-radius:50%; z-index:1}
+.yol-gecis {display:flex; justify-content:center; gap:1em}
+.yol-gecis button {display:flex; align-items:center; gap:.5em; background:#e5f7f5; padding:.7em 1.1em; border-radius:3em; min-height:44px; font-size:.92em; font-weight:700; color:var(--derin)}
+.yol-gecis button:first-child svg {transform:rotate(180deg)}
+.yol-gecis button:hover,.yol-pencere .yol-kapat:hover {background:#b5f3e9}
+.yol-izleniyor .yol-film,.yol-iz.yol-teslim {z-index:4}
+.yol-pul img,.yol-kart::after {
+  --delik:radial-gradient(circle at 50% 0,transparent 2.6px,black 3px);
+  mask:var(--delik) 0 0/10% 100% repeat-x,
+    radial-gradient(circle at 50% 100%,transparent 2.6px,black 3px) 0 0/10% 100% repeat-x,
+    radial-gradient(circle at 0 50%,transparent 2.6px,black 3px) 0 0/100% 10% repeat-y,
+    radial-gradient(circle at 100% 50%,transparent 2.6px,black 3px) 0 0/100% 10% repeat-y;
+  mask-composite:intersect;
+}
+
+.yol-mektup .yol-harfler .yol-fark {
+  display:inline-flex; justify-content:center; align-items:center; gap:.15em;
+  width:auto; padding-inline:.35em; background:#d8f5ed; color:var(--deniz); text-decoration:none
+}
+.yol-harfler .yol-fark span {display:flex; align-items:center; gap:.15em; color:var(--derin)}
+.yol-harfler .yol-fark .y-ikon {width:.72em; height:.72em}
+.yol-harfler .yol-fark:is(:hover,:focus-visible) {background:#9de8dc}
+.yol-ornek b,.yol-karsilik strong {letter-spacing:.01em}
+.yol-alfabe>p span {display:block; font-size:.85em; margin-top:.28em; color:var(--derin)}
+.yol-tuslar button[aria-pressed=true]:not(.yol-ozel) {background:var(--deniz); border-color:var(--deniz)}
+.yol-giris .yol-metin strong {white-space:nowrap}
+.yol h1 span,.yol h2,.yol-mektup h3 {letter-spacing:-.018em; font-kerning:none}
+
+@media (max-width:1060px) {
+  .yol-en {width:87%}
+  .yol-giris {padding-block:3em 9em}
+  .yol-giris .yol-en {grid-template-columns:45% 50%; gap:5%}
+  .yol-metin p {font-size:1em}
+  .yol-tuslar {gap:10px 5px}
+  .yol-sonuc {grid-template-columns:16% 84%; padding-inline:.5em}
+  .yol-ornek b {font-size:3rem}
+  .yol-isim {flex-direction:column}
+  .yol-karsilik {font-size:.84em}
+  .yol-durum {font-size:.92em; gap:.2em}
+  .yol-durak>.yol-en {padding-block:4.5em; gap:5%; grid-template-columns:40% 55%}
+  .yol-durak:nth-child(even)>.yol-en {grid-template-columns:55% 40%}
+  .yol-harfler button {width:10%}
+  .yol-sira {font-size:.68em; letter-spacing:.07em}
+  .yol-dipnot {font-size:.86em}
+  .yol-kart {padding:1.6em}
+}
+@media (max-width:920px) {
+  .yol-tuslar {grid-template-columns:repeat(9,minmax(0,1fr)); gap:10px}
+  .yol-tuslar :is(button,a) {aspect-ratio:auto; height:1.83em; font-size:1.65em}
+  .yol-alfabe {max-width:42rem}
+  .yol-mektup .yol-harfler button {width:11.11%}
+  .yol-alfabe h2 svg {margin-inline:.25em}
+  .yol .yol-sonuc {grid-template-columns:100%}
+  .yol-ornek {border:none; display:flex; justify-content:center; align-items:center; gap:1em; margin-bottom:1em}
+  .yol-durak:nth-child(n)>.yol-en {padding-block:3.8em}
+  .yol-pencere {padding-top:1em}
+}
+@media (max-width:760px) {
+  .yol-giris {
+    padding-block:2.3rem clamp(7rem,25vw,10.5rem);
+    background:url('../img/harf-yolculugu/gol.webp') 45% bottom / max(100%,44rem) auto no-repeat,linear-gradient(#d6fcfa,#d5faf9)
+  }
+  .yol-giris .yol-en {display:flex; flex-direction:column; gap:2.4em; width:min(86%,31.5rem)}
+  .yol-metin {text-align:center}
+  .yol h1 {font-size:clamp(2.42rem,11.3vw,3.8rem); margin:0 0 .52em}
+  .yol h1 :is(span,em) {margin-inline:auto}
+  .yol h1 span svg {width:.6em; height:.58em; right:-.65em}
+  .yol h1 em {font-size:.92em}
+  .yol-metin p {margin-inline:auto; text-wrap:balance; font-size:clamp(1rem,3.95vw,1.125rem); line-height:1.48}
+  .yol .yol-dugme {padding:.7em 1.4em; font-size:.98em; min-height:45px}
+  .yol-metin .yol-dugme {margin-top:1.1em}
+  .yol .yol-film {width:100%; padding:7px 7px 0; transform:rotate(1.65deg)}
+  .yol-film figcaption {font-size:clamp(1.18rem,5.3vw,1.55rem)}
+  .yol-oynat small {font-size:.77rem}
+  .yol-oynat span {box-shadow:0 0 0 4px #ffffff5c,0 4px 15px #02132359}
+  .yol-film-damga {width:18%}
+  #zarf-cikis {left:10%; bottom:-2%}
+  .yol-iz svg {stroke-width:1.9; stroke-dasharray:5 7}
+  .yol-en {width:88%}
+  .yol h2 {font-size:clamp(1.8rem,6.4vw,2.5rem)}
+  .yol-alfabe h2 svg {display:none}
+  .yol-alfabe {max-width:32rem; padding-top:1.65rem}
+  .yol-alfabe>p {margin:.65em auto 1.15em}
+  .yol .yol-aciklama {font-size:.83em; margin:.75em 0 .1em; padding:.8em 0 0}
+  .yol-alfabe .yol-sonuc {margin-top:1.6em}
+  .yol-baglar {gap:.1em 1.5em; margin-top:1em}
+  .yol-duraklar {margin-top:4.6em; background-size:auto,24px 24px,24px 24px,auto}
+  .yol-durak:nth-child(n)>.yol-en {display:flex; max-width:31.5rem; flex-direction:column; align-items:center; gap:2rem; padding:3.7rem 0}
+  .yol-durak:nth-child(n) .yol-portre {width:min(94%,20rem); order:0; margin-top:1em}
+  .yol-durak::before {background:radial-gradient(ellipse 90% 36% at 35% 27%,var(--renk) 0%,transparent 100%)}
+  .yol-rota {max-width:30rem}
+  .yol-rota p {margin-bottom:.25em}
+  .yol-mektup {width:100%}
+  .yol-mektup p {font-size:1em}
+  .yol-mektup .yol-dipnot {font-size:.86em}
+  .yol-mektup h3 {font-size:clamp(2rem,8vw,2.6rem)}
+  .yol-sira {font-size:clamp(.63rem,2.5vw,.75rem); gap:.52em; letter-spacing:.06em}
+  .yol-sira i {width:1.6em}
+  .yol-mektup .yol-harfler button {min-height:38px; min-width:0}
+  .yol-grup.yok .yol-harfler button {width:1.55em}
+  .yol-grup h4 {font-size:1em}
+  .yol-son {background-size:auto,cover; background-position:center bottom; padding-block:5em 2em}
+  .yol-son .yol-en {display:flex; flex-direction:column; gap:2em; max-width:30rem; margin-bottom:4em}
+  .yol .yol-hatira {width:86%}
+  .yol-kart {padding:1.5em; width:100%}
+  .yol-kart label {line-height:1.4}
+  .yol-kart .yol-dugme {width:100%}
+  .yol-kart::after {top:-.8em; right:.45em}
+}
+@media (max-width:640px) {
+  .yol .yol-sonuc {padding:1em}
+  .yol-ornek {margin-bottom:.6em; gap:1.5em}
+  .yol-ornek b {font-size:3.35em}
+  .yol-ulke-grubu {grid-template-columns:100%}
+  .yol-karsilik {grid-template-columns:42% 20% 38%; gap:0; align-items:center; align-content:center; border-top:1px dashed #dadbcf; padding:.54em 0; min-height:54px; line-height:1.15; font-size:.91em}
+  .yol-isim {justify-self:start; flex-direction:row}
+  .yol-isim img {width:1.45em; height:1em}
+  .yol-karsilik strong {font-size:1.65em; line-height:1.25; white-space:nowrap}
+  .yol-durum {justify-self:end; font-size:.87em; gap:.33em}
+  .yol-karsilik small {grid-column:2; font-size:.8em; white-space:nowrap}
+  .yol-pencere {padding:.9em .3em 1.2em; width:min(96%,26rem)}
+  .yol-gecis {gap:.45em}
+  .yol-gecis button {font-size:.87em; padding:.6em .85em}
+}
+@media (max-width:555px) {
+  .yol-tuslar {grid-template-columns:repeat(7,minmax(0,1fr)); gap:9px 6px}
+  .yol-tuslar :is(button,a) {height:auto; aspect-ratio:1/1.1; font-size:clamp(1.3rem,6.4vw,1.75rem)}
+}
+@media (max-width:399px) {
+  .yol-alfabe h2 em {display:block}
+  .yol-karsilik {font-size:.83em}
+  .yol .yol-sonuc {padding:.8em}
+  .yol-karsilik .yol-durum {font-size:.91em}
+  .yol-karsilik .y-ikon {display:none}
+  .yol-mektup .yol-harfler button {width:12.5%}
+  .yol-kart {padding:1.25em}
+  .yol-sira {letter-spacing:.03em}
+}
+@media (max-width:760px) {
+  .yol-iz {z-index:5}
+  .yol-izleniyor .yol-film {z-index:6}
+  .yol-alfabe>p span {text-wrap:balance}
+  .yol-durak:nth-child(n)>.yol-en {gap:2.6em}
+}
+@media (max-width:570px) {
+  .yol-alfabe,.yol-rota {width:calc(100% - 58px); left:5px}
+  .yol-durak:nth-child(n)>.yol-en {width:calc(100% - 56px); left:calc(var(--isaret) * 8px)}
+  .yol-durak .yol-portre {left:calc(var(--isaret) * -8px)}
+  .yol-pencere .yol-kapat {top:.35em; right:.55em}
+}
+@media (max-width:360px) {
+  .yol-karsilik {font-size:.77em}
+  .yol-isim {gap:.2em}
+  .yol-grup.yok button {margin-right:.1em}
+  .yol .yol-dinle {padding-inline:.55em}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  .yol *, .yol *::before, .yol *::after {transition:none!important; animation:none!important}
+}
+@media print {
+  .yol-iz,.yol-film,.yol-oynat,.yol-dugme,.yol-pencere,.yol-sesler,.yol-portre,.yol-son,.yol-baglar {display:none!important}
+  .yol {font-size:10pt}
+  .yol .yol-en {width:100%; display:block!important; padding:1em 0!important}
+  .yol-giris,.yol-duraklar {margin:0; padding:0; background:white}
+  .yol h1,.yol h1 span,.yol h1 em {font-size:20pt; display:inline}
+  .yol :is(h2,h3) {font-size:16pt}
+  .yol-tuslar {grid-template-columns:repeat(17,1fr)}
+  .yol-tuslar button,.yol-harfler button {font-size:14pt; box-shadow:none; color:black}
+  .yol-durak,.yol-sonuc,.yol-alfabe {break-inside:avoid}
+}
