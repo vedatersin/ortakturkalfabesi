@@ -66,7 +66,6 @@
   });
 
   const rota = document.querySelector(".ana-patika");
-  const ustMenu = document.querySelector(".ota-ust");
   const duraklar = [...rota.querySelectorAll(".rota-durak, .ota-tarih")];
   const tarih = rota.querySelector(".ota-tarih");
   const fotograflar = [...tarih.querySelectorAll(".ota-kare")];
@@ -311,8 +310,7 @@
     rota.classList.add("iz-hazir");
     hedefBul(true);
   }
-  // Konum birimi iki ardışık iz arasıdır. Hız sınırı hem gövdeye hem ayaklara uygulanır.
-  const saniyedeAdim = 3.2;
+  // Gövde ve ayaklar aynı karede, kaydırmanın belirlediği ize ulaşır.
   let hedef = 0, konum = 0, yon = ilkBakis, tempo = 0;
   let kare = 0, sonZaman = 0, gorunur = false, poz, yukleniyor = false;
   let sonAdim = 0, yonuKur = true, ileri = 1, sonKaydirma = 0;
@@ -356,28 +354,12 @@
     const pay = sinir((merkez-ust)/(b.alt-ust),0,1);
     // Aynı kaydırma yatay geçişte daha fazla yol aldırır.
     kaymaOrani = sinir(.72*Math.sqrt((b.alt-ust)/(b.son-b.ilk)),.42,.72);
-    const nokta = sakin.matches ? 0 : adimBul(b.ilk+(b.son-b.ilk)*pay);
-    const degisim = nokta-sonKaydirma;
-    sonKaydirma = nokta;
-    // Bağlantıyla veya hızlı kaydırmayla ekran dışında kalan yolu koşarak telafi etme.
-    const kutu = geyik.getBoundingClientRect();
-    if (aninda || kutu.bottom<ustMenu.getBoundingClientRect().bottom || kutu.top>innerHeight) {
-      ileri=nokta<konum ? -1 : 1;
-      if (!aninda && !sakin.matches && Math.abs(nokta-konum)>1) {
-        geyik.animate([{opacity:0},{opacity:1}],350);
-      }
-      hedef=konum=nokta;
+    hedef = sakin.matches ? 0 : adimBul(b.ilk+(b.son-b.ilk)*pay);
+    sonKaydirma = scrollY;
+    if (aninda || sakin.matches) {
+      konum=hedef;
       tempo=0;
       yonuKur=true;
-    } else if (!nokta || merkez>=bitis) {
-      hedef=nokta;
-    } else if (degisim) {
-      // Kaydırma durunca en fazla bir saniyelik yol kalsın. Geri dönüşte
-      // önceki yönde birikmiş adımları yürütmeden yeni yöne dön.
-      const uzaklik = nokta-konum;
-      const fark = uzaklik*degisim>=0 ? uzaklik : degisim;
-      const bekleyen=sinir(fark,-saniyedeAdim,saniyedeAdim);
-      hedef=sinir(konum+bekleyen,0,adimSayisi);
     }
     baslat();
   }
@@ -398,10 +380,9 @@
       } else kaymaY+=kalan*(1-Math.exp(-dt/105));
       window.scrollTo({top:kaymaY,behavior:"instant"});
     }
+    if (scrollY !== sonKaydirma) hedefBul();
     const once = konum;
-    const fark = hedef-konum;
-    const sinirAdim = saniyedeAdim*dt/1000;
-    konum += Math.abs(fark)<.002 ? fark : sinir(fark*(1-Math.exp(-dt/145)),-sinirAdim,sinirAdim);
+    konum = hedef;
     const i = Math.min(Math.floor(konum),toynaklar.length-1);
     const iz = toynaklar[i];
     const yol = Math.min(toplam,iz.yol+(konum-i)*iz.aralik);
@@ -427,7 +408,7 @@
       const egim=Math.atan2((c.x-a.x)*ileri,Math.abs(c.y-a.y));
       const aci=sinir(egim*.84-.03,-1.32,1.12);
       const bakis=ilkBakis+(aci-ilkBakis)*Math.min(1,konum/2);
-      yon = yonuKur ? bakis : yon+(bakis-yon)*(1-Math.exp(-dt/115));
+      yon = yonuKur || Math.abs(hareket)>=1 ? bakis : yon+(bakis-yon)*(1-Math.exp(-dt/45));
     }
     yonuKur=false;
     const hiz=Math.abs(hareket)*1000/dt;
@@ -448,7 +429,7 @@
       geyik.style.setProperty("--kare",Math.floor((adim-Math.floor(adim))*12)*100/11+"%");
       geyik.style.setProperty("--yon",yon>0 ? -1 : 1);
     }
-    if (!sakin.matches && (kaymaHedefi!==null || hedef!==konum || tempo>.003 || zaman-sonAdim<1250)) baslat();
+    if (!sakin.matches && (kaymaHedefi!==null || tempo>.003 || zaman-sonAdim<1250)) baslat();
   }
 
   // WebGL olmayan cihazlarda da aynı modelden alınan saydam adım karelerini kullan.
@@ -483,7 +464,7 @@
   }
   function kaydir() {
     if (Math.abs(scrollY-kaymaY)>1) kaymayiKes();
-    hedefBul();
+    baslat();
   }
   ciz();
   new IntersectionObserver(([alan])=>{
