@@ -1,102 +1,261 @@
-import {alphabet,letterPattern} from './letters.js'
-import {COLS,ROWS} from './kilim.js'
-import {fabric} from './wool.js'
-import {dyes} from './designs.js'
+import {alphabet,letterPattern} from './letters.js?v=istar10'
+import {COLS,ROWS,motifNames,motifPattern} from './kilim.js?v=istar10'
+import {fabric} from './wool.js?v=istar10'
+import {dyes} from './designs.js?v=istar10'
 
-// Only the position along the pattern needs to be saved. No copy of the
-// child's own free loom or of the 34 full colour grids goes into this record.
-const size=alphabet.length
-const valid=i=>Number.isInteger(i) && i>=0 && i<size
-const bounded=(n,high)=>Number.isInteger(n) && n>=0 && n<=high ? n : 0
-const key=i=>'letter.'+alphabet[i][0]
-export function makeAlphabet({read,store,display,enter,sheet,btn,icon,saveCard}) {
-  const record=i=>read(key(i),{})
-  const hasMedal=i=>record(i).done===true
-  const total=()=>alphabet.filter((_,i)=>hasMedal(i)).length
-  const text=i=>alphabet[i][0]+' harfi'
-  let current=bounded(read('letter',0),size-1)
+// Özel harflerde yolculuktaki örnekler, diğerlerinde ses kayıtlarındaki sözcükler.
+const examples={
+  Ə:['Açık e','Azerbaycan Türkçesinde “vətən” vatan demek. İki ə harfini bulabilir misin?'],
+  X:['Çapraz x · Hırıltılı h','Özbek Türkçesinde “xalq” halk demek. Sözcüğün başındaki x’e bak.'],
+  Q:['Kuyruklu q · Kalın k','Özbek Türkçesinde “qalam” kalem demek. Baştaki q’nun kuyruğunu bul.'],
+  Ñ:['Geniz n’si','Kırgız Türkçesinde “deñiz” (деңиз) deniz demek. Ortadaki ñ sesini dinle.'],
+  Ū:['Kısa u','Kazak Türkçesinde “jūldız” (жұлдыз) yıldız demek. Kısa u sesini duyuyor musun?']
+}
+const words={
+  A:'ata',B:'baba',C:'can',Ç:'çocuk',D:'dede',E:'emek',F:'fikir',G:'göz',Ğ:'dağ',
+  H:'hava',I:'ışık',İ:'iyi',J:'müjde',K:'kitap',L:'lale',M:'masal',N:'nar',O:'ocak',
+  Ö:'öğüt',P:'pınar',R:'rüzgâr',S:'su',Ş:'şafak',T:'toprak',U:'umut',Ü:'ülke',V:'vatan',Y:'yurt',Z:'zaman'
+}
+const notes=[
+  'Ortadaki açık renkli çizgiyi izle. Su gibi akarak bir yükselip bir alçalıyor.',
+  'Ortadan iki yana açılan kıvrımları bul. Bir koçun boynuzlarına benziyorlar.',
+  'Küçük baklavadan dışarıya doğru uzanan yıldızın sekiz ucunu sayabilir misin?'
+]
+const letter={key:'letter',items:alphabet,pattern:letterPattern,title:'Ortak Türk Alfabesi',noun:'harf',
+  tour:alphabet.flatMap(([upper],i)=>examples[upper]?[i]:[])}
+const motif={key:'motif',items:motifNames,pattern:motifPattern,title:'Kilim motifleri',noun:'motif',tour:[0,1,2]}
+const valid=(set,i)=>Number.isInteger(i)&&i>=0&&i<set.items.length
+const bounded=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max?n:0
+const key=(set,i)=>set.key+'.'+(set===letter?alphabet[i][0]:i)
+const paint=(canvas,set,i)=>fabric(canvas,set.pattern(i).reverse(),dyes,{fringe:true})
 
-  function persist(s){
-    if(!valid(s.letter))return
-    const i=s.letter
-    store(key(i),{row:s.rows.length,count:s.count,selected:s.selected,single:s.single,
-      done:s.rows.length===ROWS||hasMedal(i)})
+export function makeAlphabet({read,store,display,enter,sheet,btn,icon,saveCard,pronounce,speaking,quiet,difficulty}) {
+  // Depolama kapalı olsa bile bu oturumun çalışmaları korunur.
+  const saved=new Map()
+  const record=(set,i)=>saved.get(key(set,i))??read(key(set,i),{})
+  const medals=set=>set.items.filter((_,i)=>record(set,i).done===true).length
+  const last=new Map([letter,motif].map(set=>[set,bounded(read(set.key,0),set.items.length-1)]))
+  const selected=set=>last.get(set)
+  function remember(set,i){
+    last.set(set,i)
+    store(set.key,i)
   }
-  function begin(i=current,restart=false){
-    if(!valid(i))return
-    current=i
-    store('letter',i)
-    const data=restart?{}:record(i)
-    const custom=letterPattern(i)
+  const button=(action,text,p='',css='leather')=>
+    '<button type="button" data-gallery="'+action+'" class="'+css+'">'+(p?icon(p):'')+text+'</button>'
+  let timer
+  function leave(){
+    clearTimeout(timer)
+    quiet()
+  }
+
+  // Sıra ve ilmek konumu yeterli. 121 × 81 hücrelik desen kayıt açılırken üretilir.
+  function persist(state){
+    const set=Number.isInteger(state.letter)?letter:motif
+    const i=state[set.key]
+    if(!valid(set,i))return
+    const data={row:state.rows.length,count:state.count,difficulty:state.difficulty,staged:state.staged,
+      done:state.rows.length===ROWS||record(set,i).done===true}
+    saved.set(key(set,i),data)
+    store(key(set,i),data)
+  }
+  function start(set,i=selected(set),restart=false){
+    if(!valid(set,i))return
+    const isLetter=set===letter
+    remember(set,i)
+    const data=restart?{}:record(set,i)
+    const custom=set.pattern(i)
     const row=bounded(data.row,ROWS)
     const count=row<ROWS?bounded(data.count,COLS):0
-    // Warp positions are fixed. Successive weft passes start at opposite ends.
+    // Atkı yönü her sırada değişir.
     const active=Array.from({length:COLS},(_,x)=>(row%2?COLS-1-x:x)<count?custom[row][x]:-1)
-    const selected=count?active[row%2?COLS-count:count-1]:
-      row<ROWS && data.selected===custom[row][row%2?COLS-1:0]?data.selected:-1
+    const level=difficulty()
+    const state={custom,rows:custom.slice(0,row),count,active,selected:-1,difficulty:level,
+      staged:level===data.difficulty?bounded(data.staged,row):0,
+      ...(isLetter?{letter:i,pair:alphabet[i]}:{motif:i,name:motifNames[i]})}
+    leave()
     display('loom')
-    enter({letter:i,pair:alphabet[i],custom,rows:custom.slice(0,row),count,active,selected,single:data.single===true})
+    enter(state)
+    if(isLetter)pronounce(i)
   }
-  function select(i) {
-    if(!valid(i))return
-    current=i
-    store('letter',i)
-    const wrap=document.querySelector('.abc')
-    const data=record(i)
-    const rows=bounded(data.row,ROWS)
-    const started=rows || data.count
-    wrap.querySelectorAll('[data-letter]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
-    const sample=wrap.querySelector('canvas')
-    sample.setAttribute('aria-label',text(i)+' için kilim deseni')
-    fabric(sample,letterPattern(i).reverse(),dyes,{fringe:true})
-    const action=wrap.querySelector('[data-act=weaveLetter]')
-    action.querySelector('span').textContent=rows===ROWS?'Kilimi gör':started?'Dokumaya devam et':text(i)+'ni doku'
-    wrap.querySelector('.abc-status').textContent=rows===ROWS?alphabet[i]+' tamamlandı':
-      started?alphabet[i]+'  ·  '+rows+' / '+ROWS+' sıra':alphabet[i]+'  ·  '+(i+1)+'. harf'
-  }
-  function gallery(){
-    const completed=total()
-    const choices=alphabet.map(([upper,lower],i)=>{
-      const mark=hasMedal(i)?'done':record(i).row||record(i).count?'started':''
-      const status=mark==='done'?', tamamlandı':mark?', başlanmış':''
-      return '<button type="button" class="abc-tile '+mark+'" data-letter="'+i+'" aria-label="'+upper+' '+lower+status+'">'+
-        upper+'<small>'+lower+'</small>'+(mark==='done'?' <i>✓</i>':'')+'</button>'
+
+  function tiles(set){
+    return set.items.map((name,i)=>{
+      const data=record(set,i)
+      const status=data.done?'done':data.row||data.count?'started':''
+      const mark=status==='done'?', tamamlandı':status?', başlanmış':''
+      const label=set===letter?name[0]+' '+name[1]:name
+      const face=set===letter?name[0]+'<small>'+name[1]+'</small>':
+        '<canvas width="363" height="270" aria-hidden="true"></canvas>'+name
+      return '<button type="button" class="abc-tile '+status+(set.tour.includes(i)?' special':'')+
+        '" data-'+set.key+'="'+i+'" aria-label="'+label+mark+'">'+face+
+        (status==='done'?'<i aria-hidden="true">✓</i>':'')+'</button>'
     }).join('')
-    display('letters','<section class="abc" aria-labelledby="abcTitle">'+
-      '<div class="abc-title"><div class="tiny">Serbest dokuma</div><h1 id="abcTitle">Ortak Türk Alfabesi’ni doku</h1></div>'+
-      '<figure class="abc-example"><canvas width="1452" height="1080" role="img"></canvas>'+
-      '<figcaption class="abc-status" aria-live="polite"></figcaption></figure>'+
-      '<section class="abc-picker"><div class="abc-meter"><strong>Bir harf seç</strong><span>'+completed+' / '+size+' tamamlandı</span></div>'+
-      '<div class="abc-letters" role="group" aria-label="Harf desenleri">'+choices+'</div></section>'+
-      '<div class="abc-actions">'+btn('weaveLetter','<span></span>'+icon('next'),'loom','leather primary')+
-      btn('free','Serbest tezgâh','back','leather abc-back')+'</div></section>')
-    const grid=document.querySelector('.abc-letters')
-    grid.onclick=e=>{
-      const b=e.target.closest('[data-letter]')
-      if(b)select(Number(b.dataset.letter))
+  }
+  function show(set,intro=false){
+    leave()
+    const isLetter=set===letter
+    const size=set.items.length
+    const tourTitle=isLetter?'Beş harfi tanı':'Motifleri tanı'
+    const gridName=isLetter?'Harfler':'Motifler'
+    display('letters',`
+      <section class="abc" aria-labelledby="abcTitle">
+        <header class="abc-title">
+          <div class="tiny">ISTAR</div>
+          <h1 id="abcTitle">${isLetter?'Ortak Türk Alfabesini Doku':'Motif Doku'}</h1>
+        </header>
+        <figure class="abc-example">
+          <canvas width="1210" height="900" role="img"></canvas>
+          <figcaption aria-live="polite" aria-atomic="true">
+            <div class="abc-name"><strong></strong>${isLetter?button('listen','Dinle','sound','abc-listen'):''}</div>
+            <p></p>
+          </figcaption>
+        </figure>
+        <section class="abc-picker">
+          <div class="abc-meter"><strong>Bir ${set.noun} seç</strong><span>${medals(set)} / ${size} tamamlandı</span></div>
+          <div class="abc-tiles abc-${set.key}" role="group" aria-label="${gridName}">${tiles(set)}</div>
+          <div class="abc-tour">
+            <span class="abc-step"></span>
+            ${button('skip','Geç','next','')}
+            ${button('replay','Tekrar izle','turn','')}
+          </div>
+        </section>
+        <div class="abc-actions">
+          ${button('begin','<span></span>','loom','leather primary')}
+          ${button('card','Kartı indir','save','leather alt')}
+        </div>
+      </section>`)
+    const wrap=document.querySelector('.abc')
+    const grid=wrap.querySelector('.abc-tiles')
+    const sample=wrap.querySelector('.abc-example canvas')
+    const step=wrap.querySelector('.abc-step')
+    const skip=wrap.querySelector('[data-gallery=skip]')
+    const replay=wrap.querySelector('[data-gallery=replay]')
+    const begin=wrap.querySelector('[data-gallery=begin] span')
+    const download=wrap.querySelector('[data-gallery=card]')
+    const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+    let current=selected(set)
+    if(!isLetter)grid.querySelectorAll('canvas').forEach((canvas,i)=>paint(canvas,set,i))
+
+    function select(i,voice=true){
+      if(!valid(set,i))return
+      current=i
+      const name=set.items[i]
+      const data=record(set,i)
+      const rows=bounded(data.row,ROWS)
+      const progress=Math.floor((rows+bounded(data.count,COLS)/COLS)*100/ROWS)
+      const started=rows||data.count
+      for(const [j,tile] of Array.from(grid.children).entries())tile.setAttribute('aria-pressed',j===i)
+      const example=isLetter?examples[name[0]]:null
+      const title=isLetter?name[0]+' harfi':name+' motifi'
+      sample.setAttribute('aria-label',title+' ile dokunmuş kilim')
+      paint(sample,set,i)
+      if(motion.matches)sample.animate([{opacity:.72,transform:'translateY(5px)'},{opacity:1,transform:'none'}],220)
+      wrap.querySelector('.abc-name strong').textContent=isLetter?
+        name+' · '+(example?.[0]||((i+1)+'. harf')):name
+      wrap.querySelector('figcaption p').textContent=isLetter?
+        (example?.[1]||'“'+words[name[0]]+'” sözcüğünde '+name[1]+' harfini bulabilir misin?'):notes[i]
+      begin.textContent=rows===ROWS?'Yeniden doku':started?'Devam et · %'+progress:title+'ni doku'
+      download.hidden=!data.done
+      if(isLetter&&voice)pronounce(i)
+    }
+    function stop(){
+      clearTimeout(timer)
+      step.textContent=tourTitle
+      replay.hidden=false
+      if(document.activeElement===skip)replay.focus({preventScroll:true})
+      skip.hidden=true
+    }
+    function tour(n=0){
+      clearTimeout(timer)
+      if(!wrap.isConnected)return
+      if(!document.querySelector('#overlay').hidden||document.hidden||(n>0&&speaking())){
+        timer=setTimeout(()=>tour(n),500)
+        return
+      }
+      if(n===set.tour.length){
+        stop()
+        return
+      }
+      skip.hidden=false
+      replay.hidden=true
+      step.textContent=tourTitle+' · '+(n+1)+' / '+set.tour.length
+      const line=document.createElement('i')
+      line.setAttribute('aria-hidden','true')
+      step.append(line)
+      select(set.tour[n])
+      timer=setTimeout(()=>tour(n+1),4600)
+    }
+    function choose(i){
+      stop()
+      remember(set,i)
+      select(i)
+    }
+    wrap.onclick=e=>{
+      const tile=e.target.closest('.abc-tile')
+      if(tile)return choose(Number(tile.dataset[set.key]))
+      switch(e.target.closest('[data-gallery]')?.dataset.gallery){
+        case 'begin': return start(set,current,record(set,current).row===ROWS)
+        case 'card': stop();return card(set,current)
+        case 'listen': stop();remember(set,current);pronounce(current,true);break
+        case 'replay': tour();skip.focus({preventScroll:true});break
+        case 'skip': stop();quiet();select(selected(set),false);break
+      }
     }
     grid.onkeydown=e=>{
-      const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key]
+      const cols=isLetter?7:3
+      const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key]
       if(!delta)return
       e.preventDefault()
-      const next=Number(e.target.dataset.letter)+delta
-      if(valid(next)){select(next);grid.children[next].focus()}
+      const next=Number(e.target.dataset[set.key])+delta
+      if(valid(set,next)){choose(next);grid.children[next].focus()}
     }
-    select(current)
+    if(intro)tour()
+    else {stop();select(current,false)}
   }
-  function reward(i){
-    const n=total()
-    const all=n===size
-    const next=Array.from({length:size},(_,j)=>(i+j+1)%size).find(j=>!hasMedal(j))
-    sheet('<div class="tiny">Ortak Türk Alfabesi · '+n+' / '+size+'</div>'+
-      '<h2>'+(all?'34 harfi de dokudun!':text(i)+'ni dokudun!')+'</h2>'+
-      '<canvas id="finishedLetter" width="1452" height="1080" role="img" aria-label="'+text(i)+' kilimi"></canvas>'+
-      '<div class="actions">'+(all?'':btn('nextLetter','Sıradaki harf · '+alphabet[next],'next','leather primary'))+
-        btn('letterCard','Kartı indir','save','leather alt')+btn('letters','Harfler','pattern')+'</div>'+
-      '<div class="abc-links">'+btn('close','Tezgâha bak','loom','')+btn('againLetter','Yeniden doku','undo','')+'</div>')
-    document.querySelector('.sheet').classList.add('abc-prize')
-    fabric(document.querySelector('#finishedLetter'),letterPattern(i).reverse(),dyes,{fringe:true})
-    if(!all)document.querySelector('[data-act=nextLetter]').onclick=()=>begin(next)
+
+  function card(set,i=selected(set)){
+    saveCard(set.pattern(i),set.items[i])
   }
-  return {gallery,begin,persist,reward,card:()=>saveCard(letterPattern(current),alphabet[current])}
+  function reward(set,i=selected(set)){
+    if(!valid(set,i))return
+    leave()
+    const isLetter=set===letter
+    const total=medals(set),size=set.items.length
+    const next=Array.from({length:size},(_,j)=>(i+j+1)%size).find(j=>!record(set,j).done)
+    const item=isLetter?alphabet[i][0]+' harfi':motifNames[i]+' motifi'
+    const title=total===size?(isLetter?'34 harfi de dokudun!':'Üç motifi de dokudun!'):item+'ni dokudun!'
+    sheet(`
+      <div class="tiny">${set.title} · ${total} / ${size}</div>
+      <h2>${title}</h2>
+      <canvas id="finishedLetter" width="1452" height="1080" role="img" aria-label="${item} ile dokunmuş kilim"></canvas>
+      <div class="actions">
+        ${total===size?'':button('next','Sıradaki · '+set.items[next],'next','leather primary')}
+        ${button('card','Kartı indir','save','leather alt')}
+        ${button('list',isLetter?'Harfler':'Motifler','pattern')}
+      </div>
+      <div class="abc-links">
+        ${btn('close','Tezgâha bak','loom','')}
+        ${isLetter?button('listen','Dinle','sound',''):''}
+        ${button('again','Yeniden doku','undo','')}
+      </div>`)
+    const canvas=document.querySelector('#finishedLetter')
+    const panel=canvas.closest('.sheet')
+    panel.classList.add('abc-prize')
+    paint(canvas,set,i)
+    if(isLetter)pronounce(i)
+    panel.onclick=e=>{
+      switch(e.target.closest('[data-gallery]')?.dataset.gallery){
+        case 'again': return start(set,i,true)
+        case 'next': return start(set,next)
+        case 'card': return card(set,i)
+        case 'list': return show(set)
+        case 'listen': return pronounce(i,true)
+      }
+    }
+  }
+  return {persist,leave,
+    gallery:(intro=false)=>show(letter,intro),motifs:(intro=false)=>show(motif,intro),
+    begin:(i,restart=false)=>start(letter,i,restart),beginMotif:(i,restart=false)=>start(motif,i,restart),
+    reward:i=>reward(letter,i),motifReward:i=>reward(motif,i),
+    card:()=>card(letter),motifCard:()=>card(motif)}
 }

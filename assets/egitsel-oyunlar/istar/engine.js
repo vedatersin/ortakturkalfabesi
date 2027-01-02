@@ -1,8 +1,8 @@
-import * as T from './actors/three-gltf.js'
-import {threads,dx,pitch,bottom} from './threads.js'
-import {COLS as N,ROWS as M} from './kilim.js'
-import {dyes} from './designs.js'
-import {workshop} from './workshop.js'
+import * as T from './actors/three-gltf.js?v=istar10'
+import {threads,dx} from './threads.js?v=istar10'
+import {COLS as N,ROWS as M} from './kilim.js?v=istar10'
+import {dyes} from './designs.js?v=istar10'
+import {workshop} from './workshop.js?v=istar10'
 
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n))
 const {cos,sin,PI}=Math
@@ -48,7 +48,7 @@ export async function build(){
  let w,h,worldH,state,track=-2.45,beat=0,angle=.17,tilt=.086,scale=1,sway=0,open=1
  let entrance=0,entryFrame
  let queued=false,active=false,orbitX=0,orbitY=0
- let kx=0,shiftX=0,moveFrame=null,lastSize='',timer
+ let travel=0,packed=0,moveFrame=null,lastSize='',timer
  const pins={a:q('pinStart'),b:q('pinEnd'),k:q('pinBeat')}
  function resize(){
    if(!active||!canvas.clientWidth||!canvas.clientHeight)return
@@ -84,9 +84,9 @@ export async function build(){
  function paint(){
    queued=false
    if(!active||!state||!w||!h)return
-   const {rows,count,selected,limit,locked,look}=state
+   const {rows,count,selected,locked,look}=state
    const i=rows.length,done=i===M,ready=count===N
-   const pos=updateThreads(state,beat,open)
+   const pos=updateThreads(state,packed,open)
    track=pos.track
    cameraPose()
    const x=pos.sign*(count*dx-4)
@@ -97,18 +97,18 @@ export async function build(){
    shuttle.rotation.set(.12,-.035*pos.sign,clamp(sway,-.11,.11))
    for(const mat of yarn)mat.color.set(dyes[selected]||'#ede0c6')
    kirkit.visible=!done&&ready
-   const strikeX=state.sections?(state.struck-2)*1.6+shiftX:kx
-   kirkit.position.set(strikeX,pos.level+.54+.19*(1-beat),.305)
-   kirkit.rotation.set(.04+.08*(1-beat),-.07,-.07*(1-beat))
+   const strikeX=pos.sign*(3-2*travel)
+   kirkit.scale.x=1.21
+   kirkit.position.set(strikeX,pos.track+.46+.18*(1-beat)-.304*beat,.205)
+   kirkit.rotation.set(.02+.18*(1-beat),-.07,-pos.sign*.07*(1-beat))
    // The teeth stay in front of the warp while the shuttle passes between sets.
    shadow.visible=!done;shadow.position.set((ready?strikeX:fit)-.055,ready?kirkit.position.y-.48:passY-.12,ready?.194:-.106)
    shadow.scale.set(ready?2.2:1.55,ready?.45:.27,1)
    pin(pins.a,fit,passY,.04,!ready&&!done&&!look&&!locked)
-   // A one-thread colour change can be shorter than the physical shuttle.
-   // Keep the drag target ahead of its nose, even at the selvedge.
-   const targetX=pos.sign*Math.min(4,Math.max(limit*dx-4,fit*pos.sign+.94))
+   const targetX=pos.sign*4
    pin(pins.b,targetX,passY,.02,!ready&&!done&&!look&&!locked)
    pin(pins.k,strikeX,kirkit.position.y,.32,ready&&!done&&!look&&!locked)
+   pins.k.dataset.side=strikeX>0?"right":"left"
    if(!ready&&!done){
      const pos=project(fit,passY,.04)
      pins.a.classList.toggle('low',pos.y<h*.18)
@@ -147,14 +147,26 @@ export async function build(){
    moveFrame=requestAnimationFrame(frameAt)
  }
  function press(impact,after,quick=false){
-   const initial=beat,advance=state.sections&&state.struck<4
-   animate(quick?185:350,u=>{
-     const p=Math.min(1,u*1.43)
-     beat=initial+(1-initial)*p*p*(3-2*p)
-     if(p===1&&open){open=0;impact()}
+   // One hand gesture plays a row of four short, overlapping blows.
+   // Between them the teeth lift clear before the handle slides across.
+   const initial=beat
+   let last=-1
+   animate(quick?265:640,u=>{
+     const n=Math.min(3,Math.floor(u*4)),phase=u*4-n
+     const drop=Math.min(1,phase/.54)
+     const lift=n===3?0:clamp((phase-.6)/.4,0,1)
+     const depth=drop*drop*(3-2*drop)
+     beat=(n===0?initial+(1-initial)*depth:depth)*(1-Math.sin(PI*lift/2))
+     travel=n+lift*lift*(3-2*lift)
+     packed=n+depth
+     if(packed>=1&&Math.floor(packed)>last){
+       last=Math.floor(packed)
+       if(last===4)open=0
+       impact(last)
+     }
    },()=>{
-     beat=0;kx=0;shiftX=advance?-1.6:0;after()
-     if(active)animate(quick?95:190,u=>{open=1-(1-u)**2;shiftX=advance?-1.6*(1-u)**2:0})
+     beat=travel=packed=0;after()
+     if(active)animate(quick?82:125,u=>{open=1-(1-u)**2})
    })
  }
  function orbit(x,y,pan){
@@ -177,11 +189,16 @@ export async function build(){
    cancelAnimationFrame(entryFrame);entrance=0
    angle=.17;tilt=.086;orbitX=orbitY=0;scale=1;request()
  }
- function stop(){active=false;cancelAnimationFrame(entryFrame);entrance=0;clearTimeout(timer);cancelAnimationFrame(moveFrame);beat=0;kx=0;shiftX=0;open=1;sway=0}
- return {change,world,orbit,zoom,reset,arrive,press,stop,canvas,
+ function halt(){
+   cancelAnimationFrame(entryFrame);cancelAnimationFrame(moveFrame);clearTimeout(timer)
+   entrance=beat=packed=travel=sway=0;open=1
+   request()
+ }
+ function stop(){active=false;halt()}
+ return {change,world,orbit,zoom,reset,arrive,press,halt,stop,canvas,
    get scale(){return scale},get track(){return track},
    animate,
-   drag(p,x){beat=p;kx=clamp(x,-3.12,3.12);request()},
+   drag(p){beat=packed=p;request()},
    shift(v){sway=v;clearTimeout(timer);timer=setTimeout(()=>{sway=0;request()},130);request()}
  }
 }

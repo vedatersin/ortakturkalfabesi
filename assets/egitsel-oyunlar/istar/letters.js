@@ -1,4 +1,4 @@
-import {COLS, ROWS} from './kilim.js'
+import {COLS, ROWS} from './kilim.js?v=istar10'
 
 // Platformdaki karşılaştırma tablosunun sırası. Iı ve İi ayrı harflerdir.
 export const alphabet = [

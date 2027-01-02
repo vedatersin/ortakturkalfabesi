@@ -1,154 +1,140 @@
-/* Letter sampler and its woven controls */
-#app:is([data-screen=letters],[data-screen=ram],[data-screen=end]) :is(#stage,#content) {
-  position:absolute;inset:0;transform:none;width:100%;height:100%;box-shadow:none;
-}
-#app:is([data-screen=letters],[data-screen=ram],[data-screen=end]) :is(.room,.shade,#surface){display:none}
-#app:is([data-screen=letters],[data-screen=ram],[data-screen=end])::before{
+/* Harf ve motif seçkisi */
+#app[data-screen=letters]::before{
   background:radial-gradient(ellipse at 26% 40%,#69392157,#1e0f0dd9 76%),linear-gradient(#1e0f0d99,#20141370),url(assets/loom.jpg) center/cover;
   filter:blur(12px)
 }
-#app:is([data-screen=letters],[data-screen=ram],[data-screen=end]) #content{
+#app[data-screen=letters] #content{
   display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;pointer-events:auto;touch-action:pan-y;
-  padding:max(66px,calc(env(safe-area-inset-top) + 52px)) 4vw max(18px,env(safe-area-inset-bottom))
+  padding:max(64px,calc(env(safe-area-inset-top) + 52px)) 4vw max(16px,env(safe-area-inset-bottom))
 }
-#app:is([data-screen=ram],[data-screen=end]) .question{
-  position:relative;inset:auto;width:100%;max-width:1450px;gap:clamp(10px,2dvh,28px);
-}
-#app:is([data-screen=ram],[data-screen=end]) .question h2 {
-  font:600 clamp(20px,min(3vw,4.6dvh),54px)/1.18 Fraunces,serif;
-  text-shadow:0 2px 8px #210d06; background:none;padding:0
-}
-.hornScene,#finishedRug {
-  max-width:100%;width:auto;height:auto;object-fit:contain;
-  max-height:56dvh;filter:drop-shadow(0 13px 16px #15060188)
-}
-.hornScene{width:min(90vw,91dvh,980px);border-radius:4px;outline:1px solid #ffefce88;outline-offset:5px}
-#app[data-screen=ram] .patch canvas{width:clamp(90px,min(20vw,24vh),260px);height:auto}
-#app[data-screen=end] .actions .leather{font-size:clamp(13px,1.2vw,21px)}
-.coverMenu .replay:not(:has([data-act=replay])){width:52%}
-#loomHud .abc-invite {
-  position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.84em;
-  top:max(14%,calc(env(safe-area-inset-top) + 66px));white-space:nowrap;
-  padding:.88em 1.48em;color:var(--milk);font:600 clamp(15px,1.35vw,25px)/1.2 Fraunces,Georgia,serif;
-  outline:1px dashed #fbdfb798;outline-offset:-5px;
-  background:repeating-linear-gradient(2deg,#0002 0 1px,transparent 1px 3px),linear-gradient(110deg,#18424a,#28565b,#173239);
-  border-block:2px solid #ffdda752;box-shadow:0 7px 13px #17040187;border-radius:3px;
-}
-#loomHud .abc-invite::after {content:'›';font:600 1.45em/.6 Manrope}
-#loomHud .abc-invite svg {width:1.5em;height:1.5em;color:#ffe2b5}
-#loomHud .abc-invite:hover {filter:brightness(1.2)}
-#loomHud .abc-invite[hidden],#studio[data-letter=true] .cue [data-loom=listen]{display:none}
-#studio[data-letter=true] .abc-thumb{display:block;width:min(80%,4.3vh,55px)}
-#studio[data-letter=true] .moreHelp{display:none}
-#studio[data-letter=true] .cue{padding-left:16px}
-#studio[data-free=true] .loomTools [data-loom=letters]{color:#ffe5bb;background:#2f5253}
-#studio[data-free=true] .loomTools [data-loom=letters]:hover{background:#397073}
 .abc{
   --ink:#45251c;--red:#842633;
-  display:grid;grid-template-columns:1.08fr 1fr;
+  display:grid;grid-template-columns:1.1fr 1fr;
   grid-template-areas:"title title" "example picker" "example actions";align-items:center;
-  column-gap:clamp(22px,4.2vw,86px);row-gap:clamp(12px,2.25dvh,28px);
+  column-gap:clamp(22px,4.2vw,86px);row-gap:clamp(10px,2dvh,26px);
   width:min(100%,145dvh,1470px);margin-block:auto;min-width:0
 }
-.abc-title {grid-area:title;text-align:center;padding-bottom:1.2dvh}
+.abc-title{grid-area:title;text-align:center;padding-bottom:1dvh}
 .abc-title .tiny{font:800 clamp(11px,.9vw,16px)/1.45 Manrope;letter-spacing:.19em;color:#f5d1a4}
 .abc-title .tiny::after,.abc-title .tiny::before{content:'◆';margin:0 1.3em;font-size:.84em}
-.abc h1{margin-top:.15em;font:600 clamp(31px,min(4vw,6.7dvh),72px)/1.1 Fraunces,serif;letter-spacing:-.026em;text-shadow:0 3px 10px #210d06}
+.abc h1{margin-top:.12em;font:600 clamp(31px,min(4vw,6.7dvh),72px)/1.1 Fraunces,serif;letter-spacing:-.026em;text-shadow:0 3px 10px #210d06}
 .abc-example{grid-area:example;text-align:center;margin:0;min-width:0}
-.abc-example canvas {display:block;width:100%;max-height:57dvh;object-fit:contain;filter:drop-shadow(0 14px 13px #160803b0)}
-.abc-status {margin-top:.7em;color:#ffe5bc;font:600 clamp(18px,min(2vw,3.4vh),34px)/1.3 Fraunces}
+.abc-example canvas{display:block;width:100%;max-height:48dvh;object-fit:contain;filter:drop-shadow(0 14px 13px #160803b0)}
+.abc-name{display:flex;justify-content:center;align-items:center;gap:.6em;margin:.45em auto .2em;color:#ffe5bc;font:600 clamp(18px,min(2vw,3.4vh),34px)/1.3 Fraunces}
+.abc-listen,.abc-tour button{
+  display:inline-flex;align-items:center;gap:.5em;padding:.45em .8em;border:1px solid #ffdc9e70;border-radius:2em;
+  font:800 clamp(12px,min(1.04vw,1.78dvh),16px)/1.4 Manrope,sans-serif
+}
+.abc-listen{background:#2110097a}
+.abc-listen:hover{background:#7b4228}
+.abc-example p{font:500 clamp(14px,min(1.3vw,2.2dvh),21px)/1.45 Manrope;min-height:2.9em;max-width:49ch;margin:auto;text-wrap:balance}
 .abc-picker{
-  grid-area:picker;min-width:0;
-  --pad:clamp(16px,min(1.8vw,2.7dvh),32px);padding:var(--pad);color:var(--ink);
+  grid-area:picker;min-width:0;align-self:end;
+  --pad:clamp(14px,min(1.8vw,2.7dvh),32px);padding:var(--pad);color:var(--ink);
   background:repeating-linear-gradient(91deg,#66290009 0 1px,transparent 1px 3px),
     repeating-linear-gradient(0deg,#fff5de4d 0 1px,transparent 1px 3px),radial-gradient(ellipse at 42% 25%,#fff4d9,#ebd4b3);
   outline:1px dashed #76301966;outline-offset:-8px;border:3px solid #84392f;
   border-radius:5px;box-shadow:0 12px 25px #13090780,2px 2px 0 #4f170f,-2px 2px 0 #4b1810
 }
-.abc-meter{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:calc(.64 * var(--pad));gap:4px}
+.abc-meter,.abc-tour{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.abc-meter{padding-bottom:calc(.64 * var(--pad))}
 .abc-meter strong{font:600 clamp(19px,min(2vw,3.6vh),33px) Fraunces}
 .abc-meter span{font:800 clamp(11px,1vw,17px) Manrope;color:var(--red)}
-.abc-letters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,.6vw,12px)}
+.abc-tiles{display:grid;gap:clamp(5px,.6vw,12px)}
+.abc-letter{grid-template-columns:repeat(7,minmax(0,1fr))}
+.abc-motif{grid-template-columns:repeat(3,minmax(0,1fr))}
 .abc-tile {
-  position:relative;height:clamp(41px,min(4.4vw,7.6dvh),80px);font:600 clamp(21px,min(2.1vw,3.7dvh),36px)/1 Fraunces,Georgia,serif;
+  position:relative;font:600 clamp(20px,min(2.1vw,3.7dvh),36px)/1 Fraunces,Georgia,serif;
   border:1px solid #85412e47;border-radius:4px;background:#fff9ec96;box-shadow:0 2px 1px #6538212c;
   white-space:nowrap
 }
+.abc-letter .abc-tile{height:clamp(38px,min(4.4vw,7dvh),80px)}
+.abc-letter .special{background:#c2ddcf;color:#153b40;border-color:#558983aa}
+.abc-motif .abc-tile{font-size:clamp(13px,min(1.25vw,2.35dvh),23px);padding:.9em .22em 1.15em}
+.abc-motif canvas{display:block;width:94%;margin:0 auto .7em;filter:drop-shadow(0 2px 2px #4e1c1770)}
 .abc-tile small{font-size:.7em;margin-left:.05em}
 .abc-tile:hover{background:#fff9ee;translate:0 -2px}
 .abc-tile.started{border-bottom:3px solid var(--red)}
-.abc-tile.done{color:#173b3b;background:#c5d7c3}
-.abc-tile i{color:inherit;position:absolute;right:3px;top:2px;font:800 .39em Manrope}
+.abc-tile i{position:absolute;right:-3px;top:-3px;border-radius:100%;width:1.35em;height:1.35em;font:800 max(.46em,11px) Manrope;color:#fffaf2;background:#15524f;box-shadow:0 0 0 1px #fff9ee}
 .abc-tile[aria-pressed=true]{
   color:#fff4d9;background:repeating-linear-gradient(1deg,#0001 0 1px,transparent 1px 2px),var(--red);
   outline:1px dashed #ffdad28a;outline-offset:-4px;box-shadow:0 2px 4px #50150a66
 }
-.abc-tile:focus-visible{outline:2px solid #143d48;outline-offset:1px}
-.abc-actions{grid-area:actions;display:flex;align-items:stretch;gap:12px}
-.abc-actions .leather{flex:1;min-height:50px;padding:.95em .65em;font:600 clamp(14px,1.28vw,22px)/1.15 Fraunces}
-.abc-actions .primary{flex:1.32}
-.abc-actions .leather.abc-back{background:linear-gradient(#265258,#133239)}
+.abc-picker button:focus-visible{outline:2px solid #143d48;outline-offset:1px}
+.abc-tour{padding-top:calc(var(--pad)*.75);font:800 clamp(12px,1.12vw,19px) Manrope;color:#1a4948}
+.abc-tour button{color:var(--ink);border-color:#78311955;background:#fff9ec80}
+.abc-tour button:hover{background:#fff9ee}
+.abc-step{position:relative;display:flex;align-items:center;gap:.5em}
+.abc-step i{position:absolute;inset:calc(100% + 2px) 0 auto;height:2px;background:#1a494833}
+.abc-step i::before{content:'';position:absolute;inset:0;background:#376e66;transform-origin:left;animation:abc-pick 4.6s linear}
+@keyframes abc-pick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#stage[inert] .abc-step i::before{animation-play-state:paused}
+.abc-step::before{content:'';width:.6em;height:.6em;transform:rotate(45deg);background:#376e66}
+.abc-actions{grid-area:actions;align-self:start;display:flex;gap:8px}
+.abc-actions .leather{flex:1;min-width:0;min-height:50px;padding:.85em .65em;font:600 clamp(17px,1.6vw,26px)/1.15 Fraunces}
+.abc-actions .leather.alt{flex:.85}
+.abc-actions .leather:focus-visible{outline:3px solid #ffdfae;outline-offset:2px}
 .abc-prize{width:min(95vw,730px)}
 .abc-prize h2{font-size:clamp(25px,min(3.3vw,5dvh),48px)}
 #finishedLetter{display:block;max-width:100%;height:auto;max-height:45dvh;object-fit:contain;filter:drop-shadow(0 8px 12px #19070499)}
-.abc-links{display:flex;justify-content:center;gap:1.7em}
-.abc-links button{display:inline-flex;gap:.45em;align-items:center;color:#ffdbb7;font-weight:650;font-size:clamp(13px,1vw,17px)}
+.abc-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.7em}
+.abc-links button{display:inline-flex;gap:.45em;align-items:center;color:#ffdbb7;font-weight:650;font-size:clamp(13px,1vw,17px);min-height:32px}
 @media(max-aspect-ratio:11/10){
- .abc{width:min(100%,620px);grid-template-columns:1fr;grid-template-areas:"title" "example" "picker" "actions";gap:clamp(8px,1.4dvh,18px)}
- .abc h1{font-size:clamp(23px,6.65vw,47px)}
- .abc-example canvas{max-height:clamp(110px,calc(100dvh - 500px),34dvh);max-width:93%;margin:auto}
- .abc-title{padding:0}
- .abc-status{margin-top:.14em;font-size:clamp(15px,3.55vw,23px)}
- .abc-tile{height:clamp(37px,min(10.5vw,5.6dvh),64px);font-size:clamp(19px,5.2vw,30px)}
+ #app[data-screen=letters] #content{padding-inline:3vw;grid-template-rows:minmax(0,1fr)}
+ .abc{width:min(100%,620px);display:flex;flex-direction:column;align-items:stretch;gap:clamp(8px,1.2dvh,18px);max-height:100%}
+ .abc .abc-picker,.abc-actions{align-self:stretch}
+ .abc h1{font-size:clamp(22px,min(6.3vw,4.6dvh),47px)}
+ .abc-title{padding:0}.abc-title .tiny{display:none}
+ .abc-example{display:flex;flex-direction:column;min-height:186px}
+ .abc-example canvas{max-height:36dvh;max-width:93%;margin:auto;min-height:90px}
+ .abc-name{margin:.25em auto;font-size:clamp(17px,4.3vw,23px)}
+ .abc-example p{font-size:clamp(13px,3.3vw,18px)}
+ .abc-letter .abc-tile{height:clamp(36px,min(10.5vw,5.2dvh),60px);font-size:clamp(18px,5vw,28px)}
+ .abc-motif .abc-tile{font-size:clamp(13px,3.25vw,20px)}
  .abc-picker{--pad:clamp(11px,3.4vw,22px)}
- .abc-actions{gap:7px}
- .abc-actions .leather{font-size:clamp(14px,3.6vw,20px);min-height:43px}
- .abc-actions .leather svg:last-child{display:none}
- #app[data-screen=ram] .patch canvas{width:28vw}
- #finishedRug{width:92vw}
- #app[data-screen=end] .actions {width:100%}
- #studio[data-letter=true] #loomChapter{font-size:clamp(11px,3.2vw,16px)}
- #studio[data-letter=true] .abc-thumb{width:30px}
- #studio[data-letter=true] #loomHud .cue{padding-inline:6px}
- #studio[data-letter=true] #loomRows {font-size:10px}
- #loomHud .abc-invite{top:calc(var(--bookTop) + 7%);font-size:clamp(14px,3.7vw,20px)}
+ .abc-actions .leather{font-size:clamp(16px,3.6vw,20px);min-height:44px;padding:.66em .3em}
+ .abc-prize .actions{gap:.5em}
+ .abc-prize .actions button{padding:.7em 1em;font-size:14px}
 }
 @media(max-width:365px) and (orientation:portrait){
- .abc-tile{font-size:17px;height:34px}.abc-letters{gap:4px}
- .abc h1{font-size:21px}.abc-actions .leather{font-size:13px;padding:8px 4px}
- .abc-actions .leather svg{display:none}
+ .abc-letter .abc-tile{font-size:16px;height:33px}.abc-tiles{gap:4px}
+ .abc h1{font-size:20px}.abc-actions .leather{font-size:15px;padding:8px 4px}
+ .abc-motif .abc-tile{font-size:12px}
+ .abc-actions:has(.alt:not([hidden])) .leather svg{display:none}
 }
-@media(min-aspect-ratio:11/10) and (max-height:600px) {
- #app:is([data-screen=letters],[data-screen=ram],[data-screen=end]) #content{padding:42px 3vw 8px}
+@media(min-aspect-ratio:11/10) and (max-height:600px){
+ #app[data-screen=letters] #content{padding:44px 3vw 8px}
  .abc{width:min(100%,182dvh);column-gap:3vw;row-gap:7px}
  .abc-title{padding:0}
  .abc h1{font-size:clamp(20px,5.8dvh,32px);margin:0}
- .abc-title .tiny,.abc-actions svg{display:none}
+ .abc-title .tiny{display:none}
  .abc-picker{--pad:10px}
  .abc-meter{padding-bottom:4px}
  .abc-meter strong{font-size:16px}.abc-meter span{font-size:10px}
- .abc-letters{gap:3px}
- .abc-tile{font-size:clamp(16px,4.5dvh,24px);height:clamp(26px,9dvh,44px)}
- .abc-actions{gap:5px}.abc-actions .leather{font-size:clamp(12px,3.2dvh,16px);padding:4px;min-height:35px}
- .abc-status{font-size:16px;margin-top:1px}
+ .abc-tiles{gap:3px}
+ .abc-letter .abc-tile{font-size:clamp(15px,4.5dvh,24px);height:clamp(24px,8dvh,44px)}
+ .abc-actions .leather{font-size:clamp(13px,3.2dvh,16px);padding:4px;min-height:35px}
+ .abc-name{font-size:16px;margin:.2em auto}
+ .abc-example p{font-size:clamp(11px,2.8dvh,14px)}
+ .abc-example canvas{max-height:44dvh}
+ .abc-tour{padding-top:4px}
+ .abc-tour button,.abc-listen{padding:.25em .75em;font-size:11px}
  .abc-prize{gap:6px;padding:16px}
  .abc-links button{font-size:12px}
- #app[data-screen=ram] .patch canvas{width:min(16vw,29dvh)}
- .hornScene{width:min(90vw,78dvh)}
- #finishedRug{max-height:46dvh}
- #loomHud .abc-invite{font-size:13px;top:max(48px,14dvh)}
 }
-@media(max-aspect-ratio:11/10) and (min-width:460px){
- .abc{gap:clamp(8px,1.1dvh,18px)}
- .abc h1{font-size:clamp(25px,4.6dvh,44px)}
- .abc-picker{--pad:clamp(12px,1.75dvh,20px)}
- .abc-tile{font-size:clamp(19px,3.25dvh,30px)}
- .abc-actions .leather{padding:.64em .3em;font-size:clamp(15px,2dvh,19px)}
- .abc-example canvas{max-height:clamp(118px,calc(61dvh - 292px),31dvh)}
+
+@media(max-aspect-ratio:11/10) and (max-height:670px){
+ #app[data-screen=letters] #content{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ .abc{gap:6px}
+ .abc-example{display:grid;grid-template-columns:41% 59%;align-items:center;min-height:120px}
+ .abc-example canvas{min-height:0;max-width:100%}
+ .abc-name{font-size:15px;gap:.3em}
+ .abc-listen{font-size:10px;padding:.3em .5em}
+ .abc-example p{font-size:12px}
+ .abc-picker{--pad:10px}
+ .abc-tour{padding-top:5px}
 }
-@media(max-height:450px) and (orientation:landscape){
- #app[data-screen=end] .actions{gap:6px}
- #app[data-screen=end] .actions .leather{padding:7px 10px;min-height:36px;font-size:12px}
- #app[data-screen=end] .actions svg{display:none}
- #app[data-screen=letters] .abc-tile{height:clamp(25px,8.5dvh,37px)}
+@media(min-aspect-ratio:11/10) and (max-height:360px){
+ .abc-title{display:none}
+ .abc{grid-template-areas:"example picker" "example actions";gap:4px 2vw}
 }

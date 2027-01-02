@@ -1,8 +1,8 @@
 // One geometric warp per column and one continuous, interlaced weft per pass.
 // Coordinates are in the same world as the Blender rollers. Y increases up the loom.
-import * as T from './actors/three-gltf.js'
-import {COLS as N,ROWS as M} from './kilim.js'
-import {dyes} from './designs.js'
+import * as T from './actors/three-gltf.js?v=istar10'
+import {COLS as N,ROWS as M} from './kilim.js?v=istar10'
+import {dyes} from './designs.js?v=istar10'
 export const W=8, left=-4, bottom=-2.79, pitch=5.03/M, dx=W/N
 const {sin,cos,PI}=Math, clamp=(t,a,b)=>Math.min(b,Math.max(a,t))
 const palette=dyes.map(d=>new T.Color(d))
@@ -78,21 +78,22 @@ export function threads(scene){
   const cloth=mesh(scene,mat,M,N*seg,true), moving=mesh(scene,mat,1,N*seg,true)
   const warp=mesh(scene,mat,N,13),flax=new T.Color('#e6c99c')
   const stride=(N*seg+1)*(sector+1)
-  let known=[],prevRows,prevWarp=''
-  function fillRow(target,offset,row,data,base,loose=0,pressed=null){
+  let known=[],gaps=[],prevDown=0,prevRows,prevWarp=''
+  function fillRow(target,offset,row,data,base,loose=0,packed=0,side=1){
     let k=offset,sign=row%2?-1:1
     for(let j=0;j<=N*seg;j++){
       const s=j/seg,cell=Math.min(N-1,Math.floor(s)),x=left+s*dx, phase=(s-.5)*PI
       let d=data[cell]
       if(d==null||d<0)d=data[cell-1]??1
       const col=palette[d]||flax, v=s/N
-      // A raised taper beside the kirkit keeps the neighbouring weft continuous.
+      // Keep the weft continuous across the four bands. Only the strip
+      // under the teeth is lowered on this stroke.
       let gap=loose
-      if(pressed){
-        const zone=(x+4)/1.6
-        const settled=clamp((zone-pressed.struck)*5+.5,0,1)
-        const next=clamp((zone-pressed.struck-1)*5+.5,0,1)
-        gap*=settled*(1-pressed.amount*(1-next))
+      if(packed>0){
+        const part=Math.floor(packed),pos=2-x*side*.5
+        const here=part===0?1:clamp((pos-part)*5+.5,0,1)
+        const next=part>=3?0:clamp((pos-part-1)*5+.5,0,1)
+        gap*=here*(1-(packed-part)*(1-next))
       }
       const y=base+gap*(1+.165*sin(v*PI)+.017*sin(v*PI*5))+.0015*sin(s*.76+row*9)
       const z=.016-sign*cos(phase)*(.011+gap*.041), r=pitch*(.578+.013*sin(s*1.73+row))
@@ -100,13 +101,20 @@ export function threads(scene){
       for(let h=0;h<=sector;h++)circ(target,k++,h,x,y,z,r,h*2*PI/sector,false,col,f,sign*.43*sin(phase),s*.086+row*.318)
     }
   }
-  function setFabric(rows){
-    if(rows!==prevRows){known=[];prevRows=rows}
+  // Nine loose picks form one block on the middle setting. Give each
+  // enough space to settle visibly as the player pulls down the beater.
+  function setFabric(rows,staged,down,side){
+    if(rows!==prevRows){known=[];gaps=[];prevRows=rows}
     let first=rows.length
-    for(let i=0;i<rows.length;i++)if(known[i]!==rows[i]){
-      first=Math.min(i,first);fillRow(cloth,stride*i,i,rows[i],bottom+pitch*(i+.5));known[i]=rows[i]
+    const packed=rows.length-staged
+    for(let i=0;i<rows.length;i++){
+      const gap=i<packed?0:(i-packed+1)*.032
+      if(known[i]===rows[i]&&gaps[i]===gap&&(!gap||!down&&!prevDown))continue
+      first=Math.min(i,first)
+      fillRow(cloth,stride*i,i,rows[i],bottom+pitch*(i+.5),gap,down,side)
+      known[i]=rows[i];gaps[i]=gap
     }
-    known.length=rows.length
+    prevDown=down;known.length=gaps.length=rows.length
     if(first<rows.length)dirty(cloth,first*stride,rows.length*stride)
     cloth.g.setDrawRange(0,rows.length*N*unit)
   }
@@ -132,17 +140,16 @@ export function threads(scene){
   }
   function sync(state,down=0,reopen=1){
     const {rows,active,count}=state, index=rows.length,edge=bottom+pitch*index,sign=index%2?-1:1
-    const track=edge+.335, base=edge+pitch*.5, gap=(track-base)*(1-down)
-    setFabric(rows)
-    const section=state.sections&&count===N
-    shed(edge-.01,track,sign,index===M?0:Math.min(section&&state.struck<4?1:1-down,reopen))
+    const track=edge+.335, base=edge+pitch*.5, gap=track-base
+    setFabric(rows,state.staged,down,sign)
+    shed(edge-.01,track,sign,index===M?0:Math.min(1-down/4,reopen))
     moving.obj.visible=count>0&&index<M
     if(moving.obj.visible){
-      fillRow(moving,0,index,active,base,section?track-base:gap,section?{struck:state.struck,amount:down}:null)
+      fillRow(moving,0,index,active,base,gap,down,sign)
       dirty(moving)
       moving.g.setDrawRange((sign>0?0:N-count)*unit,count*unit)
     }
-    return {track,edge,sign,level:base+gap}
+    return {track,sign}
   }
   return sync
 }
