@@ -282,7 +282,9 @@
     const b=bolumler.find(k=>k.son>=konum) || bolumler.at(-1);
     const d=sinir(konum-b.ilk,0,b.son-b.ilk);
     const t=d/(b.son-b.ilk);
-    const olcek=b.bas+(b.olcek-b.bas)*t;
+    // Telefonlarda ilk başlığa varmadan yürüyüş boyuna yaklaş.
+    const oran=b===bolumler[0] && boy<=100 ? 1-(1-t)**1.65 : t;
+    const olcek=b.bas+(b.olcek-b.bas)*oran;
     while (sonIz < toynaklar.length && toynaklar[sonIz].yol < konum) {
       toynaklar[sonIz++].el.classList.add("basildi");
     }
@@ -303,8 +305,10 @@
     tempo+=(Math.min(1,hiz*1.8)-tempo)*(1-Math.exp(-dt/76));
     adim += hiz*dt/1000;
     const p=b.parca.getPointAtLength(d);
+    // İlk dönüşte henüz küçülmekte olan boynuzları ekranın içinde tut.
+    const yatay=b===bolumler[0] ? Math.max(p.x,olcek*boy*.37+2) : p.x;
     const ayak=p.y+Math.min(1,konum/150)*olcek*boy*.24;
-    geyik.style.transform=`translate3d(${p.x}px,${ayak}px,0) translate(-50%,-92%) scale(${olcek})`;
+    geyik.style.transform=`translate3d(${yatay}px,${ayak}px,0) translate(-50%,-92%) scale(${olcek})`;
     if (poz) {
       poz(yon,adim,tempo,zaman/1000);
       geyik.classList.add("hazir");
