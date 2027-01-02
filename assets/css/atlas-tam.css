@@ -1,23 +1,35 @@
-/* Harita, üst menü ile sayfa yolundan kalan alanı doldurur. */
+/* Harita doğrudan ana menünün altından başlar. İki denetimin arası sürüklenebilir. */
 .atlas-sayfasi {
-  display:grid; grid-template-rows:auto auto minmax(0,1fr);
+  --atlas-kenar:clamp(.65rem,1.3vw,1.25rem);
+  --atlas-dugme:2.875rem;
+  --atlas-ust:calc(var(--atlas-kenar) + var(--atlas-dugme) + .75rem);
+  display:grid; grid-template-rows:auto minmax(0,1fr);
   grid-template-columns:minmax(0,1fr); height:100vh; height:100dvh;
   background:#daf6f8; overflow:hidden;
 }
+.atlas-sayfasi #icerik { min-height:0; overflow:hidden; position:relative; container-type:size }
 .atlas-baslik {
-  position:relative; z-index:8; display:flex; align-items:center; justify-content:space-between;
-  width:min(92%,var(--kap)); min-height:3.75rem; gap:.6rem; padding-block:.5rem;
+  position:absolute; z-index:8; inset:var(--atlas-kenar) var(--atlas-kenar) auto;
+  display:flex; align-items:center; justify-content:space-between; gap:.4rem;
+  pointer-events:none;
 }
-.atlas-baslik .iz { margin:0; font-size:.9rem }
+.atlas-baslik > * { pointer-events:auto }
+.atlas-baslik .sayfa-yolu { display:flex; align-items:center; padding-inline:1.15rem }
+.atlas-baslik .iz { margin:0; font-size:.94rem; line-height:1.25; color:#082f3b }
+.atlas-baslik .iz a { color:#005461 }
+.atlas-baslik .iz li+li::before { color:#396572 }
 @media (max-width:34rem) {
-  .atlas-baslik { width:calc(100% - 1.75rem) }
-  .atlas-baslik .iz { font-size:.82rem }
+  .atlas-sayfasi { --atlas-dugme:2.75rem }
+  .atlas-baslik .sayfa-yolu { padding-inline:clamp(.6rem,3vw,1rem) }
+  .atlas-baslik .iz { font-size:clamp(.75rem,3.8vw,.89rem) }
+}
+@media (max-width:21.5rem) {
+  .atlas-sayfasi { --atlas-kenar:.45rem }
+  .atlas-baslik .sayfa-yolu { padding-inline:.45rem }
 }
 @media (max-height:31rem) {
-  .atlas-sayfasi { --ota-tam:54px; --ota-yukseklik:var(--ota-tam) }
-  .atlas-baslik { min-height:2.75rem; padding-block:.18rem }
+  .atlas-sayfasi { --ota-tam:54px; --ota-yukseklik:var(--ota-tam); --atlas-dugme:2.5rem; --atlas-kenar:.5rem }
 }
-.atlas-sayfasi #icerik { min-height:0; overflow:hidden; position:relative }
 .atlas-genis,.atlas-genis .alfabe-sahne,.atlas-genis .devlet-haritasi {
   height:100%; width:100%;
 }
@@ -26,9 +38,9 @@
   width:100%; height:100%; border:0; border-radius:0; background:transparent;
 }
 .atlas-genis .ulke-karti {
-  position:absolute; top:50%; transform:translateY(-50%); margin:0;
+  position:absolute; top:calc((100% + var(--atlas-ust) - 1rem) / 2); transform:translateY(-50%); margin:0;
   left:clamp(1rem,2vw,2.25rem); bottom:auto;
-  max-height:calc(100% - 2rem); overflow-y:auto; overscroll-behavior:contain;
+  max-height:calc(100% - var(--atlas-ust) - 1rem); overflow-y:auto; overscroll-behavior:contain;
 }
 .atlas-genis .ulke-karti[data-yon="sag"] { left:auto; right:clamp(1rem,2vw,2.25rem) }
 @media (max-width:60rem) and (orientation:portrait) {
@@ -40,7 +52,7 @@
     position:relative; grid-area:2/1; justify-self:center; align-self:end;
     inset:auto; transform:none; margin:0 auto max(.8rem,env(safe-area-inset-bottom));
     max-height:calc(100vh - var(--ota-tam) - 52vw - 5rem);
-    max-height:calc(100cqh - 52vw - 1rem - max(.8rem,env(safe-area-inset-bottom)));
+    max-height:calc(100cqh - 52vw - var(--atlas-ust) - max(.8rem,env(safe-area-inset-bottom)));
   }
 }
 @media (max-width:60rem) and (max-height:58rem) {
@@ -172,7 +184,7 @@
   .atlas-genis .ulke-harfler li { font-size:1.02rem }
 }
 @media (max-width:60rem) and (orientation:landscape) {
-  .atlas-genis .ulke-karti { width:min(27rem,46%); max-height:calc(100% - 1.6rem); --bos:.75rem; --harf-boy:1.8rem }
+  .atlas-genis .ulke-karti { width:min(27rem,46%); max-height:calc(100% - var(--atlas-ust) - .8rem); --bos:.75rem; --harf-boy:1.8rem }
 }
 @media (max-width:60rem) and (orientation:portrait) {
   .atlas-genis .ulke-karti,.atlas-genis .ulke-karti[data-yon="sag"] { width:min(33.5rem,calc(100% - 1.25rem)) }
